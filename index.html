@@ -1,0 +1,1741 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Genkan · Entrée</title>
+<meta name="theme-color" content="#F2EFE8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout : un écran fixe de tablette — en-tête (heure), page qui défile horizontalement (Transports | Maison), barre d'onglets en bas. */
+:root{
+  --paper:#F2EFE8;      /* washi */
+  --card:#FBF9F4;
+  --ink:#2A2925;        /* sumi */
+  --mute:#878275;
+  --line:#E3DED3;
+  --matcha:#6F7F4E;
+  --oak:#A9875A;
+  --ai:#3E5774;         /* indigo, RER */
+  --beni:#B4513A;       /* alerte */
+  --soft:#EAE6DC;
+  --f-disp:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",Georgia,serif;
+  --f-ui:"Zen Kaku Gothic New","Hiragino Sans","Segoe UI",system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#1B1A18;--card:#24231F;--ink:#ECE7DC;--mute:#9C968A;--line:#36332D;
+  --matcha:#A2B27A;--oak:#C9A273;--ai:#93AACB;--beni:#DE7A60;--soft:#2D2B27;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#1B1A18;--card:#24231F;--ink:#ECE7DC;--mute:#9C968A;--line:#36332D;
+  --matcha:#A2B27A;--oak:#C9A273;--ai:#93AACB;--beni:#DE7A60;--soft:#2D2B27;color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.45;
+  -webkit-font-smoothing:antialiased;overflow:hidden;font-variant-numeric:tabular-nums}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--oak);outline-offset:2px;border-radius:8px}
+
+.app{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding-inline:clamp(16px,3vw,40px)}
+
+/* En-tête */
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-block:20px 14px;border-bottom:1px solid var(--line)}
+.clock{font-family:var(--f-disp);font-weight:600;font-size:clamp(40px,6vw,64px);line-height:.9;letter-spacing:.01em}
+.date{color:var(--mute);margin-top:8px;font-size:14px;letter-spacing:.02em}
+.date b{font-weight:500;color:var(--ink)}
+.status{display:flex;align-items:center;gap:10px}
+.stamp{font-size:12.5px;color:var(--mute);text-align:right;line-height:1.35}
+.stamp .demo{display:inline-block;margin-top:3px;padding:1px 8px;border-radius:99px;background:var(--soft);color:var(--oak);font-weight:500;letter-spacing:.03em}
+.iconbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--card)}
+.iconbtn svg{width:20px;height:20px}
+.ring{position:relative}
+.ring svg.prog{position:absolute;inset:-1px;width:46px;height:46px;transform:rotate(-90deg)}
+.ring svg.prog circle{fill:none;stroke:var(--matcha);stroke-width:1.6;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.spin .ico{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Pages */
+.pages{overflow:hidden;min-height:0;position:relative}
+.track{display:flex;height:100%;width:300%;transition:transform .45s cubic-bezier(.3,.7,.2,1)}
+.page{width:calc(100% / 3);height:100%;overflow-y:auto;padding-block:18px 24px;min-width:0}
+.page::-webkit-scrollbar{width:0}
+
+.eyebrow{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.eyebrow .jp{font-family:var(--f-disp);font-size:20px;font-weight:600}
+.eyebrow .fr{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* Bandeau "prochain départ" */
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr);gap:18px;align-items:stretch;margin-bottom:20px}
+.best{background:var(--ink);color:var(--paper);border-radius:var(--r);padding:18px 22px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:128px}
+.best .k{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.best .main{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.best .min{font-family:var(--f-disp);font-size:56px;line-height:.9;font-weight:600}
+.best .min small{font-size:18px;margin-left:4px;font-family:var(--f-ui);font-weight:400;opacity:.8}
+.best .what{font-size:16px;font-weight:500}
+.best .where{font-size:13px;opacity:.7}
+.next3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-width:0}
+.chip .t{font-family:var(--f-disp);font-size:30px;font-weight:600;line-height:1}
+.chip .t small{font-family:var(--f-ui);font-size:13px;font-weight:400;color:var(--mute);margin-left:3px}
+.chip .l{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip .l b{color:var(--ink);font-weight:500}
+
+/* Grille des transports */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;align-items:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px 8px}
+.stop h3{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:700;margin:0 0 2px}
+.badge{display:inline-grid;place-items:center;min-width:30px;height:24px;padding:0 7px;border-radius:7px;font-size:13px;font-weight:700;color:var(--card);background:var(--ai)}
+.badge.bus{background:var(--matcha)}
+.badge.velib{background:var(--oak)}
+.stop .dir{font-size:12.5px;color:var(--mute);margin-bottom:6px}
+.rows{list-style:none;margin:0;padding:0}
+.rows li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px dashed var(--line)}
+.rows li:first-child{border-top:0}
+.m{font-family:var(--f-disp);font-size:24px;font-weight:600;line-height:1}
+.m small{font-family:var(--f-ui);font-size:12px;font-weight:400;color:var(--mute);margin-left:2px}
+.m.now{color:var(--matcha)}
+.dest{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dest .code{font-size:11px;letter-spacing:.08em;color:var(--mute);margin-left:6px}
+.tag{font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap}
+.tag.late{color:var(--beni)}
+.tag.cxl{background:var(--beni);color:var(--card)}
+.rows li.miss .m,.rows li.miss .dest{opacity:.38}
+.rows li.cancel .m,.rows li.cancel .dest{text-decoration:line-through;opacity:.5}
+.empty{font-size:13.5px;color:var(--mute);padding:10px 0 12px}
+.src{font-size:11.5px;color:var(--mute);padding:6px 0 4px;border-top:1px solid var(--line);margin-top:4px;display:flex;justify-content:space-between;gap:8px}
+
+/* Vélib */
+.bikes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:6px 0 10px}
+.bk{display:flex;flex-direction:column;gap:2px}
+.bk .n{font-family:var(--f-disp);font-size:30px;font-weight:600;line-height:1}
+.bk .n.zero{color:var(--beni)}
+.bk .lb{font-size:12px;color:var(--mute)}
+.bar{height:6px;border-radius:99px;background:var(--soft);display:flex;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%}
+.bar .me{background:var(--matcha)}.bar .eb{background:var(--oak)}
+
+/* Maison */
+.leave{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;margin-bottom:20px}
+.leave h2{font-family:var(--f-disp);font-size:26px;font-weight:600;margin:0 0 4px}
+.leave p{margin:0;color:var(--mute);font-size:14px}
+.leave p b{color:var(--ink);font-weight:500}
+.go{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:99px;font-weight:700;font-size:16px;white-space:nowrap}
+.go.confirm{background:var(--beni)}
+.sections{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px 18px}
+.sec h4{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:500;margin:0 0 8px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;text-align:left;display:flex;flex-direction:column;gap:8px;min-height:96px;min-width:0;transition:background .2s,border-color .2s}
+.tile .ic{font-size:20px;line-height:1}
+.tile .nm{font-size:14px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tile .st{font-size:12.5px;color:var(--mute)}
+.tile.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tile.on .st{color:var(--paper);opacity:.7}
+.tile.busy{opacity:.55}
+.tile.wide{grid-column:1 / -1}
+.thermo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.thermo .tv{font-family:var(--f-disp);font-size:30px;font-weight:600}
+.thermo .tv small{font-family:var(--f-ui);font-size:13px;color:var(--mute);font-weight:400}
+.pm{display:flex;gap:6px}
+.pm button,.duo button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:18px}
+.duo{display:flex;gap:6px}
+.duo button{width:auto;padding:0 14px;border-radius:99px;font-size:13px}
+a.go{text-decoration:none;display:inline-block;text-align:center}
+.gh{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:20px 18px;align-items:start}
+.check{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.check .tile .ic{font-size:22px}
+.check .tile.on .st::before{content:"✓ "}
+.guide{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.guide ol{margin:0;padding-left:20px;display:grid;gap:8px;font-size:14px}
+.guide ol li::marker{font-family:var(--f-disp);font-weight:600;color:var(--oak)}
+.guide p{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.reset{font-size:13px;color:var(--mute);text-decoration:underline;text-underline-offset:3px;margin-top:10px}
+@media (max-width:900px){.gh{grid-template-columns:minmax(0,1fr)}}
+.hanote{margin-top:22px;font-size:13px;color:var(--mute);display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hanote a{color:var(--ink)}
+
+/* Onglets */
+.tabs{display:flex;justify-content:center;gap:8px;padding-block:10px calc(14px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line)}
+.tab{display:flex;align-items:center;gap:10px;padding:10px 22px;border-radius:99px;color:var(--mute);font-weight:500}
+.tab .jp{font-family:var(--f-disp);font-size:18px}
+.tab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+/* Réglages */
+dialog{border:0;border-radius:18px;padding:0;background:var(--card);color:var(--ink);width:min(620px,calc(100% - 32px));max-height:calc(100% - 40px)}
+dialog::backdrop{background:rgba(20,18,15,.45)}
+.set{padding:22px 24px;display:flex;flex-direction:column;gap:16px;overflow:auto}
+.set h2{font-family:var(--f-disp);font-size:24px;margin:0}
+.set fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px 14px;display:grid;gap:10px;margin:0}
+.set legend{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:0 6px}
+.set label{display:grid;gap:4px;font-size:13px}
+.set label span{color:var(--mute)}
+.set input{font:inherit;padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);width:100%;min-width:0}
+.set .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.set .help{font-size:12.5px;color:var(--mute);margin:0}
+.set .actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{padding:10px 18px;border-radius:99px;border:1px solid var(--line);font-weight:500}
+.btn.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+/* Recherche d'itinéraire */
+.search{position:relative;margin-bottom:18px}
+.sbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 6px 6px 18px}
+.sbar:focus-within{border-color:var(--oak)}
+.sic{font-size:18px}
+.sbar input{flex:1;min-width:0;border:0;background:transparent;font:inherit;font-size:17px;color:var(--ink);padding:10px 4px;outline:none}
+.sbar input::placeholder{color:var(--mute)}
+.sbar input::-webkit-search-cancel-button{display:none}
+.sclr{width:36px;height:36px;border-radius:50%;color:var(--mute)}
+.sgo{background:var(--ink);color:var(--paper);padding:11px 20px;border-radius:99px;font-weight:700;white-space:nowrap}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:5;list-style:none;margin:0;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 12px 30px rgba(20,18,15,.14)}
+.sugg li{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;cursor:pointer;font-size:15px;min-width:0}
+.sugg li>span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sugg li[aria-selected="true"],.sugg li:hover{background:var(--soft)}
+.sugg li .ty{margin-left:auto;font-size:12px;color:var(--mute);white-space:nowrap}
+.route{margin-bottom:20px}
+.rhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.rhead>div{min-width:0}
+.rhead h2{font-family:var(--f-disp);font-size:26px;font-weight:600;margin:0;text-wrap:balance}
+.rhead p{margin:4px 0 0;color:var(--mute);font-size:13.5px}
+.back{font-size:14px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);white-space:nowrap}
+.routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.rc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.rc.win{border-color:var(--matcha);box-shadow:0 0 0 1px var(--matcha)}
+.rc .rk{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rc .rk .tag{letter-spacing:0;text-transform:none}
+.rc .fast{letter-spacing:0;text-transform:none;font-size:11.5px;padding:2px 9px;border-radius:99px;background:var(--matcha);color:var(--card);white-space:nowrap}
+.rc .rd{font-family:var(--f-disp);font-size:42px;font-weight:600;line-height:1}
+.rc .rd small{font-family:var(--f-ui);font-size:15px;font-weight:400;color:var(--mute)}
+.rc .rt{font-size:13.5px;color:var(--mute)}
+.rc .rt b{color:var(--ink);font-weight:500}
+.legs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px}
+.legs .sep{color:var(--mute)}
+.legs .walk{color:var(--mute)}
+.lb2{display:inline-grid;place-items:center;min-width:26px;height:22px;padding:0 6px;border-radius:6px;font-size:12px;font-weight:700;vertical-align:middle}
+.steps{list-style:none;margin:0;padding:10px 0 0;border-top:1px dashed var(--line);display:grid;gap:9px;font-size:13.5px}
+.steps li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px}
+.steps .st0{color:var(--mute)}
+.steps .sub{display:block;color:var(--mute);font-size:12.5px}
+.rc .none{color:var(--mute);font-size:13.5px}
+.rc a.maps{font-size:13.5px;color:var(--ink);text-underline-offset:3px}
+.take-btn{align-self:flex-start;padding:10px 16px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:600;font-size:14px}
+.rc[data-pick]{cursor:pointer}
+.tk{padding:22px 24px;display:grid;gap:18px}
+.tkh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.tkh>div{min-width:0}
+.tkk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.tk h2{font-family:var(--f-disp);font-size:24px;font-weight:600;margin:4px 0 0;text-wrap:balance}
+.tkq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tkq figure{margin:0;display:grid;gap:10px;justify-items:center;text-align:center;min-width:0}
+.tkq .qr{box-sizing:border-box;width:min(230px,100%);aspect-ratio:1;padding:12px;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px var(--line)}
+.qr svg{display:block;width:100%;height:100%}
+.tkq figcaption{display:grid;gap:2px;font-size:15px}
+.tkq figcaption span{font-size:13px;color:var(--mute)}
+.tkn{margin:0;font-size:13px;color:var(--mute)}
+
+.vtc{grid-column:1 / -1;flex-direction:row;align-items:center;gap:20px}
+.vtc .qr{box-sizing:border-box;flex:none;width:148px;height:148px;padding:10px;border-radius:12px;background:#FFFFFF;box-shadow:0 0 0 1px var(--line)}
+.vtc .qr svg{display:block;width:100%;height:100%}
+.vtc .vt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.vtc h3{margin:0;font-family:var(--f-disp);font-size:20px;font-weight:600}
+.vtc p{margin:0;font-size:14px;color:var(--mute);max-width:62ch}
+.vtc p b{color:var(--ink);font-weight:500}
+@media (max-width:520px){.vtc{flex-direction:column;align-items:flex-start}}
+.skel{height:160px;border-radius:var(--r);background:linear-gradient(90deg,var(--soft),var(--line),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+@media (max-width:900px){.routes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.sgo{padding:11px 14px}.sic{display:none}}
+
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s}
+.toast.show{opacity:1}
+
+@media (max-width:900px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .next3{grid-template-columns:minmax(0,1fr)}
+  .leave{grid-template-columns:minmax(0,1fr)}
+  .set .two{grid-template-columns:minmax(0,1fr)}
+  .tab{padding:10px 14px}
+}
+/* Téléphone */
+.dot{display:none}
+html{-webkit-text-size-adjust:100%}
+button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
+@media (max-width:600px){
+  .top{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"c r g" "s s s";align-items:center;gap:8px 10px;padding-block:14px 10px}
+  .top>div:first-child{grid-area:c;min-width:0}
+  .status{display:contents}
+  #refresh{grid-area:r}#openSet{grid-area:g}
+  .stamp{grid-area:s;text-align:left;font-size:12px}
+  .stamp br{display:none}
+  .stamp .dot{display:inline;margin:0 6px}
+  .stamp .demo{margin:0 0 0 6px}
+  .clock{font-size:44px}
+  .date{margin-top:4px;font-size:13px}
+  .page{padding-block:14px 20px}
+  .search{margin-bottom:14px}
+  .sbar{padding-left:14px}
+  .sbar input{font-size:16px}
+  .hero{gap:10px;margin-bottom:16px}
+  .best{padding:16px 18px;min-height:0}
+  .best .min{font-size:48px}
+  .next3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chip{padding:10px 11px;gap:4px}
+  .chip .t{font-size:24px}
+  .chip .l{font-size:12px;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .grid{gap:16px}
+  .stop{padding:12px 14px 6px}
+  .rows li{grid-template-columns:54px minmax(0,1fr) auto;gap:8px}
+  .m{font-size:22px}
+  .rhead h2{font-size:22px}
+  .rc{padding:14px 16px}
+  .rc .rd{font-size:36px}
+  .leave{padding:16px 18px}
+  .leave h2{font-size:22px}
+  .go{text-align:center}
+  .set{padding:18px 16px}
+  .set input{font-size:16px}
+  .tk{padding:18px 16px;gap:14px}
+  .tkq{gap:12px}
+  .tkq .qr{padding:8px}
+  .tabs{gap:6px;padding-block:8px calc(10px + env(safe-area-inset-bottom,0px))}
+  .tab{padding:9px 16px}
+  .toast{max-width:calc(100% - 32px);text-align:center}
+}
+/* Météo, accueil et réglages des arrêts */
+.wx{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 18px;margin-bottom:18px}
+.wxm{display:flex;align-items:center;gap:10px}
+.wxi{font-size:34px;line-height:1}
+.wxt{font-family:var(--f-disp);font-size:36px;font-weight:600;line-height:1}
+.wxt small{font-family:var(--f-ui);font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
+.wxd{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--mute);min-width:0}
+.wxd b{color:var(--ink);font-weight:500}
+.stop h3 .lb2{margin-right:2px}
+.onb{grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;justify-items:start}
+.onb h3{margin:0;font-family:var(--f-disp);font-size:24px}
+.onb p{margin:0;color:var(--mute);max-width:62ch}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.set .pick input{flex:1 1 180px;width:auto}
+.posst{margin:0;font-size:13.5px}
+.picklist{list-style:none;margin:0;padding:4px;border:1px solid var(--line);border-radius:10px;display:grid;gap:2px;max-height:260px;overflow:auto;background:var(--paper)}
+.picklist li{padding:10px 12px;border-radius:8px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.picklist li:hover{background:var(--soft)}
+.picklist .ty{color:var(--mute);font-size:12.5px;cursor:default}
+.mine{display:grid;gap:10px}
+.mi{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:8px;background:var(--paper)}
+.mih{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mih .mt{color:var(--mute);font-size:12.5px}
+.mih .rm{margin-left:auto;font-size:13px;color:var(--beni);padding:6px 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12.5px}
+.cl{color:var(--mute);font-size:12.5px;margin-right:2px}
+.chipb{padding:5px 10px;border-radius:99px;border:1px dashed var(--line);background:var(--card);font-size:13px;display:inline-flex;gap:6px;align-items:center;opacity:.5;text-decoration:line-through}
+.chipb.on{opacity:1;text-decoration:none;border:1px solid var(--ink)}
+.set .mi label.walk{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.set .mi label.walk input{width:84px}
+/* Plantes */
+.plgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;align-items:start}
+.pl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pl.due{border-color:var(--beni);box-shadow:0 0 0 1px var(--beni)}
+.plh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center}
+.plic{font-size:26px;line-height:1}
+.plh h3{margin:0;font-family:var(--f-disp);font-size:19px;font-weight:600;line-height:1.15}
+.plh .lat{font-size:12px;color:var(--mute);font-style:italic}
+.pls{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap;font-weight:500}
+.pls.due{background:var(--beni);color:var(--card)}
+.pls.soon{color:var(--oak)}
+.pls.ok{color:var(--matcha)}
+.pl .big{font-family:var(--f-disp);font-size:30px;font-weight:600;line-height:1}
+.pl .big small{font-family:var(--f-ui);font-size:13px;color:var(--mute);font-weight:400;margin-left:4px}
+.gauge{position:relative;height:8px;border-radius:99px;background:var(--soft)}
+.gauge i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:var(--ai)}
+.gauge b{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink);opacity:.55}
+.pl .sub{font-size:12.5px;color:var(--mute)}
+.pl .sub b{color:var(--ink);font-weight:500}
+.warn{color:var(--beni)}
+.sunb{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
+.sunb b{font-weight:600}
+.sunic{font-size:26px;line-height:1}
+.sunadj{color:var(--oak);font-weight:500}
+.season{background:var(--soft);border-radius:10px;padding:10px 12px;display:grid;gap:6px;font-size:13px}
+.season .sh{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.season .sh b{font-weight:600}
+.season p{margin:0}
+.season details summary{cursor:pointer;color:var(--mute);font-size:12.5px}
+.season ul{margin:6px 0 0;padding-left:16px;display:grid;gap:6px}
+.season select{font:inherit;font-size:13px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.pls.rest{color:var(--ai)}
+.plinfo{margin:0;font-size:13px;display:grid;gap:4px;padding-top:8px;border-top:1px dashed var(--line)}
+.placts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.placts button{padding:9px 14px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:14px;font-weight:500}
+.placts button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.placts button.done{color:var(--matcha)}
+.placts select{font:inherit;font-size:13px;color:var(--mute);background:transparent;border:0;padding:6px 2px;margin-left:auto;max-width:150px}
+.saucer{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--soft);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
+.pbadge{min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--beni);color:var(--card);font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+.pltable{display:grid;gap:12px}
+.plrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,2fr) 70px 70px 70px;gap:8px;align-items:end}
+.plrow .pn{font-weight:500;align-self:center;font-size:14px}
+.yaml{width:100%;min-height:170px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border-radius:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-sizing:border-box;resize:vertical}
+@media (max-width:600px){
+  .plrow{grid-template-columns:minmax(0,1fr) 58px 58px 58px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
+  .plrow .ent{grid-column:1 / -1;order:5}
+  .tab{padding:9px 12px;gap:6px}.tab .jp{font-size:16px}
+  .placts select{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+  <header class="top">
+    <div>
+      <div class="clock" id="clock">--:--</div>
+      <div class="date" id="date"></div>
+    </div>
+    <div class="status">
+      <div class="stamp" id="stamp">Chargement…</div>
+      <button class="iconbtn ring" id="refresh" aria-label="Actualiser maintenant">
+        <svg class="prog" viewBox="0 0 46 46" aria-hidden="true"><circle id="ringc" cx="23" cy="23" r="21.5"/></svg>
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4h-4"/></svg>
+      </button>
+      <button class="iconbtn" id="openSet" aria-label="Réglages">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="pages" id="pages">
+    <div class="track" id="track">
+      <!-- PAGE 1 : TRANSPORTS -->
+      <section class="page" id="p-transit" aria-label="Transports">
+        <form class="search" id="sform" autocomplete="off" role="search">
+          <div class="sbar">
+            <span class="sic" aria-hidden="true">🧭</span>
+            <input id="q" type="search" placeholder="Où allez-vous ? Une adresse, une gare, un lieu…" aria-label="Destination" enterkeyhint="search" autocomplete="off" spellcheck="false">
+            <button type="button" class="sclr" id="qclr" aria-label="Effacer" hidden>✕</button>
+            <button class="sgo" type="submit">Itinéraires</button>
+          </div>
+          <ul class="sugg" id="sugg" role="listbox" hidden></ul>
+        </form>
+        <section class="route" id="route" hidden aria-live="polite"></section>
+        <div id="live">
+        <div class="wx" id="wx" aria-live="polite"><div class="wxm"><span class="wxi">🌥️</span><span class="wxt">Météo…</span></div></div>
+        <div class="hero">
+          <div class="best" id="best">
+            <div class="k">Prochain départ</div>
+            <div class="main"><span class="min">—</span></div>
+            <div class="where">Recherche des horaires…</div>
+          </div>
+          <div class="next3" id="next3"></div>
+        </div>
+        <div class="grid" id="tgrid"></div>
+        </div>
+      </section>
+
+      <!-- PAGE 2 : MAISON -->
+      <section class="page" id="p-home" aria-label="Maison connectée">
+        <div class="leave">
+          <div>
+            <h2>Avant de partir 🚪</h2>
+            <p id="homeSummary">Chargement de la maison…</p>
+          </div>
+          <button class="go" id="goBtn" hidden>Je pars</button>
+          <a class="go" id="ghBtn" hidden>Ouvrir Google Home</a>
+        </div>
+        <div class="sections" id="sections"></div>
+        <div class="hanote" id="hanote"></div>
+      </section>
+
+      <!-- PAGE 3 : PLANTES -->
+      <section class="page" id="p-plants" aria-label="Plantes">
+      </section>
+    </div>
+  </main>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab" role="tab" id="t0" aria-selected="true"><span class="jp">道</span>Transports</button>
+    <button class="tab" role="tab" id="t1" aria-selected="false"><span class="jp">家</span>Maison</button>
+    <button class="tab" role="tab" id="t2" aria-selected="false"><span class="jp">植</span>Plantes<span class="pbadge" id="plBadge" hidden></span></button>
+  </nav>
+</div>
+
+<dialog id="dlg">
+  <form class="set" id="setForm" method="dialog">
+    <h2>Réglages</h2>
+
+    <fieldset>
+      <legend>Transports · Île-de-France Mobilités</legend>
+      <label><span>Clé d'API PRIM (gratuite sur prim.iledefrance-mobilites.fr)</span><input id="c-prim" autocomplete="off" spellcheck="false"></label>
+      <label><span>Relais CORS (facultatif, ex. https://mon-relais.exemple/?url={url})</span><input id="c-proxy" autocomplete="off" spellcheck="false"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Position de la tablette</legend>
+      <p class="help">Elle sert à la météo, au calcul des temps de marche jusqu'à vos arrêts et au point de départ des itinéraires. Elle reste sur cet appareil.</p>
+      <p class="posst" id="posState"></p>
+      <div class="pick"><button class="btn pri" type="button" id="relocate">📍 Localiser la tablette</button></div>
+      <label><span>… ou une adresse, si la localisation est refusée</span><input id="c-home" autocomplete="off" spellcheck="false" placeholder="ex. 10 rue de Rivoli, Paris"></label>
+      <div class="pick"><button class="btn" type="button" id="useAddr">Utiliser cette adresse</button></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Mes arrêts · bus, métro, tram, RER, train</legend>
+      <p class="help">Cherchez un arrêt par son nom, puis touchez les lignes et les directions pour les afficher ou les masquer. Le temps de marche est calculé depuis la tablette (modifiable) et grise les départs que vous ne pouvez plus attraper. Chaque changement est enregistré tout de suite.</p>
+      <div class="pick">
+        <input id="stopQ" type="search" placeholder="Nom de l'arrêt ou de la gare" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="btn" type="button" id="stopGo">Chercher</button>
+      </div>
+      <ul class="picklist" id="stopRes" hidden></ul>
+      <div class="mine" id="stopList"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Mes stations Vélib'</legend>
+      <div class="pick">
+        <input id="velQ" type="search" placeholder="Nom de la station" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="btn" type="button" id="velGo">Chercher</button>
+        <button class="btn" type="button" id="velNear">📍 Autour de moi</button>
+      </div>
+      <ul class="picklist" id="velRes" hidden></ul>
+      <div class="mine" id="velList"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Maison · Home Assistant (facultatif)</legend>
+      <p class="help">Laissez vide pour utiliser Google Home. À remplir quand vous aurez un boîtier Home Assistant : il fait aussi remonter les capteurs des plantes. L'adresse doit être en https (Home Assistant Cloud par exemple), sinon le navigateur bloque la connexion.</p>
+      <label><span>Adresse en https (ex. https://abcd1234.ui.nabu.casa)</span><input id="c-haurl" autocomplete="off" spellcheck="false"></label>
+      <label><span>Jeton d'accès longue durée</span><input id="c-hatok" type="password" autocomplete="off" spellcheck="false"></label>
+      <label><span>Action « Je pars » (scène ou script, ex. scene.depart). Vide : tout éteindre.</span><input id="c-hadep" autocomplete="off" spellcheck="false"></label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Affichage</legend>
+      <div class="two">
+        <label><span>Thème (auto, clair, sombre)</span><input id="c-theme" list="themes"></label>
+        <label><span>Actualisation (minutes)</span><input id="c-every" type="number" min="1" max="30" inputmode="numeric"></label>
+      </div>
+      <datalist id="themes"><option value="auto"><option value="clair"><option value="sombre"></datalist>
+    </fieldset>
+
+    <div class="actions">
+      <span></span>
+      <div style="display:flex;gap:10px">
+        <button class="btn" value="cancel">Annuler</button>
+        <button class="btn pri" value="save" id="saveSet">Enregistrer</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="take" aria-labelledby="tkTitle">
+  <div class="tk">
+    <div class="tkh"><div><div class="tkk" id="tkKind"></div><h2 id="tkTitle"></h2></div><button class="back" id="tkClose" type="button">Fermer</button></div>
+    <div class="tkq">
+      <figure><div class="qr" id="qrA"></div><figcaption><b>🍎 iPhone</b><span>Plans</span></figcaption></figure>
+      <figure><div class="qr" id="qrG"></div><figcaption><b>🤖 Android</b><span>Google Maps</span></figcaption></figure>
+    </div>
+    <p class="tkn" id="tkNote"></p>
+  </div>
+</dialog>
+
+<dialog id="plDlg">
+  <form class="set" method="dialog">
+    <h2>Plantes · rappels</h2>
+    <p class="help" id="plHaState"></p>
+    <fieldset>
+      <legend>Une ligne par plante</legend>
+      <p class="help">Arroser : rythme d'hiver en jours, adapté automatiquement à la saison (et à la phase pour l'amaryllis), puis avancé les jours de fort soleil. Brume : tous les combien de jours (0 = jamais). Champs vides : valeurs du guide.</p>
+      <div class="pltable" id="plRows"></div>
+      <datalist id="plEnt"></datalist>
+    </fieldset>
+    <fieldset>
+      <legend>Alerte sur votre téléphone</legend>
+      <p class="help">Dans Home Assistant : Paramètres › Automatisations › Créer › ⋮ › Modifier en YAML, puis collez ce texte. Le service de notification porte le nom de votre téléphone dans l'app Home Assistant.</p>
+      <label><span>Service de notification</span><input id="plNotify" autocomplete="off" spellcheck="false"></label>
+      <textarea class="yaml" id="plYaml" readonly></textarea>
+      <button class="btn" type="button" id="plCopy">Copier le YAML</button>
+    </fieldset>
+    <fieldset>
+      <legend>Autoriser Genkan dans Home Assistant</legend>
+      <p class="help">À ajouter une fois dans configuration.yaml (module File editor), puis redémarrer Home Assistant :</p>
+      <textarea class="yaml" id="plCors" readonly style="min-height:76px"></textarea>
+    </fieldset>
+    <div class="actions">
+      <button class="btn" type="button" id="plReset">Valeurs du guide</button>
+      <div style="display:flex;gap:10px"><button class="btn" value="cancel">Annuler</button><button class="btn pri" value="save" id="plSave">Enregistrer</button></div>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(() => {
+"use strict";
+
+/* ---------- Réglages ---------- */
+const DEF = { prim:"", proxy:"", home:"", haurl:"", hatok:"", hadep:"", theme:"auto", every:5 };
+const store = {
+  get(k,d){ try{ const v=localStorage.getItem("genkan."+k); return v?JSON.parse(v):d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem("genkan."+k, JSON.stringify(v)); }catch(e){} }
+};
+let cfg = Object.assign({}, DEF, store.get("cfg", {}));
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove("show"),2600); }
+function applyTheme(){ const r=document.documentElement; if(cfg.theme==="clair") r.dataset.theme="light"; else if(cfg.theme==="sombre") r.dataset.theme="dark"; else delete r.dataset.theme; }
+applyTheme();
+
+/* ---------- Horloge ---------- */
+const fmtT = new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"});
+const fmtD = new Intl.DateTimeFormat("fr-FR",{weekday:"long",day:"numeric",month:"long"});
+function tick(){ const n=new Date(); $("#clock").textContent=fmtT.format(n); const d=fmtD.format(n); $("#date").innerHTML="<b>"+esc(d.split(" ")[0])+"</b> "+esc(d.split(" ").slice(1).join(" ")); }
+tick(); setInterval(tick, 10000);
+
+/* ---------- Mes arrêts et stations : choisis dans ⚙︎, enregistrés sur cet appareil seulement ---------- */
+let myStops = store.get("stops", []);   /* {id, mon, name, town, lines:[{k,code,color,tcolor,mode}], hideL:[], hideD:[], dests:[], walk} */
+let myVelib = store.get("velibs", []);  /* {code, name, town, walk} */
+const saveStops = () => store.set("stops", myStops);
+const saveVelib = () => store.set("velibs", myVelib);
+const MODE_IC = {rer:"🚆", train:"🚆", metro:"🚇", tram:"🚊", bus:"🚌"};
+const MODE_FR = {rer:"RER", train:"Train", metro:"Métro", tram:"Tram", bus:"Bus"};
+const GROUPS = [
+  {jp:"電車", fr:"RER & trains", m:["rer","train"]},
+  {jp:"地下鉄", fr:"Métro & tram", m:["metro","tram"]},
+  {jp:"バス", fr:"Bus", m:["bus"]}
+];
+function modeOf(l){
+  const s=((l.physical_modes||[]).map(m=>m.id+" "+m.name).join(" ")+" "+((l.commercial_mode||{}).name||"")).toLowerCase();
+  return /rapidtransit|\brer\b/.test(s)?"rer":/train|transilien|ter\b/.test(s)?"train":/metro|métro/.test(s)?"metro":/tram/.test(s)?"tram":"bus";
+}
+const lineKey = ref => { const m=String(ref||"").match(/C\d{5}/); return m?m[0]:String(ref||""); };
+const normD = s => String(s||"").trim().toLowerCase();
+const hexc = c => /^[0-9a-f]{6}$/i.test(c||"") ? "#"+c : null;
+const lineOf = (s,k) => (s.lines||[]).find(l=>l.k===k);
+function stopMode(s){
+  const ms=(s.lines||[]).filter(l=>!(s.hideL||[]).includes(l.k)).map(l=>l.mode);
+  return ["rer","train","metro","tram","bus"].find(m=>ms.includes(m)) || "bus";
+}
+function lbadge(l){ return '<span class="lb2" style="background:'+((l&&hexc(l.color))||"var(--ai)")+';color:'+((l&&hexc(l.tcolor))||"#FFFFFF")+'">'+esc(l?l.code:"?")+'</span>'; }
+const lineName = l => l ? (l.mode==="bus"||l.mode==="tram" ? MODE_FR[l.mode]+" "+l.code : MODE_FR[l.mode]+" "+l.code) : "Ligne";
+
+/* ---------- Réseau ---------- */
+const PRIM = "https://prim.iledefrance-mobilites.fr/marketplace";
+const NAV = "/v2/navitia";
+const GBFS = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/";
+const PARIS_OD = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records";
+function viaProxy(url){ if(!cfg.proxy) return url; return cfg.proxy.includes("{url}") ? cfg.proxy.replace("{url}", encodeURIComponent(url)) : cfg.proxy + url; }
+async function getJSON(url, headers={}, direct=false){
+  const ctl = new AbortController(); const to=setTimeout(()=>ctl.abort(), 15000);
+  try{
+    const r = await fetch(direct?url:viaProxy(url), {headers:Object.assign({Accept:"application/json"},headers), signal:ctl.signal});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return await r.json();
+  } finally { clearTimeout(to); }
+}
+const primGet = (path,key) => getJSON(PRIM+path, {apikey:key||cfg.prim});
+const val = x => Array.isArray(x) ? (x[0]&&x[0].value) : (x&&x.value!==undefined ? x.value : x);
+
+async function stopVisits(monRef,key){
+  const j = await primGet("/stop-monitoring?MonitoringRef="+encodeURIComponent(monRef),key);
+  const del = (((j||{}).Siri||{}).ServiceDelivery||{}).StopMonitoringDelivery||[];
+  const out=[];
+  for(const d of del) for(const v of (d.MonitoredStopVisit||[])){
+    const mvj=v.MonitoredVehicleJourney||{}; const c=mvj.MonitoredCall||{};
+    const exp = c.ExpectedDepartureTime||c.ExpectedArrivalTime||c.AimedDepartureTime||c.AimedArrivalTime;
+    if(!exp) continue;
+    const aim = c.AimedDepartureTime||c.AimedArrivalTime||null;
+    out.push({
+      t:new Date(exp).getTime(), aim:aim?new Date(aim).getTime():null,
+      dest: val(c.DestinationDisplay)||val(mvj.DestinationName)||val(mvj.DirectionName)||"",
+      lineRef: val(mvj.LineRef)||"",
+      code: val(mvj.JourneyNote)||"",
+      status: (c.DepartureStatus||c.ArrivalStatus||"").toLowerCase(),
+      atStop: !!c.VehicleAtStop
+    });
+  }
+  return out;
+}
+/* Mémorise les directions vues à un arrêt, pour pouvoir les choisir dans les réglages */
+function learnDests(s,vs){
+  const have=new Set((s.dests||[]).map(normD)); let add=false;
+  vs.forEach(v=>{ if(v.dest&&!have.has(normD(v.dest))){ (s.dests=s.dests||[]).push(v.dest); have.add(normD(v.dest)); add=true; } });
+  if(add){ s.dests=s.dests.slice(-40); saveStops(); }
+}
+
+/* ---------- État ---------- */
+const state = { transit:{}, velib:[], lastOk:null, err:{} };
+
+async function loadTransit(){
+  if(!myStops.length) return;
+  if(!cfg.prim){ myStops.forEach(s=>state.err[s.id]=new Error("nokey")); return; }
+  await Promise.all(myStops.map(async s=>{
+    try{
+      let vs = await stopVisits(s.mon);
+      learnDests(s,vs);
+      const hl=s.hideL||[], hd=s.hideD||[];
+      vs = vs.filter(v=>!hl.includes(lineKey(v.lineRef)) && !hd.includes(normD(v.dest)))
+             .filter(v=>v.t>Date.now()-60000).sort((a,b)=>a.t-b.t);
+      /* une même course peut apparaître sur deux quais : on dédoublonne */
+      const seen=new Set(); vs=vs.filter(v=>{const k=Math.round(v.t/30000)+v.dest+lineKey(v.lineRef); if(seen.has(k)) return false; seen.add(k); return true;});
+      state.transit[s.id]=vs.slice(0,5); state.err[s.id]=null;
+    }catch(e){ state.err[s.id]=e; }
+  }));
+}
+
+function velRec(r,v){
+  const g=r.coordonnees_geo||{};
+  return {name:r.name||v.name, code:v.code, mech:+r.mechanical||0, eb:+r.ebike||0, docks:+r.numdocksavailable||0,
+    ok:String(r.is_renting).toUpperCase()!=="NON", cap:+r.capacity||0, town:r.nom_arrondissement_communes||v.town||"", coord:g.lat!=null?{lat:+g.lat,lon:+g.lon}:null};
+}
+let velibInfo = store.get("velibInfo2", null);
+async function loadVelib(){
+  if(!myVelib.length){ state.velib=[]; return; }
+  try{
+    const where=myVelib.map(v=>'stationcode="'+String(v.code).replace(/"/g,"")+'"').join(" or ");
+    const j=await getJSON(PARIS_OD+"?limit=50&where="+encodeURIComponent(where),{},true);
+    const recs=j.results||[];
+    state.velib=myVelib.map(v=>{ const r=recs.find(x=>String(x.stationcode)===String(v.code)); return r?velRec(r,v):null; });
+    state.err.velib=null; return;
+  }catch(e1){ /* on tente la source officielle Vélib' */ }
+  try{
+    if(!velibInfo || Date.now()-velibInfo.at>86400000){
+      const inf=await getJSON(GBFS+"station_information.json",{},!cfg.proxy);
+      velibInfo={at:Date.now(), st:(inf.data.stations||[]).map(x=>({id:String(x.station_id), code:String(x.stationCode), name:x.name, lat:+x.lat, lon:+x.lon}))};
+      store.set("velibInfo2",velibInfo);
+    }
+    const s=await getJSON(GBFS+"station_status.json",{},!cfg.proxy), all=s.data.stations||[];
+    state.velib=myVelib.map(v=>{
+      const i=velibInfo.st.find(x=>x.code===String(v.code)); if(!i) return null;
+      const st=all.find(x=>String(x.station_id)===i.id); if(!st) return null;
+      const ty=st.num_bikes_available_types||[];
+      return {name:i.name, code:v.code, mech:ty.reduce((a,t)=>a+(t.mechanical||0),0), eb:ty.reduce((a,t)=>a+(t.ebike||0),0),
+        docks:st.num_docks_available, ok:!!st.is_renting, town:v.town||"", coord:{lat:i.lat,lon:i.lon}};
+    });
+    state.err.velib=null;
+  }catch(e){ state.err.velib=e; }
+}
+
+/* ---------- Rendu transports ---------- */
+function errText(e){
+  const m=String((e&&e.message)||e||"");
+  if(m==="nokey") return "clé PRIM à ajouter dans ⚙︎";
+  if(/introuvable/i.test(m)) return "introuvable";
+  if(/HTTP 40[13]/.test(m)) return "clé refusée ("+m.replace("HTTP ","code ")+")";
+  if(/HTTP 429/.test(m)) return "quota du jour atteint";
+  if(/HTTP/.test(m)) return "le serveur répond "+m.replace("HTTP ","code ");
+  if(/abort/i.test(m)) return "délai dépassé";
+  return "connexion bloquée par le navigateur";
+}
+const minsTo = t => Math.floor((t-Date.now())/60000);
+function minHTML(mn){ return mn<=0 ? '<span class="m now">à quai</span>' : '<span class="m">'+mn+'<small>min</small></span>'; }
+
+function stopHTML(s){
+  const vs=(state.transit[s.id]||[]), walk=walkOf(s);
+  const ls=(s.lines||[]).filter(l=>!(s.hideL||[]).includes(l.k));
+  let rows = vs.filter(v=>minsTo(v.t)>=0).slice(0,4).map(v=>{
+    const mn=minsTo(v.t), late=v.aim?Math.round((v.t-v.aim)/60000):0;
+    const cxl=/cancel|annul|noreport/.test(v.status);
+    const tag = cxl ? '<span class="tag cxl">Supprimé</span>' : late>=2 ? '<span class="tag late">+'+late+' min</span>' : (v.atStop?'<span class="tag">À quai</span>':'<span class="tag">'+fmtT.format(new Date(v.t))+'</span>');
+    const cls = cxl?"cancel":(walk&&mn<walk?"miss":"");
+    const l=lineOf(s,lineKey(v.lineRef));
+    return '<li class="'+cls+'">'+minHTML(mn)+'<span class="dest">'+(ls.length>1&&l?lbadge(l)+' ':'')+esc(v.dest)+(v.code?'<span class="code">'+esc(v.code)+'</span>':'')+'</span>'+tag+'</li>';
+  }).join("");
+  if(!rows) rows = state.err[s.id] ? '<li><span class="empty">Horaires indisponibles · '+esc(errText(state.err[s.id]))+'</span></li>'
+                                    : '<li><span class="empty">Aucun passage annoncé pour le moment.</span></li>';
+  const dir = (s.hideD&&s.hideD.length) ? "Directions choisies" : "Toutes directions";
+  return '<div class="stop"><h3>'+ls.slice(0,4).map(lbadge).join("")+' '+MODE_IC[stopMode(s)]+' '+esc(s.name)+'</h3><div class="dir">'+dir+(walk?' · '+walk+' min à pied':'')+'</div><ul class="rows">'+rows+'</ul></div>';
+}
+function velibHTML(d,v){
+  if(!d) return '<div class="stop"><h3><span class="badge velib">V</span> 🚲 '+esc(v.name)+'</h3><div class="empty">'+(state.err.velib?'Données indisponibles · '+esc(errText(state.err.velib)):'Station introuvable dans les données Vélib\'.')+'</div></div>';
+  const tot=d.mech+d.eb+d.docks||1, walk=walkOfV(v);
+  return '<div class="stop"><h3><span class="badge velib">V</span> 🚲 '+esc(d.name)+'</h3><div class="dir">'+esc(d.town||"")+(walk?' · '+walk+' min à pied':'')+(d.ok?'':' · station fermée')+'</div>'+
+    '<div class="bikes">'+
+      '<div class="bk"><span class="n'+(d.mech?'':' zero')+'">'+d.mech+'</span><span class="lb">mécaniques</span></div>'+
+      '<div class="bk"><span class="n'+(d.eb?'':' zero')+'">'+d.eb+'</span><span class="lb">électriques ⚡</span></div>'+
+      '<div class="bk"><span class="n'+(d.docks?'':' zero')+'">'+d.docks+'</span><span class="lb">places libres</span></div>'+
+    '</div><div class="bar" aria-hidden="true"><i class="me" style="width:'+(d.mech/tot*100)+'%"></i><i class="eb" style="width:'+(d.eb/tot*100)+'%"></i></div></div>';
+}
+
+function renderHero(){
+  const opts=[];
+  myStops.forEach(s=>(state.transit[s.id]||[]).forEach(v=>{
+    if(/cancel|annul/.test(v.status)) return;
+    const mn=minsTo(v.t), walk=walkOf(s), leave=mn-walk;
+    if(mn<0 || leave<0) return;
+    opts.push({s,v,mn,leave,l:lineOf(s,lineKey(v.lineRef))});
+  }));
+  opts.sort((a,b)=>a.leave-b.leave);
+  const best=opts[0]; const el=$("#best");
+  if(!best){ el.innerHTML='<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">'+(myStops.length?'Aucun départ annoncé pour le moment.':'Ajoutez vos arrêts dans ⚙︎ Réglages.')+'</div>'; $("#next3").innerHTML=""; return; }
+  const walking=walkOf(best.s)>0, ic=o=>MODE_IC[o.l?o.l.mode:stopMode(o.s)];
+  el.innerHTML='<div class="k">'+(walking?'Partez dans':'Prochain départ')+'</div>'+
+    '<div class="main"><span class="min">'+(walking?best.leave:Math.max(best.mn,0))+'<small>min</small></span><span class="what">'+ic(best)+' '+esc(lineName(best.l))+'</span></div>'+
+    '<div class="where">'+esc(best.s.name)+' · départ '+fmtT.format(new Date(best.v.t))+' · vers '+esc(best.v.dest)+'</div>';
+  const others=[]; const used=new Set([best.s.id+best.v.t]);
+  for(const o of opts){ if(others.length>=3) break; if(used.has(o.s.id+o.v.t)) continue; used.add(o.s.id+o.v.t); others.push(o); }
+  $("#next3").innerHTML=others.map(o=>'<div class="chip"><span class="t">'+o.mn+'<small>min</small></span><span class="l">'+ic(o)+' <b>'+esc(lineName(o.l))+'</b> · '+esc(o.s.name)+'</span></div>').join("");
+}
+
+function renderTransit(){
+  const g=$("#tgrid");
+  if(!myStops.length && !myVelib.length){
+    g.innerHTML='<div class="onb"><h3>Bienvenue dans Genkan 👋</h3><p>Ajoutez votre clé PRIM (gratuite), puis vos arrêts de bus, métro, tram ou RER et vos stations Vélib\'. Tout reste enregistré sur cet appareil, rien n\'est envoyé ailleurs.</p><button class="go" type="button" data-open-set>Ouvrir les réglages</button></div>';
+  } else {
+    g.innerHTML = GROUPS.map(G=>{
+      const ss=myStops.filter(s=>G.m.includes(stopMode(s))); if(!ss.length) return "";
+      return '<div class="col"><div class="eyebrow"><span class="jp">'+G.jp+'</span><span class="fr">'+G.fr+'</span></div>'+ss.map(stopHTML).join("")+'</div>';
+    }).join("") + (myVelib.length ? '<div class="col"><div class="eyebrow"><span class="jp">自転車</span><span class="fr">Vélib\' en direct</span></div>'+myVelib.map((v,i)=>velibHTML(state.velib[i],v)).join("")+'</div>' : "");
+  }
+  renderHero(); renderStamp(); renderWx();
+}
+$("#tgrid").addEventListener("click",e=>{ if(e.target.closest("[data-open-set]")) $("#openSet").click(); });
+
+function renderStamp(){
+  const el=$("#stamp");
+  const ago = state.lastOk ? Math.floor((Date.now()-state.lastOk)/60000) : null;
+  let t = ago===null ? "Chargement…" : (ago<1 ? "Mis à jour à l'instant" : "Mis à jour il y a "+ago+" min");
+  if(myStops.length && !cfg.prim) t += '<br><span class="demo">Clé PRIM à ajouter dans ⚙︎</span>';
+  else {
+    const bad = myStops.filter(s=>state.err[s.id]).map(s=>s.name);
+    if(state.err.velib && myVelib.length) bad.push("Vélib'");
+    if(bad.length) t += "<br><span class=\"dot\">·</span>Sans réponse : "+esc(bad.join(", "));
+  }
+  el.innerHTML=t;
+}
+
+/* ---------- Météo du jour (Open-Meteo) : page Transports + rythme d'arrosage des plantes ---------- */
+const PARIS_LL={lat:48.8566,lon:2.3522};
+let wx=store.get("wx2",null);
+const WMO=c=>c===0?["☀️","Ciel dégagé"]:c===1?["🌤️","Plutôt dégagé"]:c===2?["⛅","Partiellement nuageux"]:c===3?["☁️","Couvert"]:
+  (c===45||c===48)?["🌫️","Brouillard"]:(c>=51&&c<=57)?["🌦️","Bruine"]:(c>=61&&c<=67)?["🌧️","Pluie"]:(c>=71&&c<=77)?["🌨️","Neige"]:
+  (c>=80&&c<=82)?["🌦️","Averses"]:(c>=85&&c<=86)?["🌨️","Averses de neige"]:c>=95?["⛈️","Orage"]:["🌥️","—"];
+async function loadWeather(){
+  if(wx&&wx.days&&Date.now()-wx.at<30*60000) return;
+  const g=store.get("geo",null)||PARIS_LL;
+  const url="https://api.open-meteo.com/v1/forecast?latitude="+g.lat+"&longitude="+g.lon+
+    "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day"+
+    "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
+  try{
+    const j=await getJSON(url,{},true), H=j.hourly||{}, D=j.daily||{}, days={}, rain=[];
+    (H.time||[]).forEach((t,i)=>{
+      const d=t.slice(0,10), h=+t.slice(11,13);
+      if(!(d in days)) days[d]=0;
+      if(h>=13&&h<=20) days[d]+=(+H.sunshine_duration[i]||0)/3600;
+      if(H.precipitation_probability&&H.precipitation_probability[i]!=null) rain.push([t,+H.precipitation_probability[i]]);
+    });
+    const tmax={}, tmin={}; (D.time||[]).forEach((d,i)=>{ tmax[d]=D.temperature_2m_max[i]; tmin[d]=D.temperature_2m_min[i]; });
+    const now=Date.now(), keep=rain.filter(r=>{ const x=new Date(r[0]).getTime(); return x>now-3600000&&x<now+36*3600000; });
+    const c=j.current||{};
+    wx={at:now, days, tmax, tmin, rain:keep, cur:{t:c.temperature_2m, app:c.apparent_temperature, code:c.weather_code, day:c.is_day}};
+    store.set("wx2",wx);
+  }catch(e){ /* on garde la dernière météo connue */ }
+}
+function renderWx(){
+  const el=$("#wx"); if(!el) return;
+  if(!wx||!wx.cur){ el.innerHTML='<div class="wxm"><span class="wxi">🌥️</span><span class="wxd"><b>Météo indisponible pour le moment</b><span>Nouvel essai à la prochaine actualisation.</span></span></div>'; return; }
+  const k=dkey(Date.now()), c=wx.cur, w=WMO(+c.code), night=c.day===0&&(+c.code<=1);
+  const r1=v=>v==null?"–":Math.round(v);
+  const now=Date.now(), today=wx.rain.filter(r=>r[0].slice(0,10)===k&&new Date(r[0]).getTime()>=now-3600000);
+  const wet=today.find(r=>r[1]>=50);
+  const rainTxt = wet ? "Pluie probable vers "+(+wet[0].slice(11,13))+" h ("+wet[1]+" %)" :
+                  today.length ? "Pas de pluie prévue d'ici ce soir" : "Pluie : prévision indisponible";
+  const sun=wx.days[k], fmt=x=>x.toFixed(1).replace(".",",").replace(/,0$/,"");
+  el.innerHTML='<div class="wxm"><span class="wxi">'+(night?"🌙":w[0])+'</span><span class="wxt">'+r1(c.t)+'°<small>ressenti '+r1(c.app)+'°</small></span></div>'+
+    '<div class="wxd"><b>'+esc(w[1])+'</b><span>Min '+r1(wx.tmin[k])+'° · max '+r1(wx.tmax[k])+'°</span></div>'+
+    '<div class="wxd"><b>'+(wet?'☔ ':'🌂 ')+esc(rainTxt)+'</b>'+(sun!=null?'<span>☀️ '+fmt(sun)+' h de soleil cet après-midi sur la façade</span>':'')+'</div>';
+}
+
+/* ---------- Cycle d'actualisation ---------- */
+let nextAt=0, busy=false;
+const C = 2*Math.PI*21.5; const ring=$("#ringc"); ring.style.strokeDasharray=C;
+async function refreshAll(){
+  if(busy) return; busy=true; $("#refresh").classList.add("spin");
+  try{ await Promise.all([loadTransit(), loadVelib(), page===1?loadHome():Promise.resolve(), loadPlants()]); state.lastOk=Date.now(); }
+  finally{ busy=false; $("#refresh").classList.remove("spin"); nextAt=Date.now()+Math.max(1,+cfg.every||5)*60000; renderTransit(); }
+}
+setInterval(()=>{
+  const span=Math.max(1,+cfg.every||5)*60000, left=Math.max(0,nextAt-Date.now());
+  ring.style.strokeDashoffset = C*(left/span);
+  if(left<=0 && !busy) refreshAll();
+},1000);
+setInterval(()=>{ renderTransit(); }, 20000); // les minutes se recalculent sans attendre le réseau
+$("#refresh").addEventListener("click", refreshAll);
+
+/* ---------- Maison (Home Assistant, relié à Google Home) ---------- */
+const DOMAINS = [
+  {d:"light", title:"Lumières", ic:"💡"},
+  {d:"switch", title:"Prises", ic:"🔌"},
+  {d:"climate", title:"Chauffage", ic:"🌡️"},
+  {d:"cover", title:"Volets", ic:"🪟"},
+  {d:"lock", title:"Serrures", ic:"🔒"},
+  {d:"fan", title:"Ventilation", ic:"🌀"},
+  {d:"media_player", title:"Musique & TV", ic:"🎵"},
+  {d:"scene", title:"Ambiances", ic:"🍵"}
+];
+let home = {entities:[], demo:true, err:null};
+function demoHome(){ return [
+  {entity_id:"light.salon",state:"on",attributes:{friendly_name:"Salon"}},
+  {entity_id:"light.cuisine",state:"off",attributes:{friendly_name:"Cuisine"}},
+  {entity_id:"light.chambre",state:"on",attributes:{friendly_name:"Chambre"}},
+  {entity_id:"light.entree",state:"off",attributes:{friendly_name:"Entrée"}},
+  {entity_id:"switch.cafetiere",state:"on",attributes:{friendly_name:"Cafetière"}},
+  {entity_id:"switch.bureau",state:"off",attributes:{friendly_name:"Bureau"}},
+  {entity_id:"climate.sejour",state:"heat",attributes:{friendly_name:"Séjour",current_temperature:20.5,temperature:20}},
+  {entity_id:"cover.salon",state:"open",attributes:{friendly_name:"Volets salon"}},
+  {entity_id:"lock.porte",state:"unlocked",attributes:{friendly_name:"Porte d'entrée"}},
+  {entity_id:"media_player.enceinte",state:"playing",attributes:{friendly_name:"Enceinte salon"}},
+  {entity_id:"scene.depart",state:"scening",attributes:{friendly_name:"Départ"}},
+  {entity_id:"scene.soiree",state:"scening",attributes:{friendly_name:"Soirée douce"}}
+]; }
+const haReady = () => cfg.haurl && cfg.hatok;
+const haBase = () => cfg.haurl.replace(/\/+$/,"");
+/* ---------- Mode Google Home (sans matériel) ---------- */
+const IS_ANDROID = /Android/i.test(navigator.userAgent);
+const GH_WEB = "https://home.google.com";
+const GH_APP = "intent://#Intent;package=com.google.android.apps.chromecast.app;S.browser_fallback_url="+encodeURIComponent(GH_WEB)+";end";
+const CHECK = [
+  {k:"light", ic:"💡", t:"Lumières éteintes"},
+  {k:"heat",  ic:"🌡️", t:"Chauffage en éco"},
+  {k:"win",   ic:"🪟", t:"Fenêtres fermées"},
+  {k:"plug",  ic:"🔌", t:"Plaques et fer coupés"},
+  {k:"keys",  ic:"🔑", t:"Clés, carte Navigo, téléphone"},
+  {k:"door",  ic:"🚪", t:"Porte verrouillée"}
+];
+const today = () => new Date().toDateString();
+function getChecks(){ const c=store.get("checks",null); return c&&c.day===today()?c:{day:today(),done:{}}; }
+function renderGoogle(){
+  $("#goBtn").hidden=true;
+  const gb=$("#ghBtn"); gb.hidden=false;
+  gb.href = IS_ANDROID ? GH_APP : GH_WEB;
+  if(IS_ANDROID) gb.removeAttribute("target"); else { gb.target="_blank"; gb.rel="noopener"; }
+  const c=getChecks(), n=CHECK.filter(x=>c.done[x.k]).length;
+  $("#homeSummary").innerHTML = n===CHECK.length ? "<b>Tout est prêt ✨</b> Bonne route." :
+    "Lancez votre routine <b>« Je pars »</b> dans Google Home, puis cochez la liste. <b>"+n+" / "+CHECK.length+"</b>";
+  $("#sections").className="gh";
+  $("#sections").innerHTML =
+    '<div class="sec"><h4>🍃 Avant de fermer la porte</h4><div class="check">'+
+      CHECK.map(x=>'<button class="tile'+(c.done[x.k]?' on':'')+'" data-chk="'+x.k+'" aria-pressed="'+!!c.done[x.k]+'"><span class="ic">'+x.ic+'</span><span class="nm">'+esc(x.t)+'</span><span class="st">'+(c.done[x.k]?'Fait':'À vérifier')+'</span></button>').join("")+
+    '</div><button class="reset" data-chk="__reset">Tout décocher</button></div>'+
+    '<div class="sec"><h4>🏠 Créer la routine « Je pars »</h4><div class="guide"><ol>'+
+      '<li>Dans l\'app Google Home, ouvrez l\'onglet <b>Automatisations</b> et appuyez sur <b>+</b>.</li>'+
+      '<li>Choisissez une routine du foyer et nommez-la « Je pars ».</li>'+
+      '<li>Déclencheur : la phrase « Je pars », par exemple.</li>'+
+      '<li>Actions : éteindre toutes les lumières, mettre le chauffage en éco, éteindre la TV.</li>'+
+    '</ol><p>Elle se lance ensuite d\'un appui dans l\'onglet Automatisations, ou à la voix. La liste à cocher se remet à zéro chaque jour.</p></div></div>';
+  $("#hanote").innerHTML = '<span class="tag">Google Home · sans boîtier</span><a href="'+GH_WEB+'" target="_blank" rel="noopener">Ouvrir la version web</a>';
+}
+$("#sections").addEventListener("click", ev=>{
+  const b=ev.target.closest("[data-chk]"); if(!b) return;
+  const c=getChecks();
+  if(b.dataset.chk==="__reset") c.done={}; else c.done[b.dataset.chk]=!c.done[b.dataset.chk];
+  store.set("checks",c); renderGoogle();
+  if(CHECK.every(x=>c.done[x.k])) toast("Tout est prêt 🍃 Bonne route.");
+});
+
+async function loadHome(){
+  if(!haReady()){ renderGoogle(); return; }
+  $("#ghBtn").hidden=true; $("#goBtn").hidden=false; $("#sections").className="sections";
+  try{
+    const r = await fetch(haBase()+"/api/states",{headers:{Authorization:"Bearer "+cfg.hatok}});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const all = await r.json();
+    home={entities:all.filter(e=>DOMAINS.some(x=>e.entity_id.startsWith(x.d+"."))).filter(e=>!(e.attributes||{}).hidden),demo:false,err:null};
+  }catch(e){ home.err=e; if(!home.entities.length){ home.entities=[]; } }
+  /* Boîtier présent mais sans lumières ni prises (seulement les capteurs des plantes) : on garde le mode Google Home */
+  if(!home.err && !home.entities.length){ renderGoogle(); return; }
+  renderHome();
+}
+async function haCall(domain, service, data){
+  if(home.demo){ demoApply(domain,service,data); return; }
+  const r = await fetch(haBase()+"/api/services/"+domain+"/"+service,{method:"POST",headers:{Authorization:"Bearer "+cfg.hatok,"Content-Type":"application/json"},body:JSON.stringify(data||{})});
+  if(!r.ok) throw new Error("HTTP "+r.status);
+  setTimeout(loadHome, 600);
+}
+function demoApply(domain,service,data){
+  const ids=[].concat(data.entity_id||[]);
+  home.entities.forEach(e=>{
+    const hit = ids.includes("all") ? e.entity_id.startsWith(domain+".") : ids.includes(e.entity_id);
+    if(!hit) return;
+    if(service==="turn_on") e.state="on"; else if(service==="turn_off") e.state="off";
+    else if(service==="toggle") e.state= e.state==="on"?"off":"on";
+    else if(service==="open_cover") e.state="open"; else if(service==="close_cover") e.state="closed";
+    else if(service==="lock") e.state="locked"; else if(service==="unlock") e.state="unlocked";
+    else if(service==="media_pause") e.state="paused"; else if(service==="media_play") e.state="playing";
+    else if(service==="set_temperature") e.attributes.temperature=data.temperature;
+  });
+  renderHome();
+}
+const nm = e => (e.attributes&&e.attributes.friendly_name)||e.entity_id.split(".")[1];
+const STATE_FR = {on:"Allumé",off:"Éteint",open:"Ouverts",closed:"Fermés",opening:"Ouverture…",closing:"Fermeture…",locked:"Verrouillée",unlocked:"Déverrouillée",playing:"En lecture",paused:"En pause",idle:"Inactif",unavailable:"Indisponible",heat:"Chauffe",cool:"Clim",auto:"Auto"};
+const isOn = e => ["on","open","unlocked","playing","heat","cool","auto","heat_cool"].includes(e.state);
+
+function renderHome(){
+  const ents=home.entities;
+  const lights=ents.filter(e=>e.entity_id.startsWith("light.")&&e.state==="on").length;
+  const plugs=ents.filter(e=>e.entity_id.startsWith("switch.")&&e.state==="on").length;
+  const open=ents.filter(e=>e.entity_id.startsWith("lock.")&&e.state==="unlocked").length;
+  const clim=ents.find(e=>e.entity_id.startsWith("climate."));
+  const bits=[];
+  bits.push(lights? "<b>"+lights+" lumière"+(lights>1?"s":"")+" allumée"+(lights>1?"s":"")+"</b>" : "Toutes les lumières sont éteintes ✨");
+  if(plugs) bits.push("<b>"+plugs+" prise"+(plugs>1?"s":"")+" active"+(plugs>1?"s":"")+"</b>");
+  if(open) bits.push("<b>porte déverrouillée</b>");
+  if(clim&&clim.attributes.current_temperature!=null) bits.push(clim.attributes.current_temperature+" °C à l'intérieur");
+  $("#homeSummary").innerHTML = home.err && !ents.length ? "Home Assistant ne répond pas. Vérifiez l'adresse et le jeton dans ⚙︎." : bits.join(" · ");
+
+  $("#sections").innerHTML = DOMAINS.map(D=>{
+    const list=ents.filter(e=>e.entity_id.startsWith(D.d+"."));
+    if(!list.length) return "";
+    return '<div class="sec"><h4>'+D.ic+' '+D.title+'</h4><div class="tiles">'+list.map(e=>tile(D,e)).join("")+'</div></div>';
+  }).join("");
+
+  const n=$("#hanote");
+  n.innerHTML = (home.demo ? '<span class="tag">Exemple · reliez Home Assistant dans ⚙︎</span>' : (home.err?'<span class="tag late">Connexion perdue, nouvel essai dans une minute</span>':'<span class="tag">Home Assistant connecté</span>'))+
+    '<a href="intent://#Intent;package=com.google.android.apps.chromecast.app;end">Ouvrir l\'app Google Home</a>';
+}
+function tile(D,e){
+  const id=esc(e.entity_id), on=isOn(e), st=STATE_FR[e.state]||e.state;
+  if(D.d==="climate"){
+    const a=e.attributes||{};
+    return '<div class="tile wide'+(on?'':'')+'"><div class="nm">'+esc(nm(e))+' · '+esc(st)+'</div><div class="thermo"><span class="tv">'+(a.current_temperature!=null?a.current_temperature:"–")+'°<small> consigne '+(a.temperature!=null?a.temperature:"–")+'°</small></span>'+
+      '<span class="pm"><button data-act="temp" data-id="'+id+'" data-v="-0.5" aria-label="Baisser">−</button><button data-act="temp" data-id="'+id+'" data-v="0.5" aria-label="Monter">+</button></span></div></div>';
+  }
+  if(D.d==="cover"){
+    return '<div class="tile wide"><div class="nm">'+D.ic+' '+esc(nm(e))+'</div><div class="thermo"><span class="st">'+esc(st)+'</span><span class="duo"><button data-act="cover" data-s="open_cover" data-id="'+id+'">Ouvrir</button><button data-act="cover" data-s="close_cover" data-id="'+id+'">Fermer</button></span></div></div>';
+  }
+  if(D.d==="scene"){
+    return '<button class="tile" data-act="scene" data-id="'+id+'"><span class="ic">'+D.ic+'</span><span class="nm">'+esc(nm(e))+'</span><span class="st">Lancer</span></button>';
+  }
+  const ic = D.d==="lock" ? (e.state==="locked"?"🔒":"🔓") : D.ic;
+  return '<button class="tile'+(on?' on':'')+'" data-act="toggle" data-d="'+D.d+'" data-id="'+id+'" aria-pressed="'+on+'"><span class="ic">'+ic+'</span><span class="nm">'+esc(nm(e))+'</span><span class="st">'+esc(st)+'</span></button>';
+}
+$("#sections").addEventListener("click", async ev=>{
+  const b=ev.target.closest("[data-act]"); if(!b) return;
+  const id=b.dataset.id, e=home.entities.find(x=>x.entity_id===id); if(!e) return;
+  const tl=b.closest(".tile"); tl&&tl.classList.add("busy");
+  try{
+    const act=b.dataset.act;
+    if(act==="toggle"){
+      const d=b.dataset.d;
+      if(d==="lock") await haCall("lock", e.state==="locked"?"unlock":"lock", {entity_id:id});
+      else if(d==="media_player") await haCall("media_player", e.state==="playing"?"media_pause":"media_play", {entity_id:id});
+      else await haCall(d, e.state==="on"?"turn_off":"turn_on", {entity_id:id});
+    } else if(act==="temp"){
+      const t=Math.round(((+e.attributes.temperature||19)+(+b.dataset.v))*2)/2;
+      await haCall("climate","set_temperature",{entity_id:id,temperature:t}); toast("Consigne réglée à "+t+" °C");
+    } else if(act==="cover"){ await haCall("cover", b.dataset.s, {entity_id:id}); }
+    else if(act==="scene"){ await haCall("scene","turn_on",{entity_id:id}); toast("Ambiance « "+nm(e)+" » lancée"); }
+  }catch(err){ toast("La commande n'est pas passée. Réessayez."); }
+  finally{ tl&&tl.classList.remove("busy"); }
+});
+
+/* « Je pars » : deux appuis pour confirmer */
+const go=$("#goBtn"); let armed=null;
+go.addEventListener("click", async ()=>{
+  if(!armed){ go.classList.add("confirm"); go.textContent="Confirmer ?"; armed=setTimeout(()=>{armed=null;go.classList.remove("confirm");go.textContent="Je pars";},4000); return; }
+  clearTimeout(armed); armed=null; go.classList.remove("confirm"); go.textContent="Je pars";
+  try{
+    if(cfg.hadep){ const d=cfg.hadep.split(".")[0]; await haCall(d==="script"?"script":"scene","turn_on",{entity_id:cfg.hadep}); }
+    else { await haCall("light","turn_off",{entity_id:"all"}); await haCall("switch","turn_off",{entity_id:"all"}); }
+    toast("Bonne route 🍃 La maison se met en veille.");
+  }catch(e){ toast("Home Assistant n'a pas répondu."); }
+});
+
+/* ---------- Itinéraires (calculateur Île-de-France Mobilités) ---------- */
+(function(){ const mq=window.matchMedia("(max-width:600px)"), set=()=>{ $("#q").placeholder=mq.matches?"Où allez-vous ?":"Où allez-vous ? Une adresse, une gare, un lieu…"; };
+  set(); try{ mq.addEventListener("change",set); }catch(e){ mq.addListener&&mq.addListener(set); } })();
+const qIn=$("#q"), sugg=$("#sugg"), routeEl=$("#route"), live=$("#live");
+let suggList=[], suggSel=-1, suggT=null, suggSeq=0, chosen=null, routeSeq=0, routeIdle=null;
+const TYPE_FR={address:"Adresse",stop_area:"Gare · arrêt",poi:"Lieu",administrative_region:"Ville"};
+const TYPE_IC={address:"📍",stop_area:"🚉",poi:"⭐",administrative_region:"🏙️"};
+function coordOf(p){ const o=p[p.embedded_type]||{}; const c=o.coord; return c?{lat:+c.lat,lon:+c.lon}:null; }
+async function searchPlaces(q){
+  const j=await primGet(NAV+"/places?q="+encodeURIComponent(q)+"&type[]=address&type[]=stop_area&type[]=poi&type[]=administrative_region&count=6");
+  return (j.places||[]).map(p=>({id:p.id,name:p.name,type:p.embedded_type,coord:coordOf(p)}));
+}
+function showSugg(){
+  if(!suggList.length){ sugg.hidden=true; sugg.innerHTML=""; return; }
+  sugg.innerHTML=suggList.map((p,i)=>'<li role="option" data-i="'+i+'" aria-selected="'+(i===suggSel)+'"><span>'+(TYPE_IC[p.type]||"📍")+'</span><span>'+esc(p.name)+'</span><span class="ty">'+esc(TYPE_FR[p.type]||"")+'</span></li>').join("");
+  sugg.hidden=false;
+}
+qIn.addEventListener("input",()=>{
+  chosen=null; $("#qclr").hidden=!qIn.value; armRouteIdle();
+  clearTimeout(suggT); const q=qIn.value.trim();
+  if(q.length<3||!cfg.prim){ suggList=[]; showSugg(); return; }
+  suggT=setTimeout(async()=>{ const my=++suggSeq; try{ const r=await searchPlaces(q); if(my!==suggSeq) return; suggList=r; suggSel=-1; showSugg(); }catch(e){} },350);
+});
+qIn.addEventListener("keydown",e=>{
+  if(sugg.hidden) return;
+  if(e.key==="ArrowDown"){ e.preventDefault(); suggSel=Math.min(suggList.length-1,suggSel+1); showSugg(); }
+  else if(e.key==="ArrowUp"){ e.preventDefault(); suggSel=Math.max(-1,suggSel-1); showSugg(); }
+  else if(e.key==="Escape"){ suggList=[]; showSugg(); }
+});
+qIn.addEventListener("blur",()=>setTimeout(()=>{ suggList=[]; showSugg(); },200));
+sugg.addEventListener("mousedown",e=>e.preventDefault());
+sugg.addEventListener("click",e=>{ const li=e.target.closest("li"); if(li) pick(suggList[+li.dataset.i]); });
+function pick(p){ if(!p) return; chosen=p; qIn.value=p.name; suggList=[]; showSugg(); planRoute(); }
+$("#qclr").addEventListener("click",()=>{ closeRoute(); qIn.focus(); });
+$("#sform").addEventListener("submit",e=>{ e.preventDefault(); if(suggSel>=0&&suggList[suggSel]) return pick(suggList[suggSel]); suggList=[]; showSugg(); planRoute(); });
+
+/* Point de départ : la position de la tablette, réglée une fois dans ⚙︎. Repli : adresse des réglages. */
+let originSrc="geo";
+function tabletPos(){
+  return new Promise((res,rej)=>{
+    const g=store.get("geo",null);
+    if(g) return res(g);
+    if(!("geolocation" in navigator)) return rej(new Error("nogeo"));
+    navigator.geolocation.getCurrentPosition(p=>{
+      const v={lat:+p.coords.latitude.toFixed(5),lon:+p.coords.longitude.toFixed(5),at:Date.now()};
+      store.set("geo",v); res(v);
+    },()=>rej(new Error("nogeo")),{enableHighAccuracy:true,timeout:10000,maximumAge:3600000});
+  });
+}
+async function homePlace(){
+  try{
+    const g=await tabletPos(); originSrc="geo";
+    return {id:g.lon+";"+g.lat,name:"Position de la tablette",coord:{lat:g.lat,lon:g.lon}};
+  }catch(e){ originSrc=cfg.home?"home":"default"; }
+  const q=cfg.home; if(!q) throw new Error("Indiquez la position de la tablette dans ⚙︎ Réglages.");
+  const h=store.get("homePlace",null);
+  if(h&&h.q===q) return h;
+  const r=(await searchPlaces(q))[0];
+  if(!r) throw new Error("Votre adresse de départ est introuvable. Corrigez-la dans ⚙︎.");
+  r.q=q; store.set("homePlace",r); return r;
+}
+const ndt=s=>s?new Date(+s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8),+s.slice(9,11),+s.slice(11,13),+s.slice(13,15)||0):null;
+const hex=c=>/^[0-9a-f]{6}$/i.test(c||"")?"#"+c:null;
+function normJ(j){
+  const steps=[];
+  (j.sections||[]).forEach(s=>{
+    const d=s.duration||0, t=ndt(s.departure_date_time);
+    if(s.type==="public_transport"){
+      const di=s.display_informations||{};
+      steps.push({k:"pt",t,dur:d,mode:((di.commercial_mode||"")+" "+(di.physical_mode||"")).toLowerCase(),code:di.code||di.label||"",color:hex(di.color),tcolor:hex(di.text_color),
+        dir:di.direction||di.headsign||"",from:(s.from||{}).name,to:(s.to||{}).name,stops:Math.max(0,(s.stop_date_times||[]).length-1)});
+    } else if(s.type==="street_network"||s.type==="crow_fly"){
+      const m=s.mode||"walking"; if(d<60&&m==="walking") return;
+      steps.push({k:m==="car"?"car":/bike/.test(m)?"bike":"walk",t,dur:d,to:(s.to||{}).name});
+    } else if(s.type==="transfer"){ if(d>=60) steps.push({k:"transfer",t,dur:d}); }
+    else if(s.type==="waiting"){ if(d>=120) steps.push({k:"wait",t,dur:d}); }
+  });
+  return {dep:ndt(j.departure_date_time),arr:ndt(j.arrival_date_time),dur:j.duration||0,walk:(j.durations||{}).walking||0,transfers:j.nb_transfers||0,steps};
+}
+async function navJourneys(f,t,extra){
+  const j=await primGet(NAV+"/journeys?from="+encodeURIComponent(f.id)+"&to="+encodeURIComponent(t.id)+"&count=5"+(extra||""));
+  return (j.journeys||[]).map(normJ);
+}
+const RE_METRO=/m[ée]tro/, RE_RER=/\brer\b|rapidtransit/;
+const hasM=(j,re)=>j.steps.some(s=>s.k==="pt"&&re.test(s.mode));
+async function routeMetro(f,t){
+  const js=await navJourneys(f,t,"&forbidden_uris[]=physical_mode:RapidTransit&forbidden_uris[]=physical_mode:LocalTrain&forbidden_uris[]=physical_mode:Train");
+  return js.find(j=>hasM(j,RE_METRO))||js[0]||null;
+}
+async function routeRer(f,t){
+  const js=await navJourneys(f,t,"");
+  return js.find(j=>hasM(j,RE_RER))||js[0]||null;
+}
+/* Vélib' : on part de la station suivie la mieux fournie, on roule jusqu'à la station la plus proche de l'arrivée qui a des places libres. */
+const hav=(a,b)=>{ const R=6371000, r=x=>x*Math.PI/180, dLa=r(b.lat-a.lat), dLo=r(b.lon-a.lon);
+  const h=Math.sin(dLa/2)**2+Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.sqrt(h)); };
+const walkSec=(a,b)=>Math.round(hav(a,b)*1.3/1.25);           /* 4,5 km/h, détours compris */
+const pt=c=>c.lon+";"+c.lat;
+async function dropStation(dest){
+  const P="geom'POINT("+dest.lon+" "+dest.lat+")'";
+  const url=PARIS_OD+"?limit=1&where="+encodeURIComponent("within_distance(coordonnees_geo, "+P+", 700m) and numdocksavailable>0")+"&order_by="+encodeURIComponent("distance(coordonnees_geo, "+P+")");
+  const r=((await getJSON(url,{},true)).results||[])[0];
+  if(!r||!r.coordonnees_geo) return null;
+  return {name:r.name,docks:+r.numdocksavailable||0,coord:{lat:+r.coordonnees_geo.lat,lon:+r.coordonnees_geo.lon}};
+}
+async function bikeSec(a,b,ebike){
+  let sec=null;
+  try{
+    const js=await navJourneys({id:pt(a)},{id:pt(b)},"&first_section_mode[]=bike&last_section_mode[]=bike&direct_path=only&direct_path_mode[]=bike");
+    const j=js.find(x=>x.steps.some(s=>s.k==="bike")&&!x.steps.some(s=>s.k==="pt")); if(j) sec=j.dur;
+  }catch(e){}
+  if(sec==null) sec=Math.round(hav(a,b)*1.3/(15/3.6));    /* repli : 15 km/h */
+  return ebike?Math.round(sec*0.8):sec;                     /* électrique : environ 20 % plus rapide */
+}
+async function routeBike(from,to){
+  const st=(state.velib||[]).filter(v=>v&&v.coord&&v.ok!==false&&(v.mech+v.eb)>0).sort((a,b)=>(b.mech+b.eb)-(a.mech+a.eb))[0];
+  if(!st) return {none:"Aucun vélo disponible dans vos stations Vélib' pour le moment."};
+  if(!from.coord||!to.coord) return null;
+  const drop=await dropStation(to.coord).catch(()=>null);
+  const end=drop?drop.coord:to.coord, eb=st.eb>0;
+  const w1=walkSec(from.coord,st.coord), b=await bikeSec(st.coord,end,eb), w2=drop?walkSec(drop.coord,to.coord):0;
+  const t0=Date.now(), tBike=t0+(w1+60)*1000, tW2=tBike+b*1000+60000, arr=new Date(tW2+w2*1000);
+  const steps=[{k:"walk",t:new Date(t0),dur:w1,to:"Vélib' "+st.name,note:st.mech+st.eb+" vélo"+(st.mech+st.eb>1?"s":"")+" dispo"+(st.eb?", dont "+st.eb+" ⚡":"")},
+               {k:"bike",t:new Date(tBike),dur:b,to:drop?"Vélib' "+drop.name:to.name,note:drop?drop.docks+" place"+(drop.docks>1?"s":"")+" libre"+(drop.docks>1?"s":"")+" pour déposer":"Station de dépôt à repérer près de l'arrivée"}];
+  if(drop&&w2>=60) steps.push({k:"walk",t:new Date(tW2),dur:w2,to:to.name});
+  return {bike:true,pickCoord:st.coord,pickName:st.name,dep:new Date(t0),arr,dur:Math.round((arr-t0)/1000),walk:w1+w2,transfers:0,steps,
+    info:"Vélo à prendre à <b>"+esc(st.name)+"</b>"+(eb?" · électrique ⚡ conseillé":" · mécanique")};
+}
+const mins=sec=>Math.max(1,Math.round(sec/60))+" min";
+const dtxt=sec=>{ const m=Math.max(1,Math.round(sec/60)); return m<60? m+"<small> min</small>" : Math.floor(m/60)+"<small> h </small>"+String(m%60).padStart(2,"0"); };
+function stepIcon(s){
+  if(s.k==="walk") return "🚶"; if(s.k==="bike") return "🚲"; if(s.k==="car") return "🚗"; if(s.k==="transfer") return "🔁"; if(s.k==="wait") return "⏳";
+  return RE_METRO.test(s.mode)?"🚇":/rer|train|transilien/.test(s.mode)?"🚆":/tram/.test(s.mode)?"🚊":"🚌";
+}
+const badge2=s=>'<span class="lb2" style="background:'+(s.color||"var(--ai)")+';color:'+(s.tcolor||"var(--card)")+'">'+esc(s.code)+'</span>';
+function legsHTML(j){
+  return j.steps.filter(s=>s.k!=="transfer"&&s.k!=="wait").map(s=> s.k==="pt" ? '<span>'+stepIcon(s)+' '+badge2(s)+'</span>' : '<span class="walk">'+stepIcon(s)+' '+mins(s.dur)+'</span>').join('<span class="sep">›</span>');
+}
+function stepsHTML(j){
+  return '<ol class="steps">'+j.steps.map(s=>{
+    let main, sub="";
+    if(s.k==="pt"){ main=stepIcon(s)+" "+badge2(s)+" vers "+esc(s.dir); sub=esc(s.from)+" → "+esc(s.to)+(s.stops?" · "+s.stops+" arrêt"+(s.stops>1?"s":""):""); }
+    else if(s.k==="walk"){ main="🚶 Marcher "+mins(s.dur); sub=s.to?"jusqu'à "+esc(s.to):""; }
+    else if(s.k==="bike"){ main="🚲 Vélib' "+mins(s.dur); sub=s.to?"jusqu'à "+esc(s.to):""; }
+    else if(s.k==="car"){ main="🚗 Voiture "+mins(s.dur); }
+    else if(s.k==="transfer"){ main="🔁 Correspondance à pied, "+mins(s.dur); }
+    else { main="⏳ Attente "+mins(s.dur); }
+    if(s.note) sub+=(sub?" · ":"")+esc(s.note);
+    return '<li><span class="st0">'+(s.t?fmtT.format(s.t):"")+'</span><span>'+main+(sub?'<span class="sub">'+sub+'</span>':'')+'</span></li>';
+  }).join("")+'</ol>';
+}
+function routeHead(name,sub){ return '<div class="rhead"><div><h2>Vers '+esc(name)+'</h2><p>'+sub+'</p></div><button class="back" type="button" data-back>← Départs</button></div>'; }
+/* VTC : QR code vers le lien officiel Uber, trajet pré-rempli. Scanné par l'invité, il s'ouvre sur SON compte. */
+function uberLink(name,from,to){
+  const q=["action=setPickup"];
+  const add=(k,v)=>q.push(encodeURIComponent(k)+"="+encodeURIComponent(v));
+  if(from&&from.coord){ add("pickup[latitude]",from.coord.lat); add("pickup[longitude]",from.coord.lon); add("pickup[nickname]","Départ"); }
+  else q.push("pickup=my_location");
+  if(to&&to.coord){ add("dropoff[latitude]",to.coord.lat); add("dropoff[longitude]",to.coord.lon); }
+  add("dropoff[nickname]",name); add("dropoff[formatted_address]",name);
+  return "https://m.uber.com/ul/?"+q.join("&");
+}
+function qrSVG(text){
+  try{ if(typeof qrcode!=="function") return null; const q=qrcode(0,"M"); q.addData(text); q.make(); return q.createSvgTag({cellSize:4,margin:0,scalable:true}); }catch(e){ return null; }
+}
+function vtcHTML(name,from,to){
+  const url=uberLink(name,from,to), svg=qrSVG(url);
+  const km=(from&&from.coord&&to&&to.coord)?(hav(from.coord,to.coord)*1.3/1000):null;
+  return '<div class="rc vtc">'+(svg?'<div class="qr" role="img" aria-label="QR code Uber vers '+esc(name)+'">'+svg+'</div>':'')+
+    '<div class="vt"><div class="rk"><span>🚕 VTC · Uber</span></div><h3>Scannez avec votre téléphone</h3>'+
+    '<p>Uber s\'ouvre <b>sur votre propre compte</b>, avec le départ d\'ici et l\'arrivée à <b>'+esc(name)+'</b> déjà remplis. Le prix et l\'attente s\'affichent dans l\'appli avant de commander.</p>'+
+    (km?'<p>Environ '+km.toFixed(1).replace(".",",")+' km par la route.</p>':'')+
+    (svg?'':'<p>QR code indisponible hors connexion.</p>')+'</div></div>';
+}
+function renderRoutes(name,R,from,to,demo){
+  lastRoute={name,R,from,to};
+  const cand=[["metro",R.metro],["rer",R.rer],["bike",R.bike]].filter(x=>x[1]&&x[1].arr);
+  const fastest=cand.length?cand.reduce((a,b)=>b[1].arr<a[1].arr?b:a)[0]:null;
+  const card=(key,label,ic,j)=>{
+    if(!j||j.none) return '<div class="rc"><div class="rk"><span>'+ic+' '+label+'</span></div><span class="none">'+esc(j&&j.none?j.none:"Aucun trajet trouvé pour le moment.")+'</span></div>';
+    const lm=Math.round((j.dep-Date.now())/60000);
+    const other=(key==="metro"&&!hasM(j,RE_METRO))?'<span class="tag">sans métro</span>':(key==="rer"&&!hasM(j,RE_RER))?'<span class="tag">sans RER</span>':"";
+    return '<div class="rc'+(fastest===key?' win':'')+'" data-pick="'+key+'"><div class="rk"><span>'+ic+' '+label+'</span>'+(fastest===key?'<span class="fast">Le plus rapide</span>':other)+'</div>'+
+      '<div class="rd">'+dtxt(j.dur)+'</div>'+
+      '<div class="rt">Départ <b>'+fmtT.format(j.dep)+'</b>'+(lm>0?' (dans '+lm+' min)':'')+' · arrivée <b>'+fmtT.format(j.arr)+'</b></div>'+
+      '<div class="legs">'+legsHTML(j)+'</div>'+
+      (j.info?'<div class="rt">'+j.info+'</div>':'')+
+      '<div class="rt">'+(j.bike?'':(j.transfers?j.transfers+' correspondance'+(j.transfers>1?'s':''):'Sans correspondance')+' · ')+mins(j.walk)+' à pied</div>'+
+      stepsHTML(j)+'<button class="take-btn" type="button" data-take="'+key+'">📱 Emporter sur mon téléphone</button></div>';
+  };
+  const origin=demo?"Depuis la position de la tablette":originSrc==="geo"?"📍 Depuis la position de la tablette":"Depuis l'adresse des réglages";
+  routeEl.innerHTML=routeHead(name,(demo?'<span class="tag">Exemple · ajoutez votre clé dans ⚙︎</span> ':'')+esc(origin)+' · départ maintenant')+
+    '<div class="routes">'+card("metro","Métro","🚇",R.metro)+card("rer","RER","🚆",R.rer)+card("bike","Vélib'","🚲",R.bike)+vtcHTML(name,from,to)+'</div>';
+}
+function demoRoutes(){
+  const n=Date.now(), at=m=>new Date(n+m*60000);
+  const S=(k,o)=>Object.assign({k},o);
+  return {
+    metro:{dep:at(1),arr:at(43),dur:42*60,walk:8*60,transfers:1,steps:[
+      S("walk",{t:at(1),dur:240,to:"Votre arrêt de bus"}),
+      S("pt",{t:at(6),dur:600,mode:"bus",code:"123",color:"#6F7F4E",tcolor:"#FFFFFF",dir:"Terminus",from:"Votre arrêt de bus",to:"Station de métro",stops:6}),
+      S("transfer",{t:at(16),dur:180}),
+      S("pt",{t:at(20),dur:1260,mode:"métro",code:"4",color:"#BE418D",tcolor:"#FFFFFF",dir:"Porte de Clignancourt",from:"Station de métro",to:"Châtelet",stops:15}),
+      S("walk",{t:at(41),dur:120,to:"Destination"})]},
+    rer:{dep:at(4),arr:at(38),dur:34*60,walk:13*60,transfers:0,steps:[
+      S("walk",{t:at(4),dur:540,to:"Votre gare"}),
+      S("pt",{t:at(14),dur:1140,mode:"rer",code:"B",color:"#5291CE",tcolor:"#FFFFFF",dir:"Aéroport CDG 2",from:"Votre gare",to:"Châtelet – Les Halles",stops:7}),
+      S("walk",{t:at(33),dur:300,to:"Destination"})]},
+    bike:{bike:true,dep:at(0),arr:at(40),dur:40*60,walk:7*60,transfers:0,info:"Vélo à prendre à <b>votre station</b> · électrique ⚡ conseillé",steps:[
+      S("walk",{t:at(0),dur:300,to:"Votre station Vélib'",note:"7 vélos dispo, dont 3 ⚡"}),
+      S("bike",{t:at(6),dur:1920,to:"Vélib' la plus proche de l'arrivée",note:"12 places libres pour déposer"}),
+      S("walk",{t:at(38),dur:120,to:"Destination"})]}
+  };
+}
+async function planRoute(){
+  const q=qIn.value.trim(); if(!q) return;
+  qIn.blur();
+  const my=++routeSeq;
+  live.hidden=true; routeEl.hidden=false;
+  routeEl.innerHTML=routeHead(q,"Calcul des itinéraires…")+'<div class="routes"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+  armRouteIdle();
+  if(!cfg.prim){ renderRoutes(q,demoRoutes(),null,null,true); return; }
+  try{
+    const to=chosen||(await searchPlaces(q))[0];
+    if(!to) throw new Error("Adresse introuvable. Ajoutez la ville, par exemple « 10 rue de Rivoli, Paris ».");
+    const from=await homePlace();
+    if(my!==routeSeq) return;
+    const [m,r,c]=await Promise.all([routeMetro(from,to).catch(()=>null),routeRer(from,to).catch(()=>null),routeBike(from,to).catch(()=>null)]);
+    if(my!==routeSeq) return;
+    if(!m&&!r&&!(c&&c.arr)) throw new Error("Aucun itinéraire trouvé pour le moment. Réessayez dans un instant.");
+    renderRoutes(to.name,{metro:m,rer:r,bike:c},from,to,false);
+  }catch(e){
+    if(my!==routeSeq) return;
+    const msg=(e&&e.message&&!/HTTP|abort|fetch/i.test(e.message))?e.message:"Le calcul n'a pas abouti ("+errText(e)+"). Réessayez dans un instant.";
+    routeEl.innerHTML=routeHead(q,"")+'<div class="rc"><span class="none">'+esc(msg)+'</span></div>';
+  }
+}
+function closeRoute(){
+  closeTake();
+  routeSeq++; clearTimeout(routeIdle);
+  routeEl.hidden=true; routeEl.innerHTML=""; live.hidden=false;
+  qIn.value=""; chosen=null; $("#qclr").hidden=true; suggList=[]; showSugg();
+}
+routeEl.addEventListener("click",e=>{
+  if(e.target.closest("[data-back]")) return closeRoute();
+  const c=e.target.closest("[data-take]")||e.target.closest(".rc[data-pick]");
+  if(c) openTake(c.dataset.take||c.dataset.pick);
+});
+/* Emporter l'itinéraire : deux QR codes, Plans (iPhone) et Google Maps (Android) */
+let lastRoute=null;
+const ll=c=>c.lat+","+c.lon;
+function mapsLinks(kind){
+  const L=lastRoute, j=L.R[kind], bike=kind==="bike";
+  const o=bike?(j&&j.pickCoord):(L.from&&L.from.coord);
+  const dest=L.to&&L.to.coord?ll(L.to.coord):L.name;
+  return {
+    g:"https://www.google.com/maps/dir/?api=1"+(o?"&origin="+ll(o):"")+"&destination="+encodeURIComponent(dest)+"&travelmode="+(bike?"bicycling":"transit"),
+    a:"https://maps.apple.com/directions?"+(o?"source="+ll(o)+"&":"")+"destination="+encodeURIComponent(dest)+"&mode="+(bike?"cycling":"transit")
+  };
+}
+function openTake(kind){
+  if(!lastRoute||!lastRoute.R[kind]||lastRoute.R[kind].none) return;
+  const j=lastRoute.R[kind], L=mapsLinks(kind);
+  const lab={metro:"🚇 Métro",rer:"🚆 RER",bike:"🚲 Vélib'"}[kind];
+  $("#tkKind").textContent=lab+" · "+Math.max(1,Math.round(j.dur/60))+" min";
+  $("#tkTitle").textContent="Vers "+lastRoute.name;
+  const fill=(id,url)=>{ const svg=qrSVG(url); $(id).innerHTML=svg||'<span class="tkn">QR code indisponible hors connexion.</span>'; };
+  fill("#qrA",L.a); fill("#qrG",L.g);
+  $("#tkNote").textContent= kind==="bike"
+    ? "L'itinéraire part de la station Vélib' "+(j.pickName||"choisie")+" : rejoignez-la à pied ("+Math.max(1,Math.round(j.steps[0].dur/60))+" min), puis suivez le guidage à vélo."
+    : "Votre appli recalcule le trajet en direct en transports en commun. Elle peut proposer une variante proche de celle affichée ici.";
+  const d=$("#take"); try{ d.showModal(); }catch(e){ d.setAttribute("open",""); }
+  armRouteIdle();
+}
+function closeTake(){ const d=$("#take"); if(d.open){ try{ d.close(); }catch(e){ d.removeAttribute("open"); } } }
+$("#tkClose").addEventListener("click",closeTake);
+$("#take").addEventListener("click",e=>{ if(e.target.id==="take") closeTake(); });
+/* Pour les invités : la recherche s'efface d'elle-même après 3 min sans toucher l'écran, ou quand l'écran s'éteint */
+function armRouteIdle(){ clearTimeout(routeIdle); routeIdle=setTimeout(()=>{ if(!routeEl.hidden||qIn.value) closeRoute(); },180000); }
+["touchstart","click","keydown"].forEach(t=>document.addEventListener(t,()=>{ if(!routeEl.hidden||qIn.value) armRouteIdle(); },{passive:true}));
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"&&(!routeEl.hidden||qIn.value)) closeRoute(); });
+
+/* ---------- Plantes · guide d'entretien, exposition sud-ouest ---------- */
+const PLANTS=[
+  {id:"pin",ic:"🌲",name:"Pin noir du Japon",sub:"Pinus thunbergii",spot:"Semis : à 1–2 m de la fenêtre. Après la levée : juste devant, au soleil.",how:"Terreau humide en surface. Brumiser les semis, puis laisser sécher légèrement la surface.",every:2,mist:1,min:45},
+  {id:"amaryllis",ic:"🌺",name:"Amaryllis",sub:"Hippeastrum",spot:"Devant la fenêtre, plein soleil.",how:"Terreau légèrement humide pendant la floraison. Arroser sur les bords, jamais sur le bulbe.",every:6,mist:0,min:30},
+  {id:"monstera",ic:"🌿",name:"Monstera",sub:"Plante gruyère",spot:"À 1 m de la fenêtre, lumière vive indirecte.",how:"Laisser sécher la moitié supérieure du terreau. Dépoussiérer et brumiser les feuilles.",every:9,mist:7,min:25},
+  {id:"areca",ic:"🌴",name:"Palmier Areca",sub:"Dypsis lutescens",spot:"À 1 m ou derrière un voilage, loin des radiateurs.",how:"Arroser dès que les 2–3 premiers cm sont secs. Brumiser tant que le chauffage tourne.",every:5,mist:2,min:35},
+  {id:"anthurium",ic:"❤️",name:"Anthurium",sub:"Langue de feu",spot:"À 1–1,5 m de la fenêtre, sans soleil direct.",how:"Laisser sécher 2–3 cm en surface. Aime l'air humide.",every:7,mist:3,min:30},
+  {id:"pilea",ic:"🪙",name:"Pilea",sub:"Plante à monnaie chinoise",spot:"À 1–1,5 m de la fenêtre, sans soleil brûlant l'après-midi. Tourner le pot d'un quart chaque semaine.",how:"Laisser sécher la moitié supérieure du terreau. Craint l'excès d'eau (feuilles du bas qui jaunissent).",every:8,mist:0,min:25},
+  {id:"calathea",ic:"🍃",name:"Calathea",sub:"Plante paon",spot:"En retrait, à 2 m, loin des radiateurs.",how:"Terreau toujours frais, jamais détrempé. Eau filtrée ou reposée, brumiser souvent.",every:4,mist:1,min:45},
+  {id:"fougere",ic:"🌱",name:"Fougère de Boston",sub:"Nephrolepis",spot:"En retrait, à 2 m, loin des radiateurs.",how:"Ne jamais laisser la motte sécher. Vaporiser très régulièrement.",every:3,mist:1,min:50},
+  {id:"spath",ic:"🤍",name:"Fleur de lune",sub:"Spathiphyllum",spot:"Fond de pièce, coin ombragé.",how:"Terreau frais. Arroser dès que les feuilles s'abaissent légèrement.",every:5,mist:0,min:40}
+];
+/* Sans capteur : intérieur ≥ 19 °C, air sec (DPE B). Sensibilité au soleil de l'après-midi selon la distance à la fenêtre sud-ouest. */
+const SUN={pin:.3,amaryllis:.6,monstera:.3,areca:.3,anthurium:.25,pilea:.25,calathea:.1,fougere:.1,spath:0};
+PLANTS.forEach(p=>{ p.sun=SUN[p.id]||0; if(p.id==="areca") p.mist=1; if(p.id==="anthurium") p.mist=2; });
+const pad2=n=>String(n).padStart(2,"0");
+const dkey=t=>{ const d=new Date(t); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); };
+/* Chaque jour consomme 1/intervalle de la réserve d'eau, davantage si le soleil de l'après-midi (13 h – 20 h) tape sur la façade. */
+function sunPlan(p,c,last){
+  const rate=t=>{ const h=wx&&wx.days?wx.days[dkey(t)]:null; return (1+(p.sun||0)*Math.min(1.5,(h||0)/4))/c.every; };
+  const day=d=>sod(last)+d*DAY+12*3600000, n0=dAgo(last);
+  let used=0, cross=0;
+  for(let d=1;d<=n0;d++){ used+=rate(day(d)); if(!cross&&used>=0.999) cross=d; }
+  if(cross) return {left:cross-n0, adv:Math.max(0,c.every-cross)};
+  let n=0; const today=sod(Date.now());
+  while(used<0.999&&n<60){ n++; used+=rate(today+n*DAY+12*3600000); }
+  return {left:n, adv:Math.max(0,(c.every-n0)-n)};
+}
+/* Saisons : multiplicateur du rythme d'hiver et conseils propres à chaque plante */
+const SE={w:{ic:"❄️",name:"Hiver",months:"déc.–fév.",adj:"d'hiver"},sp:{ic:"🌷",name:"Printemps",months:"mars–mai",adj:"de printemps"},su:{ic:"☀️",name:"Été",months:"juin–août",adj:"d'été"},au:{ic:"🍂",name:"Automne",months:"sept.–nov.",adj:"d'automne"}};
+const seasonNow=()=>{ const m=new Date().getMonth(); return (m===11||m<2)?"w":m<5?"sp":m<8?"su":"au"; };
+const CARE={
+  pin:{bloom:"Pas de fleurs (conifère)",
+    w:{m:1,t:"Semis à l'intérieur : surface du terreau humide, aérer chaque jour pour éviter que les jeunes pousses pourrissent au pied. Pas d'engrais."},
+    sp:{m:.85,t:"Dès avril, sortir le pot quelques heures par jour pour l'habituer, puis le laisser en plein soleil. Premier engrais très dilué quand les vraies aiguilles apparaissent."},
+    su:{m:.6,t:"Dehors en plein soleil : c'est un arbre d'extérieur. Arroser dès que la surface sèche, parfois chaque jour quand il fait chaud."},
+    au:{m:.9,t:"Le laisser dehors : il a besoin du froid de l'hiver pour se reposer. Protéger seulement le pot des fortes gelées."}},
+  amaryllis:{bloom:"Fleurit en hiver, 1 fois par an", ph:{
+    pre:{ic:"🌱",name:"Avant la tige",months:"novembre",every:10,t:"Le bulbe se réveille. Arroser très peu, sur le bord du pot, jusqu'à l'apparition de la tige florale."},
+    bloom:{ic:"🌺",name:"Floraison",months:"déc.–mars",every:6,t:"Terre légèrement humide, eau sur les bords, jamais sur le bulbe. Tourner le pot d'un quart de tour tous les 2–3 jours pour que la tige pousse droite. Couper chaque fleur fanée."},
+    leaf:{ic:"🍃",name:"Après floraison",months:"avr.–août",every:5,t:"Couper la tige quand elle jaunit, garder les feuilles. Arroser régulièrement et donner de l'engrais toutes les 2 semaines jusqu'en août : c'est ce qui recharge le bulbe. Elle peut passer l'été au balcon."},
+    rest:{ic:"😴",name:"Repos",months:"sept.–oct.",every:0,rest:true,t:"Arrêter l'arrosage 8 à 10 semaines, au frais (10–15 °C) et à l'abri de la lumière. Les feuilles jaunissent, c'est normal : les couper une fois sèches. Reprendre doucement en novembre."}}},
+  monstera:{bloom:"Fleurit très rarement en intérieur",
+    w:{m:1,t:"Repos : arrosages espacés, pas d'engrais. Dépoussiérer les feuilles pour qu'elles captent mieux la lumière d'hiver."},
+    sp:{m:.8,t:"Reprise de la pousse : engrais toutes les 3 semaines jusqu'en septembre. Rempoter tous les 2 ans si les racines sortent, et lui donner un tuteur en mousse."},
+    su:{m:.7,t:"Arrosages plus fréquents. Attention au soleil de l'après-midi derrière la vitre sud-ouest : il brûle les feuilles."},
+    au:{m:.9,t:"Espacer peu à peu les arrosages et arrêter l'engrais en octobre."}},
+  areca:{bloom:"Pas de floraison en intérieur",
+    w:{m:1,t:"Air sec du chauffage : brumiser chaque jour, loin des radiateurs. Des pointes brunes signalent un air trop sec ou une eau calcaire."},
+    sp:{m:.85,t:"Engrais pour plantes vertes une fois par mois d'avril à septembre. Rempoter tous les 2–3 ans, sans enterrer le pied des tiges."},
+    su:{m:.7,t:"Arroser plus souvent et garder le voilage : le soleil direct brûle les palmes. Une douche tiède de temps en temps enlève la poussière."},
+    au:{m:.9,t:"Réduire l'arrosage à mesure que les jours raccourcissent. Reprendre la brumisation dès que le chauffage se rallume."}},
+  anthurium:{bloom:"Fleurs presque toute l'année",
+    w:{m:1,t:"Moins de fleurs, c'est normal. Garder une bonne lumière sans soleil direct et brumiser le feuillage, pas les fleurs."},
+    sp:{m:.85,t:"Engrais riche en phosphore toutes les 2 semaines jusqu'en septembre pour relancer les fleurs. Rempoter tous les 2–3 ans dans un mélange aéré (type orchidée)."},
+    su:{m:.7,t:"Pleine floraison : chaque fleur dure 6 à 8 semaines. Couper sa tige à la base quand elle verdit ou brunit."},
+    au:{m:.9,t:"Espacer les arrosages et arrêter l'engrais en octobre. Reprendre la brumisation avec le chauffage."}},
+  pilea:{bloom:"Fleurit rarement (petites fleurs blanches)",
+    w:{m:1,t:"Pousse ralentie : arroser seulement quand la moitié du terreau est sèche. Des feuilles du bas qui jaunissent signalent trop d'eau. Pas d'engrais. Tourner le pot chaque semaine."},
+    sp:{m:.8,t:"Reprise : engrais toutes les 3–4 semaines jusqu'en septembre. Des bébés poussent au pied : les détacher à 5 cm pour les rempoter. Rempoter la plante si les racines sont serrées."},
+    su:{m:.7,t:"Arrosages plus fréquents, mais jamais d'eau qui stagne dans la soucoupe. Pas de soleil direct l'après-midi : il brûle et décolore les feuilles."},
+    au:{m:.9,t:"Espacer peu à peu les arrosages et arrêter l'engrais en octobre."}},
+  calathea:{bloom:"Fleurit très rarement en intérieur",
+    w:{m:1,t:"Saison la plus délicate : l'air sec grille le bord des feuilles. Brumiser chaque jour, la regrouper avec la fougère et surveiller les araignées rouges sous les feuilles."},
+    sp:{m:.85,t:"Engrais à demi-dose une fois par mois d'avril à septembre. Rempoter au printemps, tous les 2 ans."},
+    su:{m:.7,t:"Arrosages plus fréquents, toujours avec une eau non calcaire. Jamais de soleil direct."},
+    au:{m:.9,t:"Réduire un peu l'arrosage. Elle replie ses feuilles le soir : c'est normal."}},
+  fougere:{bloom:"Pas de fleurs (spores)",
+    w:{m:1,t:"Air sec : brumiser chaque jour. Une salle de bain lumineuse lui va très bien en hiver. Couper les frondes sèches à la base."},
+    sp:{m:.85,t:"Rempoter ou diviser la touffe si elle déborde. Engrais une fois par mois d'avril à septembre."},
+    su:{m:.65,t:"Grosse soif : la motte ne doit jamais sécher. Elle peut passer l'été dehors, à l'ombre."},
+    au:{m:.9,t:"La rentrer avant les nuits sous 12 °C si elle était dehors. Réduire un peu l'arrosage."}},
+  spath:{bloom:"Fleurit surtout de mars à septembre",
+    w:{m:1,t:"Repos : peu ou pas de fleurs, c'est normal. Arroser un peu moins, sans laisser la terre sécher complètement."},
+    sp:{m:.85,t:"Les fleurs blanches reviennent. Engrais toutes les 2 semaines jusqu'en septembre. Rempoter si les racines sont serrées."},
+    su:{m:.7,t:"Pleine floraison. Couper la tige à la base quand une fleur verdit puis brunit. Sans fleurs, la rapprocher un peu de la lumière, jamais au soleil direct."},
+    au:{m:.9,t:"Dernières fleurs possibles. Arrêter l'engrais en octobre et espacer les arrosages."}}
+};
+const PH_ORDER=["pre","bloom","leaf","rest"];
+function plPhase(p){
+  if(p.id!=="amaryllis") return null;
+  const u=pu(p.id); let k=u.phase;
+  if(!CARE.amaryllis.ph[k]){ const m=new Date().getMonth(); k=(m===11||m<=2)?"bloom":m<=7?"leaf":m<=9?"rest":"pre"; }
+  return Object.assign({k,auto:!u.phase},CARE.amaryllis.ph[k]);
+}
+let plOpen=new Set();
+function seasonHTML(p){
+  const C=CARE[p.id]; if(!C) return '';
+  const se=seasonNow(), ph=plPhase(p);
+  const items=ph ? PH_ORDER.map(k=>{ const x=C.ph[k]; return [x.ic+' '+x.name+' · '+x.months, x.t, k===ph.k]; })
+                 : ["w","sp","su","au"].map(k=>[SE[k].ic+' '+SE[k].name+' · '+SE[k].months, C[k].t, k===se]);
+  const cur=items.find(i=>i[2]);
+  const sel=ph ? '<select data-pl="phase" data-id="'+p.id+'" aria-label="Phase de l\'amaryllis"><option value=""'+(ph.auto?' selected':'')+'>Phase : automatique (selon le mois)</option>'+
+    PH_ORDER.map(k=>'<option value="'+k+'"'+(!ph.auto&&ph.k===k?' selected':'')+'>'+C.ph[k].ic+' '+esc(C.ph[k].name)+'</option>').join("")+'</select>' : '';
+  return '<div class="season"><div class="sh"><b>'+esc(cur[0])+'</b><span class="tag">🌸 '+esc(C.bloom)+'</span></div><p>'+esc(cur[1])+'</p>'+sel+
+    '<details data-id="'+p.id+'"'+(plOpen.has(p.id)?' open':'')+'><summary>Le reste de l\'année</summary><ul>'+items.filter(i=>!i[2]).map(i=>'<li><b>'+esc(i[0])+'</b> — '+esc(i[1])+'</li>').join("")+'</ul></details></div>';
+}
+const DAY=86400000, sod=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+let plUser=store.get("plants",{}), plSensors={}, plMoist=[], plErr=null;
+const pu=id=>plUser[id]||(plUser[id]={});
+const plSave=()=>store.set("plants",plUser);
+function plCfg(p){ const u=pu(p.id), base=+u.every>0?+u.every:p.every, ph=plPhase(p), se=seasonNow(), C=CARE[p.id];
+  const every=ph?(ph.rest?999:Math.max(1,Math.round(ph.every*base/p.every))):Math.max(1,Math.round(base*(C&&C[se]?C[se].m:1)));
+  return {every, rest:!!(ph&&ph.rest), rlab:ph?"« "+ph.name+" »":SE[se].adj, min:+u.min>0?+u.min:p.min, mist:(u.mist!=null&&u.mist!=="")?Math.max(0,+u.mist||0):p.mist, entity:String(u.entity||"").trim()}; }
+const dAgo=t=>Math.round((sod(Date.now())-sod(t))/DAY);
+function relDay(t){ const d=dAgo(t); return d<=0?"aujourd'hui":d===1?"hier":d===2?"avant-hier":"il y a "+d+" j"; }
+function sinceTxt(t){ const m=Math.round((Date.now()-t)/60000); return m<1?"à l'instant":m<60?"il y a "+m+" min":m<1440?"il y a "+Math.round(m/60)+" h":"il y a "+Math.round(m/1440)+" j"; }
+function plStatus(p){
+  const c=plCfg(p), u=pu(p.id), s=c.entity?plSensors[c.entity]:null;
+  const live=!!(s&&isFinite(s.v)&&Date.now()-s.at<36*3600000);
+  let lv,lab,adv=0;
+  if(c.rest){ lv="rest"; lab="En repos"; }
+  else if(live){ lv=s.v<c.min?"due":s.v<c.min+8?"soon":"ok"; lab=lv==="due"?"À arroser":lv==="soon"?"Bientôt":"Bien hydratée"; }
+  else if(u.lastWater){ const sp=sunPlan(p,c,u.lastWater), d=sp.left; adv=sp.adv; lv=d<=0?"due":d===1?"soon":"ok"; lab=d<0?"En retard de "+(-d)+" j":d===0?"À arroser":d===1?"Demain":"Dans "+d+" j"; }
+  else { lv="unknown"; lab="À suivre"; }
+  const mist=c.mist>0&&(!u.lastMist||dAgo(u.lastMist)>=c.mist);
+  return {c,u,s,live,lv,lab,mist,adv,mute:!!c.entity&&!live&&haReady()};
+}
+function plCard(p,st){
+  const c=st.c,u=st.u; let mid;
+  if(c.rest){ mid='<div class="sub">Pas d\'arrosage pendant le repos : les rappels reprendront avec la phase suivante.</div>'; }
+  else if(st.live){ const v=Math.max(0,Math.min(100,st.s.v));
+    mid='<div class="big">'+Math.round(st.s.v)+'<small>% d\'humidité</small></div><div class="gauge" aria-hidden="true"><i style="width:'+v+'%"></i><b style="left:'+c.min+'%"></b></div>'+
+      '<div class="sub">Seuil '+c.min+' % · mesuré '+sinceTxt(st.s.at)+(u.lastWater?' · arrosée '+relDay(u.lastWater):'')+'</div>';
+  } else if(u.lastWater){
+    mid='<div class="sub">Arrosée <b>'+relDay(u.lastWater)+'</b> · rythme '+c.rlab+' : tous les '+c.every+' j'+(st.adv?' · <span class="sunadj">☀️ avancé de '+st.adv+' j par le soleil</span>':'')+(st.mute?' · <span class="warn">capteur muet</span>':'')+'</div>';
+  } else mid='<div class="sub">Indiquez le dernier arrosage ci-dessous pour lancer les rappels.'+(st.mute?' <span class="warn">Capteur muet.</span>':'')+'</div>';
+  const today=u.lastWater&&dAgo(u.lastWater)===0, mistToday=u.lastMist&&dAgo(u.lastMist)===0;
+  return '<article class="pl '+st.lv+'"><div class="plh"><span class="plic" aria-hidden="true">'+p.ic+'</span><div><h3>'+esc(p.name)+'</h3><span class="lat">'+esc(p.sub)+'</span></div><span class="pls '+st.lv+'">'+esc(st.lab)+'</span></div>'+
+    mid+(st.mist?'<div class="sub"><span class="tag">💨 À brumiser aujourd\'hui</span></div>':'')+
+    seasonHTML(p)+'<p class="plinfo"><span>💧 '+esc(p.how)+'</span><span>📍 '+esc(p.spot)+'</span></p>'+
+    '<div class="placts"><button type="button" class="'+(today?'done':st.lv==="due"?'pri':'')+'" data-pl="water" data-id="'+p.id+'">'+(today?'✓ Arrosée':'💧 Arrosée')+'</button>'+
+    (c.mist>0?'<button type="button" class="'+(mistToday?'done':st.mist?'pri':'')+'" data-pl="mist" data-id="'+p.id+'">'+(mistToday?'✓ Brumisée':'💨 Brumisée')+'</button>':'')+
+    '<select data-pl="when" data-id="'+p.id+'" aria-label="Date du dernier arrosage"><option value="">Arrosée un autre jour…</option><option value="1">hier</option><option value="2">avant-hier</option><option value="3">il y a 3 jours</option><option value="5">il y a 5 jours</option><option value="7">il y a une semaine</option></select></div></article>';
+}
+const LV={due:0,soon:1,unknown:2,ok:3,rest:4};
+function plSaucers(){ const now=Date.now(), s=store.get("saucers",[]).filter(x=>now-x.at<3*3600000); store.set("saucers",s); return s; }
+function plBadge(){ const n=PLANTS.filter(p=>plStatus(p).lv==="due").length, b=$("#plBadge"); b.textContent=n; b.hidden=!n; }
+function renderPlants(){
+  const el=$("#p-plants"); if(!el) return;
+  const list=PLANTS.map(p=>({p,st:plStatus(p)})).sort((a,b)=>LV[a.st.lv]-LV[b.st.lv]);
+  const nDue=list.filter(x=>x.st.lv==="due").length, nMist=list.filter(x=>x.st.mist).length, nUnk=list.filter(x=>x.st.lv==="unknown").length, nLive=list.filter(x=>x.st.live).length;
+  const bits=[nDue?'<b>'+nDue+' à arroser</b>':'Personne n\'a soif ✨']; if(nMist) bits.push(nMist+' à brumiser'); if(nUnk) bits.push(nUnk+' à suivre');
+  const now=Date.now(), sc=plSaucers(), ready=sc.filter(x=>x.at<=now), wait=sc.filter(x=>x.at>now), names=a=>esc([...new Set(a.map(x=>x.n))].join(", "));
+  let saucer='';
+  if(ready.length) saucer='<div class="saucer"><span>🫙 Videz la soucoupe : <b>'+names(ready)+'</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';
+  else if(wait.length) saucer='<div class="saucer"><span>🫙 Soucoupe à vider dans '+Math.ceil((Math.min(...wait.map(x=>x.at))-now)/60000)+' min : '+names(wait)+'</span></div>';
+  const mode=!haReady()?'<span class="tag">☀️ Rythme ajusté au soleil du jour</span><span>Intérieur estimé : 19 °C minimum, air sec.</span>'
+    : plErr?'<span class="tag late">Home Assistant ne répond pas · rappels au calendrier en attendant</span>'
+    : '<span class="tag">🔌 '+nLive+' capteur'+(nLive>1?'s':'')+' en direct</span>';
+  el.innerHTML='<div class="leave"><div><h2>Plantes 🪴</h2><p>'+bits.join(' · ')+'</p></div><button class="go" type="button" data-pl="settings">Réglages des rappels</button></div>'+saucer+
+    '<div class="plgrid">'+list.map(x=>plCard(x.p,x.st)).join("")+'</div>'+
+    '<div class="hanote">'+mode+'<span>Eau à température ambiante, filtrée ou reposée 24 h.</span></div>';
+  plBadge();
+}
+const plBusy=()=>{ const a=document.activeElement; return !!(a&&a.closest&&a.closest("#p-plants")&&a.tagName==="SELECT"); };
+async function loadPlants(){
+  await loadWeather();
+  if(haReady()){
+    try{
+      const r=await fetch(haBase()+"/api/states",{headers:{Authorization:"Bearer "+cfg.hatok}});
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      const all=await r.json(), map={};
+      all.forEach(e=>{ map[e.entity_id]={v:parseFloat(e.state),at:Date.parse(e.last_reported||e.last_updated||e.last_changed)||0}; });
+      plSensors=map;
+      plMoist=all.filter(e=>e.entity_id.startsWith("sensor.")&&(((e.attributes||{}).device_class==="moisture")||/soil|_sol|moisture/i.test(e.entity_id)))
+        .map(e=>({id:e.entity_id,name:(e.attributes||{}).friendly_name||e.entity_id}));
+      plErr=null;
+    }catch(e){ plErr=e; }
+  } else { plSensors={}; plMoist=[]; plErr=null; }
+  if(plBusy()) plBadge(); else renderPlants();
+}
+$("#p-plants").addEventListener("click",ev=>{
+  const b=ev.target.closest("button[data-pl]"); if(!b) return;
+  const a=b.dataset.pl, p=PLANTS.find(x=>x.id===b.dataset.id);
+  if(a==="settings") return openPlSet();
+  if(a==="saucer"){ store.set("saucers",plSaucers().filter(x=>x.at>Date.now())); renderPlants(); return; }
+  if(!p) return; const u=pu(p.id);
+  if(a==="water"){ u.lastWater=Date.now(); plSave(); const s=plSaucers(); s.push({n:p.name,at:Date.now()+15*60000}); store.set("saucers",s); toast("💧 "+p.name+" arrosée · soucoupe à vider dans 15 min"); }
+  if(a==="mist"){ u.lastMist=Date.now(); plSave(); toast("💨 "+p.name+" brumisée"); }
+  renderPlants();
+});
+$("#p-plants").addEventListener("change",ev=>{
+  const s=ev.target.closest('select[data-pl="when"]'); if(!s||!s.value) return;
+  const p=PLANTS.find(x=>x.id===s.dataset.id), u=pu(p.id);
+  u.lastWater=sod(Date.now())-(+s.value)*DAY+12*3600000; plSave();
+  toast(p.name+" : arrosée "+relDay(u.lastWater)); s.blur(); renderPlants();
+});
+$("#p-plants").addEventListener("change",ev=>{
+  const s=ev.target.closest('select[data-pl="phase"]'); if(!s) return;
+  const u=pu(s.dataset.id); if(s.value) u.phase=s.value; else delete u.phase; plSave();
+  const ph=plPhase(PLANTS.find(p=>p.id===s.dataset.id)); toast("Amaryllis : phase « "+ph.name+" »"+(ph.auto?" (automatique)":"")); s.blur(); renderPlants();
+});
+$("#p-plants").addEventListener("toggle",e=>{ const d=e.target; if(d&&d.tagName==="DETAILS"&&d.dataset.id){ if(d.open) plOpen.add(d.dataset.id); else plOpen.delete(d.dataset.id); } },true);
+/* Réglages des plantes */
+const plDlg=$("#plDlg");
+function openPlSet(){
+  const n=plMoist.length;
+  $("#plHaState").innerHTML = !haReady() ? "Sans capteur : chaque plante garde son rythme classique, avancé automatiquement les jours où le soleil de l'après-midi tape sur la façade sud-ouest (météo du jour, actualisée toutes les heures). Intérieur estimé : 19 °C minimum, air sec."
+    : plErr ? "Home Assistant ne répond pas ("+esc(errText(plErr))+"). Vérifiez l'adresse en https et l'autorisation plus bas."
+    : "Home Assistant relié ✓ · "+n+" capteur"+(n>1?"s":"")+" d'humidité du sol trouvé"+(n>1?"s":"")+". Touchez un champ « Capteur » pour les voir.";
+  $("#plEnt").innerHTML=plMoist.map(e=>'<option value="'+esc(e.id)+'">'+esc(e.name)+'</option>').join("");
+  $("#plRows").innerHTML=PLANTS.map(p=>{ const u=pu(p.id);
+    const num=(k,lab,mn,mx)=>'<label><span>'+lab+'</span><input data-k="'+k+'" type="number" min="'+mn+'" max="'+mx+'" inputmode="numeric" value="'+(u[k]!=null?esc(u[k]):"")+'" placeholder="'+p[k]+'"></label>';
+    return '<div class="plrow" data-id="'+p.id+'"><div class="pn">'+p.ic+' '+esc(p.name)+'</div>'+
+      '<label class="ent"><span>Capteur</span><input data-k="entity" list="plEnt" value="'+esc(u.entity||"")+'" placeholder="sensor.…" autocomplete="off" spellcheck="false"></label>'+
+      num("min","Seuil %",5,90)+num("every","Arroser (j)",1,30)+num("mist","Brume (j)",0,30)+'</div>'; }).join("");
+  if(!haReady()) document.querySelectorAll('#plRows .ent,#plRows [data-k="min"]').forEach(i=>{ i.closest("label").hidden=true; });
+  $("#plYaml").closest("fieldset").hidden=!haReady(); $("#plCors").closest("fieldset").hidden=!haReady();
+  $("#plNotify").value=store.get("plNotify","")||"notify.mobile_app_mon_telephone";
+  const o=location.origin;
+  $("#plCors").value=(o&&o!=="null")?"http:\n  cors_allowed_origins:\n    - "+o:"# Ouvrez Genkan dans son propre onglet pour afficher son adresse.";
+  plYamlRefresh();
+  try{ plDlg.showModal(); }catch(e){ plDlg.setAttribute("open",""); }
+}
+function plYamlRefresh(){
+  const rows=[...document.querySelectorAll("#plRows .plrow")].map(r=>{ const q=k=>r.querySelector('[data-k="'+k+'"]');
+    return {n:PLANTS.find(x=>x.id===r.dataset.id).name, e:q("entity").value.trim(), min:+q("min").value||+q("min").placeholder}; })
+    .filter(r=>/^sensor\.[a-z0-9_]+$/i.test(r.e));
+  const svc=$("#plNotify").value.trim()||"notify.mobile_app_mon_telephone";
+  $("#plYaml").value=!rows.length?"# Indiquez d'abord le capteur d'au moins une plante (champ « Capteur »).":
+    ['alias: "Plantes · alerte arrosage"','description: "Généré par Genkan"','mode: queued','triggers:']
+    .concat(...rows.map(r=>['  - trigger: numeric_state','    entity_id: '+r.e,'    below: '+r.min,'    for: "00:30:00"','    id: "'+r.n.replace(/"/g,"")+'"']))
+    .concat(['actions:','  - action: '+svc,'    data:','      title: "🪴 {{ trigger.id }} a soif"','      message: "Terre à {{ trigger.to_state.state }} % (seuil {{ trigger.below }} %). Videz la soucoupe 15 min après."']).join("\n");
+}
+$("#plRows").addEventListener("input",plYamlRefresh);
+$("#plNotify").addEventListener("input",plYamlRefresh);
+$("#plCopy").addEventListener("click",async()=>{ const t=$("#plYaml");
+  try{ await navigator.clipboard.writeText(t.value); toast("YAML copié"); }
+  catch(e){ t.focus(); t.select(); try{ document.execCommand("copy"); toast("YAML copié"); }catch(_){ toast("Sélectionnez le texte et copiez-le"); } } });
+$("#plReset").addEventListener("click",()=>{ document.querySelectorAll('#plRows [data-k="min"],#plRows [data-k="every"],#plRows [data-k="mist"]').forEach(i=>i.value=""); plYamlRefresh(); toast("Valeurs du guide remises · pensez à enregistrer"); });
+$("#plSave").addEventListener("click",()=>{
+  document.querySelectorAll("#plRows .plrow").forEach(r=>{ const u=pu(r.dataset.id);
+    r.querySelectorAll("[data-k]").forEach(i=>{ const k=i.dataset.k, v=i.value.trim();
+      if(k==="entity"){ if(v) u.entity=v; else delete u.entity; }
+      else if(v==="") delete u[k]; else u[k]=Math.max(0,+v||0); }); });
+  store.set("plNotify",$("#plNotify").value.trim()); plSave(); toast("Plantes enregistrées"); loadPlants();
+});
+setInterval(()=>{ if(page===2&&!plBusy()) renderPlants(); else plBadge(); },30000);
+
+/* ---------- Pages & gestes ---------- */
+let page = Math.min(2, Math.max(0, store.get("page",0)|0));
+function goPage(p){ page=p; $("#track").style.transform="translateX("+(-100/3*p)+"%)"; [0,1,2].forEach(i=>$("#t"+i).setAttribute("aria-selected",p===i)); store.set("page",p); if(p===1) loadHome(); if(p===2) loadPlants(); }
+$("#t0").onclick=()=>goPage(0); $("#t1").onclick=()=>goPage(1); $("#t2").onclick=()=>goPage(2);
+let tx=null, ty=null;
+$("#pages").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+$("#pages").addEventListener("touchend",e=>{ if(tx===null) return; const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.5) goPage(dx<0?Math.min(2,page+1):Math.max(0,page-1)); tx=null; },{passive:true});
+setInterval(()=>{ if(page===1) loadHome(); }, 60000);
+/* Retour automatique aux transports après 3 min sans toucher l'écran */
+let idle; const backHome=()=>{ clearTimeout(idle); idle=setTimeout(()=>{ if(page>0) goPage(0); },180000); };
+["touchstart","click"].forEach(t=>document.addEventListener(t,backHome,{passive:true}));
+
+/* ---------- Réglages : position de la tablette, arrêts, stations Vélib' ---------- */
+const ACCESS={rer:3,train:3,metro:2,tram:1,bus:0};   /* minutes pour rejoindre le quai */
+function autoWalk(c,extra){ const g=store.get("geo",null); if(!g||!c) return null; return Math.max(1,Math.round(walkSec(g,c)/60)+(extra||0)); }
+function walkOf(s){ if(s.walkMan!=null) return +s.walkMan||0; const a=autoWalk(s.coord,ACCESS[stopMode(s)]); return a==null?0:a; }
+function walkOfV(v){ if(v.walkMan!=null) return +v.walkMan||0; const a=autoWalk(v.coord,0); return a==null?0:a; }
+const keyNow=()=>$("#c-prim").value.trim()||cfg.prim;
+const noEnter=(id,fn)=>$(id).addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); fn&&fn(); } });
+
+function renderPos(){
+  const g=store.get("geo",null);
+  $("#posState").innerHTML = g ? "✓ Position enregistrée"+(g.src==="addr"?" à partir de l'adresse":"")+" · "+g.lat.toFixed(3)+", "+g.lon.toFixed(3)
+    : "Pas encore de position : météo de Paris et temps de marche à saisir à la main.";
+}
+function setPos(g,msg){
+  store.set("geo",g); wx=null; renderPos(); renderStopList(); renderVelList(); toast(msg);
+  loadWeather().then(()=>{ renderWx(); renderTransit(); });
+}
+$("#relocate").addEventListener("click",()=>{
+  if(!("geolocation" in navigator)){ toast("Localisation indisponible : indiquez plutôt une adresse."); return; }
+  $("#posState").textContent="Localisation en cours…";
+  navigator.geolocation.getCurrentPosition(
+    p=>setPos({lat:+p.coords.latitude.toFixed(5),lon:+p.coords.longitude.toFixed(5),at:Date.now(),src:"gps"},"📍 Position de la tablette enregistrée"),
+    ()=>{ renderPos(); toast("Localisation refusée : indiquez plutôt une adresse."); },
+    {enableHighAccuracy:true,timeout:15000,maximumAge:0});
+});
+async function useAddr(){
+  const q=$("#c-home").value.trim(); if(!q){ toast("Saisissez une adresse"); return; }
+  const k=keyNow(); if(!k){ toast("Ajoutez d'abord votre clé PRIM"); return; }
+  try{
+    const j=await primGet(NAV+"/places?q="+encodeURIComponent(q)+"&type[]=address&count=1",k);
+    const p=(j.places||[])[0], c=p&&(p.address||{}).coord;
+    if(!c) throw new Error("introuvable");
+    cfg.home=q; store.set("cfg",cfg);
+    setPos({lat:+(+c.lat).toFixed(5),lon:+(+c.lon).toFixed(5),at:Date.now(),src:"addr"},"📍 Position enregistrée à partir de l'adresse");
+  }catch(e){ toast("Adresse introuvable · "+errText(e)); }
+}
+$("#useAddr").addEventListener("click",useAddr); noEnter("#c-home",useAddr);
+
+/* Arrêts */
+let stopCands=[];
+async function searchStops(){
+  const q=$("#stopQ").value.trim(), ul=$("#stopRes"); if(q.length<2) return;
+  const k=keyNow(); if(!k){ toast("Ajoutez d'abord votre clé PRIM"); return; }
+  ul.hidden=false; ul.innerHTML='<li class="ty">Recherche…</li>';
+  try{
+    const j=await primGet(NAV+"/places?q="+encodeURIComponent(q)+"&type[]=stop_area&count=10",k);
+    stopCands=(j.places||[]).filter(p=>p.embedded_type==="stop_area").map(p=>{ const sa=p.stop_area||{};
+      return {id:sa.id||p.id, name:String(sa.name||p.name).replace(/\s*\(.*\)$/,""), town:((sa.administrative_regions||[])[0]||{}).name||"", coord:sa.coord?{lat:+sa.coord.lat,lon:+sa.coord.lon}:null}; });
+    ul.innerHTML=stopCands.length?stopCands.map((c,i)=>'<li data-i="'+i+'"><span>🚏 '+esc(c.name)+'</span><span class="ty">'+esc(c.town)+'</span></li>').join(""):'<li class="ty">Aucun arrêt trouvé.</li>';
+  }catch(e){ ul.innerHTML='<li class="ty">Recherche impossible · '+esc(errText(e))+'</li>'; }
+}
+$("#stopGo").addEventListener("click",searchStops); noEnter("#stopQ",searchStops);
+const MODE_ORDER=["rer","train","metro","tram","bus"];
+$("#stopRes").addEventListener("click",async e=>{
+  const li=e.target.closest("li[data-i]"); if(!li) return; const c=stopCands[+li.dataset.i];
+  if(myStops.some(s=>s.id===c.id)){ toast("Cet arrêt est déjà dans la liste"); return; }
+  const k=keyNow(); li.textContent="Ajout de « "+c.name+" »…";
+  const s={id:c.id, mon:"STIF:StopArea:SP:"+String(c.id).split(":").pop()+":", name:c.name, town:c.town, coord:c.coord, lines:[], hideL:[], hideD:[], dests:[]};
+  try{
+    const j=await primGet(NAV+"/stop_areas/"+encodeURIComponent(c.id)+"/lines?count=60&depth=1",k);
+    s.lines=(j.lines||[]).map(l=>({k:lineKey(l.id), code:String(l.code||l.name||"?"), color:l.color||"", tcolor:l.text_color||"", mode:modeOf(l)}))
+      .sort((a,b)=>MODE_ORDER.indexOf(a.mode)-MODE_ORDER.indexOf(b.mode)||a.code.localeCompare(b.code,"fr",{numeric:true}));
+  }catch(err){}
+  try{ learnDests(s, await stopVisits(s.mon,k)); }catch(err){}
+  myStops.push(s); saveStops();
+  $("#stopRes").hidden=true; $("#stopQ").value=""; renderStopList(); toast("« "+s.name+" » ajouté");
+});
+function renderStopList(){
+  $("#stopList").innerHTML=myStops.length?myStops.map((s,i)=>{
+    const auto=autoWalk(s.coord,ACCESS[stopMode(s)]), hl=s.hideL||[], hd=s.hideD||[];
+    return '<div class="mi" data-i="'+i+'"><div class="mih"><b>'+MODE_IC[stopMode(s)]+' '+esc(s.name)+'</b><span class="mt">'+esc(s.town||"")+'</span><button class="rm" type="button" data-a="rm">Retirer</button></div>'+
+      (s.lines.length?'<div class="chips"><span class="cl">Lignes</span>'+s.lines.map(l=>'<button type="button" class="chipb'+(hl.includes(l.k)?'':' on')+'" data-a="line" data-k="'+esc(l.k)+'" aria-pressed="'+!hl.includes(l.k)+'">'+lbadge(l)+'</button>').join("")+'</div>':'')+
+      '<div class="chips"><span class="cl">Directions</span>'+((s.dests||[]).length?s.dests.map(d=>'<button type="button" class="chipb'+(hd.includes(normD(d))?'':' on')+'" data-a="dir" data-d="'+esc(d)+'" aria-pressed="'+!hd.includes(normD(d))+'">'+esc(d)+'</button>').join(""):'<span class="cl">aucune vue pour l\'instant (service terminé ?)</span>')+
+        '<button type="button" class="chipb on" data-a="dirs" aria-label="Rechercher de nouvelles directions">↻</button></div>'+
+      '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="'+(s.walkMan!=null?s.walkMan:"")+'" placeholder="'+(auto!=null?auto:"–")+'"><span class="cl">'+(s.walkMan!=null?'saisi à la main · videz pour le calcul auto':auto!=null?'calculé depuis la tablette : '+auto+' min':'réglez la position de la tablette')+'</span></label></div>';
+  }).join(""):'<p class="help">Aucun arrêt pour l\'instant.</p>';
+}
+$("#stopList").addEventListener("click",async e=>{
+  const b=e.target.closest("button[data-a]"); if(!b) return;
+  const card=b.closest(".mi"), i=+card.dataset.i, s=myStops[i]; if(!s) return;
+  const a=b.dataset.a, tog=(arr,v)=>{ const x=arr.indexOf(v); if(x<0) arr.push(v); else arr.splice(x,1); };
+  if(a==="rm"){ myStops.splice(i,1); delete state.transit[s.id]; delete state.err[s.id]; }
+  else if(a==="line"){ s.hideL=s.hideL||[]; tog(s.hideL,b.dataset.k); }
+  else if(a==="dir"){ s.hideD=s.hideD||[]; tog(s.hideD,normD(b.dataset.d)); }
+  else if(a==="dirs"){ try{ learnDests(s, await stopVisits(s.mon,keyNow())); toast("Directions mises à jour"); }catch(err){ toast("Impossible pour le moment · "+errText(err)); } }
+  saveStops(); renderStopList();
+});
+$("#stopList").addEventListener("change",e=>{
+  const inp=e.target.closest('input[data-a="walk"]'); if(!inp) return;
+  const s=myStops[+inp.closest(".mi").dataset.i], v=inp.value.trim();
+  if(v==="") delete s.walkMan; else s.walkMan=Math.max(0,parseInt(v,10)||0);
+  saveStops(); renderStopList();
+});
+
+/* Stations Vélib' */
+let velCands=[];
+async function searchVel(near){
+  const ul=$("#velRes"); let where, order="";
+  if(near){
+    const g=store.get("geo",null); if(!g){ toast("Réglez d'abord la position de la tablette"); return; }
+    const P="geom'POINT("+g.lon+" "+g.lat+")'";
+    where="within_distance(coordonnees_geo, "+P+", 1500m)"; order="&order_by="+encodeURIComponent("distance(coordonnees_geo, "+P+")");
+  } else {
+    const q=$("#velQ").value.trim().replace(/["\\]/g,""); if(q.length<2) return;
+    where='search(name,"'+q+'")';
+  }
+  ul.hidden=false; ul.innerHTML='<li class="ty">Recherche…</li>';
+  try{
+    const j=await getJSON(PARIS_OD+"?limit=10&where="+encodeURIComponent(where)+order,{},true);
+    velCands=(j.results||[]).map(r=>{ const g=r.coordonnees_geo||{}; return {code:String(r.stationcode), name:r.name, town:r.nom_arrondissement_communes||"", coord:g.lat!=null?{lat:+g.lat,lon:+g.lon}:null}; });
+    ul.innerHTML=velCands.length?velCands.map((c,i)=>{ const w=autoWalk(c.coord,0);
+      return '<li data-i="'+i+'"><span>🚲 '+esc(c.name)+'</span><span class="ty">'+esc(c.town)+(w!=null?' · '+w+' min à pied':'')+'</span></li>'; }).join(""):'<li class="ty">Aucune station trouvée.</li>';
+  }catch(e){ ul.innerHTML='<li class="ty">Recherche impossible · '+esc(errText(e))+'</li>'; }
+}
+$("#velGo").addEventListener("click",()=>searchVel(false)); $("#velNear").addEventListener("click",()=>searchVel(true)); noEnter("#velQ",()=>searchVel(false));
+$("#velRes").addEventListener("click",e=>{
+  const li=e.target.closest("li[data-i]"); if(!li) return; const c=velCands[+li.dataset.i];
+  if(myVelib.some(v=>v.code===c.code)){ toast("Cette station est déjà dans la liste"); return; }
+  myVelib.push(c); saveVelib(); $("#velRes").hidden=true; $("#velQ").value=""; renderVelList(); toast("« "+c.name+" » ajoutée");
+});
+function renderVelList(){
+  $("#velList").innerHTML=myVelib.length?myVelib.map((v,i)=>{ const auto=autoWalk(v.coord,0);
+    return '<div class="mi" data-i="'+i+'"><div class="mih"><b>🚲 '+esc(v.name)+'</b><span class="mt">'+esc(v.town||"")+'</span><button class="rm" type="button" data-a="rm">Retirer</button></div>'+
+      '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="'+(v.walkMan!=null?v.walkMan:"")+'" placeholder="'+(auto!=null?auto:"–")+'"><span class="cl">'+(v.walkMan!=null?'saisi à la main':auto!=null?'calculé : '+auto+' min':'réglez la position de la tablette')+'</span></label></div>';
+  }).join(""):'<p class="help">Aucune station pour l\'instant.</p>';
+}
+$("#velList").addEventListener("click",e=>{ const b=e.target.closest('button[data-a="rm"]'); if(!b) return; myVelib.splice(+b.closest(".mi").dataset.i,1); state.velib=[]; saveVelib(); renderVelList(); });
+$("#velList").addEventListener("change",e=>{ const inp=e.target.closest('input[data-a="walk"]'); if(!inp) return; const v=myVelib[+inp.closest(".mi").dataset.i], x=inp.value.trim();
+  if(x==="") delete v.walkMan; else v.walkMan=Math.max(0,parseInt(x,10)||0); saveVelib(); renderVelList(); });
+
+/* ---------- Réglages ---------- */
+const dlg=$("#dlg");
+$("#openSet").onclick=()=>{
+  $("#c-prim").value=cfg.prim; $("#c-proxy").value=cfg.proxy; $("#c-home").value=cfg.home||""; $("#c-haurl").value=cfg.haurl; $("#c-hatok").value=cfg.hatok; $("#c-hadep").value=cfg.hadep;
+  $("#c-theme").value=cfg.theme; $("#c-every").value=cfg.every;
+  renderStopList(); renderVelList(); renderPos();
+  try{ dlg.showModal(); }catch(e){ dlg.setAttribute("open",""); }
+};
+$("#saveSet").addEventListener("click", ()=>{
+  const prevKey=cfg.prim;
+  cfg.prim=$("#c-prim").value.trim(); cfg.proxy=$("#c-proxy").value.trim(); cfg.home=$("#c-home").value.trim();
+  cfg.haurl=$("#c-haurl").value.trim(); cfg.hatok=$("#c-hatok").value.trim(); cfg.hadep=$("#c-hadep").value.trim();
+  const th=$("#c-theme").value.trim().toLowerCase(); cfg.theme=["clair","sombre"].includes(th)?th:"auto";
+  cfg.every=Math.min(30,Math.max(1,parseInt($("#c-every").value,10)||5));
+  store.set("cfg",cfg); applyTheme();
+  home={entities:[],demo:!haReady(),err:null};
+  toast("Réglages enregistrés"); refreshAll(); if(page===1) loadHome();
+});
+dlg.addEventListener("close",()=>{ refreshAll(); });
+
+/* ---------- Écran toujours allumé ---------- */
+let lock=null;
+/* Dans Fully Kiosk, c'est Fully qui gère l'allumage (détection de mouvement) : Genkan ne force pas l'écran. */
+const IN_FULLY = typeof window.fully !== "undefined";
+async function wake(){ if(IN_FULLY) return; try{ if("wakeLock" in navigator && document.visibilityState==="visible") lock=await navigator.wakeLock.request("screen"); }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"){ wake(); if(Date.now()>nextAt-1000) refreshAll(); } });
+document.addEventListener("click", ()=>{ if(!lock) wake(); }, {once:true});
+
+/* ---------- Démarrage ---------- */
+goPage(page); wake(); refreshAll();
+})();
+</script>
+
+</body></html>
