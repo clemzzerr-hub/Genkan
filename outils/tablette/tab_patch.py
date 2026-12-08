@@ -48,6 +48,40 @@ window.addEventListener("resize",()=>{ clearTimeout(fitTransit.t); fitTransit.t=
 rep("let rows = vs.filter(v=>minsTo(v.t)>=0).slice(0,4)", "let rows = vs.filter(v=>minsTo(v.t)>=0&&!(walk&&minsTo(v.t)<walk&&!/cancel|annul|noreport/.test(v.status))).slice(0,8)")
 rep("state.transit[s.id]=vs.slice(0,5);", "state.transit[s.id]=vs.slice(0,9);")
 
+# ---------- 2b. Bloc noir : itinéraire le plus rapide vers Châtelet-Les Halles ----------
+rep("await Promise.all([loadTransit(), loadVelib(), ", "await Promise.all([loadTransit(), loadVelib(), loadHub(), ")
+rep("function renderHero(){", r"""/* Itinéraires réels (calculateur IDFM, temps réel) depuis la tablette jusqu'à Châtelet-Les Halles */
+let hub=null;
+async function hubPlace(){
+  const c=store.get("hubPlace",null); if(c&&c.id) return c;
+  const j=await primGet(NAV+"/places?q="+encodeURIComponent("Châtelet-Les Halles")+"&type[]=stop_area&count=1");
+  const p=(j.places||[])[0]; if(!p) throw new Error("introuvable");
+  const v={id:p.id,name:"Châtelet-Les Halles"}; store.set("hubPlace",v); return v;
+}
+async function loadHub(){
+  const g=store.get("geo",null); if(!g||!cfg.prim){ hub=null; return; }
+  try{
+    const to=await hubPlace();
+    const js=await navJourneys({id:g.lon+";"+g.lat},to,"&data_freshness=realtime");
+    hub={at:Date.now(), js:js.filter(j=>j.steps.some(x=>x.k==="pt"))};
+  }catch(e){ if(!(hub&&Date.now()-hub.at<20*60000)) hub=null; }
+}
+function hubHero(){
+  if(!hub||!hub.js) return false;
+  const now=Date.now();
+  const js=hub.js.filter(j=>j.dep&&j.dep.getTime()>=now-30000).sort((a,b)=>(a.arr-b.arr)||(b.dep-a.dep));
+  if(!js.length) return false;
+  const pt=j=>j.steps.find(x=>x.k==="pt"), lm=j=>Math.max(0,Math.round((j.dep-now)/60000));
+  const b=js[0], f=pt(b), nb=b.transfers;
+  $("#best").innerHTML='<div class="k">Vers Châtelet-Les Halles · partez dans</div>'+
+    '<div class="main"><span class="min">'+lm(b)+'<small>min</small></span><span class="what">'+badge2(f)+' '+esc(f.dir?"vers "+f.dir:"")+'</span></div>'+
+    '<div class="where">'+esc(f.from||"")+(f.t?' · passage '+fmtT.format(f.t):'')+' · arrivée <b>'+fmtT.format(b.arr)+'</b> ('+Math.round(b.dur/60)+' min'+(nb?', '+nb+' corresp.':', direct')+')</div>';
+  $("#next3").innerHTML=js.slice(1,4).map(j=>{ const x=pt(j);
+    return '<div class="chip"><span class="t">'+lm(j)+'<small>min</small></span><span class="l">Arrivée <b>'+fmtT.format(j.arr)+'</b><br>'+badge2(x)+' '+esc(x.from||"")+'</span></div>'; }).join("");
+  return true;
+}
+function renderHero(){
+  if(hubHero()) return;""")
 # ---------- 3. Plantes : liste à cocher ----------
 start = s.index("function plCard(p,st){")
 end = s.index("const plBusy=")
@@ -156,6 +190,9 @@ css = '''
 .best{min-height:0;padding:10px 16px;gap:2px}
 .best .min{font-size:38px}
 .best .what{font-size:15px}
+.best .where b{font-weight:600}
+.chip .l .lb2{margin-right:2px}
+.chip .l{white-space:nowrap;line-height:1.6}
 .next3{gap:10px}
 .chip{padding:8px 12px;gap:2px}
 .chip .t{font-size:24px}

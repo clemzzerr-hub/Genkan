@@ -404,6 +404,9 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .best{min-height:0;padding:10px 16px;grid-gap:2px;gap:2px}
 .best .min{font-size:38px}
 .best .what{font-size:15px}
+.best .where b{font-weight:600}
+.chip .l .lb2{margin-right:2px}
+.chip .l{white-space:nowrap;line-height:1.6}
 .next3{grid-gap:10px;gap:10px}
 .chip{padding:8px 12px;grid-gap:2px;gap:2px}
 .chip .t{font-size:24px}
@@ -4406,7 +4409,99 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       walk = walkOfV(v);
     return '<div class="stop"><h3><span class="badge velib">V</span>  ' + esc(d.name) + '</h3><div class="dir">' + esc(d.town || "") + (walk ? ' · ' + walk + ' min à pied' : '') + (d.ok ? '' : ' · station fermée') + '</div>' + '<div class="bikes">' + '<div class="bk"><span class="n' + (d.mech ? '' : ' zero') + '">' + d.mech + '</span><span class="lb">mécaniques</span></div>' + '<div class="bk"><span class="n' + (d.eb ? '' : ' zero') + '">' + d.eb + '</span><span class="lb">électriques </span></div>' + '<div class="bk"><span class="n' + (d.docks ? '' : ' zero') + '">' + d.docks + '</span><span class="lb">places libres</span></div>' + '</div><div class="bar" aria-hidden="true"><i class="me" style="width:' + d.mech / tot * 100 + '%"></i><i class="eb" style="width:' + d.eb / tot * 100 + '%"></i></div></div>';
   }
+
+  /* Itinéraires réels (calculateur IDFM, temps réel) depuis la tablette jusqu'à Châtelet-Les Halles */
+  var hub = null;
+  function hubPlace() {
+    var c, j, p, v;
+    return _regeneratorAsync(function (_context6) {
+      while (1) switch (_context6.n) {
+        case 0:
+          c = store.get("hubPlace", null);
+          if (!(c && c.id)) {
+            _context6.n = 1;
+            break;
+          }
+          return _context6.a(2, c);
+        case 1:
+          _context6.n = 2;
+          return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent("Châtelet-Les Halles") + "&type[]=stop_area&count=1"));
+        case 2:
+          j = _context6.v;
+          p = (j.places || [])[0];
+          if (p) {
+            _context6.n = 3;
+            break;
+          }
+          throw new Error("introuvable");
+        case 3:
+          v = {
+            id: p.id,
+            name: "Châtelet-Les Halles"
+          };
+          store.set("hubPlace", v);
+          return _context6.a(2, v);
+      }
+    }, null, null, null, Promise);
+  }
+  function loadHub() {
+    var g, _to, js, _t6;
+    return _regeneratorAsync(function (_context7) {
+      while (1) switch (_context7.p = _context7.n) {
+        case 0:
+          g = store.get("geo", null);
+          if (!(!g || !cfg.prim)) {
+            _context7.n = 1;
+            break;
+          }
+          hub = null;
+          return _context7.a(2);
+        case 1:
+          _context7.p = 1;
+          _context7.n = 2;
+          return _awaitAsyncGenerator(hubPlace());
+        case 2:
+          _to = _context7.v;
+          _context7.n = 3;
+          return _awaitAsyncGenerator(navJourneys({
+            id: g.lon + ";" + g.lat
+          }, _to, "&data_freshness=realtime"));
+        case 3:
+          js = _context7.v;
+          hub = {
+            at: Date.now(),
+            js: js.filter(j => j.steps.some(x => x.k === "pt"))
+          };
+          _context7.n = 5;
+          break;
+        case 4:
+          _context7.p = 4;
+          _t6 = _context7.v;
+          if (!(hub && Date.now() - hub.at < 20 * 60000)) hub = null;
+        case 5:
+          return _context7.a(2);
+      }
+    }, null, null, [[1, 4]], Promise);
+  }
+  function hubHero() {
+    if (!hub || !hub.js) return false;
+    var now = Date.now();
+    var js = hub.js.filter(j => j.dep && j.dep.getTime() >= now - 30000).sort((a, b) => a.arr - b.arr || b.dep - a.dep);
+    if (!js.length) return false;
+    var pt = j => j.steps.find(x => x.k === "pt"),
+      lm = j => Math.max(0, Math.round((j.dep - now) / 60000));
+    var b = js[0],
+      f = pt(b),
+      nb = b.transfers;
+    $("#best").innerHTML = '<div class="k">Vers Châtelet-Les Halles · partez dans</div>' + '<div class="main"><span class="min">' + lm(b) + '<small>min</small></span><span class="what">' + badge2(f) + ' ' + esc(f.dir ? "vers " + f.dir : "") + '</span></div>' + '<div class="where">' + esc(f.from || "") + (f.t ? ' · passage ' + fmtT.format(f.t) : '') + ' · arrivée <b>' + fmtT.format(b.arr) + '</b> (' + Math.round(b.dur / 60) + ' min' + (nb ? ', ' + nb + ' corresp.' : ', direct') + ')</div>';
+    $("#next3").innerHTML = js.slice(1, 4).map(j => {
+      var x = pt(j);
+      return '<div class="chip"><span class="t">' + lm(j) + '<small>min</small></span><span class="l">Arrivée <b>' + fmtT.format(j.arr) + '</b><br>' + badge2(x) + ' ' + esc(x.from || "") + '</span></div>';
+    }).join("");
+    return true;
+  }
   function renderHero() {
+    if (hubHero()) return;
     var opts = [];
     myStops.forEach(s => (state.transit[s.id] || []).forEach(v => {
       if (/cancel|annul/.test(v.status)) return;
@@ -4515,23 +4610,23 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var wx = store.get("wx2", null);
   var WMO = c => c === 0 ? ["", "Ciel dégagé"] : c === 1 ? ["", "Plutôt dégagé"] : c === 2 ? ["", "Partiellement nuageux"] : c === 3 ? ["", "Couvert"] : c === 45 || c === 48 ? ["", "Brouillard"] : c >= 51 && c <= 57 ? ["", "Bruine"] : c >= 61 && c <= 67 ? ["", "Pluie"] : c >= 71 && c <= 77 ? ["", "Neige"] : c >= 80 && c <= 82 ? ["", "Averses"] : c >= 85 && c <= 86 ? ["", "Averses de neige"] : c >= 95 ? ["", "Orage"] : ["", "—"];
   function loadWeather() {
-    var g, url, j, H, D, days, rain, tmax, tmin, now, keep, c, _t6;
-    return _regeneratorAsync(function (_context6) {
-      while (1) switch (_context6.p = _context6.n) {
+    var g, url, j, H, D, days, rain, tmax, tmin, now, keep, c, _t7;
+    return _regeneratorAsync(function (_context8) {
+      while (1) switch (_context8.p = _context8.n) {
         case 0:
           if (!(wx && wx.days && Date.now() - wx.at < 30 * 60000)) {
-            _context6.n = 1;
+            _context8.n = 1;
             break;
           }
-          return _context6.a(2);
+          return _context8.a(2);
         case 1:
           g = store.get("geo", null) || PARIS_LL;
           url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
-          _context6.p = 2;
-          _context6.n = 3;
+          _context8.p = 2;
+          _context8.n = 3;
           return _awaitAsyncGenerator(getJSON(url, {}, true));
         case 3:
-          j = _context6.v;
+          j = _context8.v;
           H = j.hourly || {};
           D = j.daily || {};
           days = {};
@@ -4567,13 +4662,13 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             }
           };
           store.set("wx2", wx);
-          _context6.n = 5;
+          _context8.n = 5;
           break;
         case 4:
-          _context6.p = 4;
-          _t6 = _context6.v;
+          _context8.p = 4;
+          _t7 = _context8.v;
         case 5:
-          return _context6.a(2);
+          return _context8.a(2);
       }
     }, null, null, [[2, 4]], Promise);
   }
@@ -4605,31 +4700,31 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var ring = $("#ringc");
   ring.style.strokeDasharray = C;
   function refreshAll() {
-    return _regeneratorAsync(function (_context7) {
-      while (1) switch (_context7.p = _context7.n) {
+    return _regeneratorAsync(function (_context9) {
+      while (1) switch (_context9.p = _context9.n) {
         case 0:
           if (!busy) {
-            _context7.n = 1;
+            _context9.n = 1;
             break;
           }
-          return _context7.a(2);
+          return _context9.a(2);
         case 1:
           busy = true;
           $("#refresh").classList.add("spin");
-          _context7.p = 2;
-          _context7.n = 3;
-          return _awaitAsyncGenerator(Promise.all([loadTransit(), loadVelib(), page === 1 ? loadHome() : Promise.resolve(), loadPlants()]));
+          _context9.p = 2;
+          _context9.n = 3;
+          return _awaitAsyncGenerator(Promise.all([loadTransit(), loadVelib(), loadHub(), page === 1 ? loadHome() : Promise.resolve(), loadPlants()]));
         case 3:
           state.lastOk = Date.now();
         case 4:
-          _context7.p = 4;
+          _context9.p = 4;
           busy = false;
           $("#refresh").classList.remove("spin");
           nextAt = Date.now() + Math.max(1, +cfg.every || 5) * 60000;
           renderTransit();
-          return _context7.f(4);
+          return _context9.f(4);
         case 5:
-          return _context7.a(2);
+          return _context9.a(2);
       }
     }, null, null, [[2,, 4, 5]], Promise);
   }
@@ -4825,80 +4920,80 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     if (CHECK.every(x => c.done[x.k])) toast("Tout est prêt  Bonne route.");
   });
   function loadHome() {
-    var r, all, _t7;
-    return _regeneratorAsync(function (_context8) {
-      while (1) switch (_context8.p = _context8.n) {
+    var r, all, _t8;
+    return _regeneratorAsync(function (_context0) {
+      while (1) switch (_context0.p = _context0.n) {
         case 0:
           if (haReady()) {
-            _context8.n = 1;
+            _context0.n = 1;
             break;
           }
           renderGoogle();
-          return _context8.a(2);
+          return _context0.a(2);
         case 1:
           $("#ghBtn").hidden = true;
           $("#goBtn").hidden = false;
           $("#sections").className = "sections";
-          _context8.p = 2;
-          _context8.n = 3;
+          _context0.p = 2;
+          _context0.n = 3;
           return _awaitAsyncGenerator(fetch(haBase() + "/api/states", {
             headers: {
               Authorization: "Bearer " + cfg.hatok
             }
           }));
         case 3:
-          r = _context8.v;
+          r = _context0.v;
           if (r.ok) {
-            _context8.n = 4;
+            _context0.n = 4;
             break;
           }
           throw new Error("HTTP " + r.status);
         case 4:
-          _context8.n = 5;
+          _context0.n = 5;
           return _awaitAsyncGenerator(r.json());
         case 5:
-          all = _context8.v;
+          all = _context0.v;
           home = {
             entities: all.filter(e => DOMAINS.some(x => e.entity_id.startsWith(x.d + "."))).filter(e => !(e.attributes || {}).hidden),
             demo: false,
             err: null
           };
-          _context8.n = 7;
+          _context0.n = 7;
           break;
         case 6:
-          _context8.p = 6;
-          _t7 = _context8.v;
-          home.err = _t7;
+          _context0.p = 6;
+          _t8 = _context0.v;
+          home.err = _t8;
           if (!home.entities.length) {
             home.entities = [];
           }
         case 7:
           if (!(!home.err && !home.entities.length)) {
-            _context8.n = 8;
+            _context0.n = 8;
             break;
           }
           renderGoogle();
-          return _context8.a(2);
+          return _context0.a(2);
         case 8:
           renderHome();
         case 9:
-          return _context8.a(2);
+          return _context0.a(2);
       }
     }, null, null, [[2, 6]], Promise);
   }
   function haCall(domain, service, data) {
     var r;
-    return _regeneratorAsync(function (_context9) {
-      while (1) switch (_context9.n) {
+    return _regeneratorAsync(function (_context1) {
+      while (1) switch (_context1.n) {
         case 0:
           if (!home.demo) {
-            _context9.n = 1;
+            _context1.n = 1;
             break;
           }
           demoApply(domain, service, data);
-          return _context9.a(2);
+          return _context1.a(2);
         case 1:
-          _context9.n = 2;
+          _context1.n = 2;
           return _awaitAsyncGenerator(fetch(haBase() + "/api/services/" + domain + "/" + service, {
             method: "POST",
             headers: {
@@ -4908,16 +5003,16 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             body: JSON.stringify(data || {})
           }));
         case 2:
-          r = _context9.v;
+          r = _context1.v;
           if (r.ok) {
-            _context9.n = 3;
+            _context1.n = 3;
             break;
           }
           throw new Error("HTTP " + r.status);
         case 3:
           setTimeout(loadHome, 600);
         case 4:
-          return _context9.a(2);
+          return _context1.a(2);
       }
     }, null, null, null, Promise);
   }
@@ -4987,115 +5082,115 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     return '<button class="tile' + (on ? ' on' : '') + '" data-act="toggle" data-d="' + D.d + '" data-id="' + id + '" aria-pressed="' + on + '"><span class="ic">' + ic + '</span><span class="nm">' + esc(nm(e)) + '</span><span class="st">' + esc(st) + '</span></button>';
   }
   $("#sections").addEventListener("click", ev => {
-    var b, id, e, tl, act, d, t, _t8;
-    return _regeneratorAsync(function (_context0) {
-      while (1) switch (_context0.p = _context0.n) {
+    var b, id, e, tl, act, d, t, _t9;
+    return _regeneratorAsync(function (_context10) {
+      while (1) switch (_context10.p = _context10.n) {
         case 0:
           b = ev.target.closest("[data-act]");
           if (b) {
-            _context0.n = 1;
+            _context10.n = 1;
             break;
           }
-          return _context0.a(2);
+          return _context10.a(2);
         case 1:
           id = b.dataset.id, e = home.entities.find(x => x.entity_id === id);
           if (e) {
-            _context0.n = 2;
+            _context10.n = 2;
             break;
           }
-          return _context0.a(2);
+          return _context10.a(2);
         case 2:
           tl = b.closest(".tile");
           tl && tl.classList.add("busy");
-          _context0.p = 3;
+          _context10.p = 3;
           act = b.dataset.act;
           if (!(act === "toggle")) {
-            _context0.n = 9;
+            _context10.n = 9;
             break;
           }
           d = b.dataset.d;
           if (!(d === "lock")) {
-            _context0.n = 5;
+            _context10.n = 5;
             break;
           }
-          _context0.n = 4;
+          _context10.n = 4;
           return _awaitAsyncGenerator(haCall("lock", e.state === "locked" ? "unlock" : "lock", {
             entity_id: id
           }));
         case 4:
-          _context0.n = 8;
+          _context10.n = 8;
           break;
         case 5:
           if (!(d === "media_player")) {
-            _context0.n = 7;
+            _context10.n = 7;
             break;
           }
-          _context0.n = 6;
+          _context10.n = 6;
           return _awaitAsyncGenerator(haCall("media_player", e.state === "playing" ? "media_pause" : "media_play", {
             entity_id: id
           }));
         case 6:
-          _context0.n = 8;
+          _context10.n = 8;
           break;
         case 7:
-          _context0.n = 8;
+          _context10.n = 8;
           return _awaitAsyncGenerator(haCall(d, e.state === "on" ? "turn_off" : "turn_on", {
             entity_id: id
           }));
         case 8:
-          _context0.n = 15;
+          _context10.n = 15;
           break;
         case 9:
           if (!(act === "temp")) {
-            _context0.n = 11;
+            _context10.n = 11;
             break;
           }
           t = Math.round(((+e.attributes.temperature || 19) + +b.dataset.v) * 2) / 2;
-          _context0.n = 10;
+          _context10.n = 10;
           return _awaitAsyncGenerator(haCall("climate", "set_temperature", {
             entity_id: id,
             temperature: t
           }));
         case 10:
           toast("Consigne réglée à " + t + " °C");
-          _context0.n = 15;
+          _context10.n = 15;
           break;
         case 11:
           if (!(act === "cover")) {
-            _context0.n = 13;
+            _context10.n = 13;
             break;
           }
-          _context0.n = 12;
+          _context10.n = 12;
           return _awaitAsyncGenerator(haCall("cover", b.dataset.s, {
             entity_id: id
           }));
         case 12:
-          _context0.n = 15;
+          _context10.n = 15;
           break;
         case 13:
           if (!(act === "scene")) {
-            _context0.n = 15;
+            _context10.n = 15;
             break;
           }
-          _context0.n = 14;
+          _context10.n = 14;
           return _awaitAsyncGenerator(haCall("scene", "turn_on", {
             entity_id: id
           }));
         case 14:
           toast("Ambiance « " + nm(e) + " » lancée");
         case 15:
-          _context0.n = 17;
+          _context10.n = 17;
           break;
         case 16:
-          _context0.p = 16;
-          _t8 = _context0.v;
+          _context10.p = 16;
+          _t9 = _context10.v;
           toast("La commande n'est pas passée. Réessayez.");
         case 17:
-          _context0.p = 17;
+          _context10.p = 17;
           tl && tl.classList.remove("busy");
-          return _context0.f(17);
+          return _context10.f(17);
         case 18:
-          return _context0.a(2);
+          return _context10.a(2);
       }
     }, null, null, [[3, 16, 17, 18]], Promise);
   });
@@ -5104,12 +5199,12 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var go = $("#goBtn");
   var armed = null;
   go.addEventListener("click", () => {
-    var d, _t9;
-    return _regeneratorAsync(function (_context1) {
-      while (1) switch (_context1.p = _context1.n) {
+    var d, _t0;
+    return _regeneratorAsync(function (_context11) {
+      while (1) switch (_context11.p = _context11.n) {
         case 0:
           if (armed) {
-            _context1.n = 1;
+            _context11.n = 1;
             break;
           }
           go.classList.add("confirm");
@@ -5119,45 +5214,45 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             go.classList.remove("confirm");
             go.textContent = "Je pars";
           }, 4000);
-          return _context1.a(2);
+          return _context11.a(2);
         case 1:
           clearTimeout(armed);
           armed = null;
           go.classList.remove("confirm");
           go.textContent = "Je pars";
-          _context1.p = 2;
+          _context11.p = 2;
           if (!cfg.hadep) {
-            _context1.n = 4;
+            _context11.n = 4;
             break;
           }
           d = cfg.hadep.split(".")[0];
-          _context1.n = 3;
+          _context11.n = 3;
           return _awaitAsyncGenerator(haCall(d === "script" ? "script" : "scene", "turn_on", {
             entity_id: cfg.hadep
           }));
         case 3:
-          _context1.n = 6;
+          _context11.n = 6;
           break;
         case 4:
-          _context1.n = 5;
+          _context11.n = 5;
           return _awaitAsyncGenerator(haCall("light", "turn_off", {
             entity_id: "all"
           }));
         case 5:
-          _context1.n = 6;
+          _context11.n = 6;
           return _awaitAsyncGenerator(haCall("switch", "turn_off", {
             entity_id: "all"
           }));
         case 6:
           toast("Bonne route  La maison se met en veille.");
-          _context1.n = 8;
+          _context11.n = 8;
           break;
         case 7:
-          _context1.p = 7;
-          _t9 = _context1.v;
+          _context11.p = 7;
+          _t0 = _context11.v;
           toast("Home Assistant n'a pas répondu.");
         case 8:
-          return _context1.a(2);
+          return _context11.a(2);
       }
     }, null, null, [[2, 7]], Promise);
   });
@@ -5208,14 +5303,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   }
   function searchPlaces(q) {
     var j;
-    return _regeneratorAsync(function (_context10) {
-      while (1) switch (_context10.n) {
+    return _regeneratorAsync(function (_context12) {
+      while (1) switch (_context12.n) {
         case 0:
-          _context10.n = 1;
+          _context12.n = 1;
           return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&type[]=stop_area&type[]=poi&type[]=administrative_region&count=6"));
         case 1:
-          j = _context10.v;
-          return _context10.a(2, (j.places || []).map(p => ({
+          j = _context12.v;
+          return _context12.a(2, (j.places || []).map(p => ({
             id: p.id,
             name: p.name,
             type: p.embedded_type,
@@ -5245,32 +5340,32 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       return;
     }
     suggT = setTimeout(() => {
-      var my, r, _t0;
-      return _regeneratorAsync(function (_context11) {
-        while (1) switch (_context11.p = _context11.n) {
+      var my, r, _t1;
+      return _regeneratorAsync(function (_context13) {
+        while (1) switch (_context13.p = _context13.n) {
           case 0:
             my = ++suggSeq;
-            _context11.p = 1;
-            _context11.n = 2;
+            _context13.p = 1;
+            _context13.n = 2;
             return _awaitAsyncGenerator(searchPlaces(q));
           case 2:
-            r = _context11.v;
+            r = _context13.v;
             if (!(my !== suggSeq)) {
-              _context11.n = 3;
+              _context13.n = 3;
               break;
             }
-            return _context11.a(2);
+            return _context13.a(2);
           case 3:
             suggList = r;
             suggSel = -1;
             showSugg();
-            _context11.n = 5;
+            _context13.n = 5;
             break;
           case 4:
-            _context11.p = 4;
-            _t0 = _context11.v;
+            _context13.p = 4;
+            _t1 = _context13.v;
           case 5:
-            return _context11.a(2);
+            return _context13.a(2);
         }
       }, null, null, [[1, 4]], Promise);
     }, 350);
@@ -5342,17 +5437,17 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     });
   }
   function homePlace() {
-    var g, q, h, r, _t1;
-    return _regeneratorAsync(function (_context12) {
-      while (1) switch (_context12.p = _context12.n) {
+    var g, q, h, r, _t10;
+    return _regeneratorAsync(function (_context14) {
+      while (1) switch (_context14.p = _context14.n) {
         case 0:
-          _context12.p = 0;
-          _context12.n = 1;
+          _context14.p = 0;
+          _context14.n = 1;
           return _awaitAsyncGenerator(tabletPos());
         case 1:
-          g = _context12.v;
+          g = _context14.v;
           originSrc = "geo";
-          return _context12.a(2, {
+          return _context14.a(2, {
             id: g.lon + ";" + g.lat,
             name: "Position de la tablette",
             coord: {
@@ -5361,36 +5456,36 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             }
           });
         case 2:
-          _context12.p = 2;
-          _t1 = _context12.v;
+          _context14.p = 2;
+          _t10 = _context14.v;
           originSrc = cfg.home ? "home" : "default";
           q = cfg.home;
           if (q) {
-            _context12.n = 3;
+            _context14.n = 3;
             break;
           }
           throw new Error("Indiquez la position de la tablette dans les Réglages.");
         case 3:
           h = store.get("homePlace", null);
           if (!(h && h.q === q)) {
-            _context12.n = 4;
+            _context14.n = 4;
             break;
           }
-          return _context12.a(2, h);
+          return _context14.a(2, h);
         case 4:
-          _context12.n = 5;
+          _context14.n = 5;
           return _awaitAsyncGenerator(searchPlaces(q));
         case 5:
-          r = _context12.v[0];
+          r = _context14.v[0];
           if (r) {
-            _context12.n = 6;
+            _context14.n = 6;
             break;
           }
           throw new Error("Votre adresse de départ est introuvable. Corrigez-la dans les Réglages.");
         case 6:
           r.q = q;
           store.set("homePlace", r);
-          return _context12.a(2, r);
+          return _context14.a(2, r);
       }
     }, null, null, [[0, 2]], Promise);
   }
@@ -5450,14 +5545,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   }
   function navJourneys(f, t, extra) {
     var j;
-    return _regeneratorAsync(function (_context13) {
-      while (1) switch (_context13.n) {
+    return _regeneratorAsync(function (_context15) {
+      while (1) switch (_context15.n) {
         case 0:
-          _context13.n = 1;
+          _context15.n = 1;
           return _awaitAsyncGenerator(primGet(NAV + "/journeys?from=" + encodeURIComponent(f.id) + "&to=" + encodeURIComponent(t.id) + "&count=5" + (extra || "")));
         case 1:
-          j = _context13.v;
-          return _context13.a(2, (j.journeys || []).map(normJ));
+          j = _context15.v;
+          return _context15.a(2, (j.journeys || []).map(normJ));
       }
     }, null, null, null, Promise);
   }
@@ -5466,27 +5561,27 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var hasM = (j, re) => j.steps.some(s => s.k === "pt" && re.test(s.mode));
   function routeMetro(f, t) {
     var js;
-    return _regeneratorAsync(function (_context14) {
-      while (1) switch (_context14.n) {
+    return _regeneratorAsync(function (_context16) {
+      while (1) switch (_context16.n) {
         case 0:
-          _context14.n = 1;
+          _context16.n = 1;
           return _awaitAsyncGenerator(navJourneys(f, t, "&forbidden_uris[]=physical_mode:RapidTransit&forbidden_uris[]=physical_mode:LocalTrain&forbidden_uris[]=physical_mode:Train"));
         case 1:
-          js = _context14.v;
-          return _context14.a(2, js.find(j => hasM(j, RE_METRO)) || js[0] || null);
+          js = _context16.v;
+          return _context16.a(2, js.find(j => hasM(j, RE_METRO)) || js[0] || null);
       }
     }, null, null, null, Promise);
   }
   function routeRer(f, t) {
     var js;
-    return _regeneratorAsync(function (_context15) {
-      while (1) switch (_context15.n) {
+    return _regeneratorAsync(function (_context17) {
+      while (1) switch (_context17.n) {
         case 0:
-          _context15.n = 1;
+          _context17.n = 1;
           return _awaitAsyncGenerator(navJourneys(f, t, ""));
         case 1:
-          js = _context15.v;
-          return _context15.a(2, js.find(j => hasM(j, RE_RER)) || js[0] || null);
+          js = _context17.v;
+          return _context17.a(2, js.find(j => hasM(j, RE_RER)) || js[0] || null);
       }
     }, null, null, null, Promise);
   }
@@ -5502,30 +5597,30 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var walkSec = (a, b) => Math.round(hav(a, b) * 1.3 / 1.25); /* 4,5 km/h, détours compris */
   var pt = c => c.lon + ";" + c.lat;
   function dropStation(dest) {
-    var P, url, r, _t10;
-    return _regeneratorAsync(function (_context16) {
-      while (1) switch (_context16.n) {
+    var P, url, r, _t11;
+    return _regeneratorAsync(function (_context18) {
+      while (1) switch (_context18.n) {
         case 0:
           P = "geom'POINT(" + dest.lon + " " + dest.lat + ")'";
           url = PARIS_OD + "?limit=1&where=" + encodeURIComponent("within_distance(coordonnees_geo, " + P + ", 700m) and numdocksavailable>0") + "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
-          _context16.n = 1;
+          _context18.n = 1;
           return _awaitAsyncGenerator(getJSON(url, {}, true));
         case 1:
-          _t10 = _context16.v.results;
-          if (_t10) {
-            _context16.n = 2;
+          _t11 = _context18.v.results;
+          if (_t11) {
+            _context18.n = 2;
             break;
           }
-          _t10 = [];
+          _t11 = [];
         case 2:
-          r = _t10[0];
+          r = _t11[0];
           if (!(!r || !r.coordonnees_geo)) {
-            _context16.n = 3;
+            _context18.n = 3;
             break;
           }
-          return _context16.a(2, null);
+          return _context18.a(2, null);
         case 3:
-          return _context16.a(2, {
+          return _context18.a(2, {
             name: r.name,
             docks: +r.numdocksavailable || 0,
             coord: {
@@ -5537,63 +5632,63 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     }, null, null, null, Promise);
   }
   function bikeSec(a, b, ebike) {
-    var sec, js, j, _t11;
-    return _regeneratorAsync(function (_context17) {
-      while (1) switch (_context17.p = _context17.n) {
+    var sec, js, j, _t12;
+    return _regeneratorAsync(function (_context19) {
+      while (1) switch (_context19.p = _context19.n) {
         case 0:
           sec = null;
-          _context17.p = 1;
-          _context17.n = 2;
+          _context19.p = 1;
+          _context19.n = 2;
           return _awaitAsyncGenerator(navJourneys({
             id: pt(a)
           }, {
             id: pt(b)
           }, "&first_section_mode[]=bike&last_section_mode[]=bike&direct_path=only&direct_path_mode[]=bike"));
         case 2:
-          js = _context17.v;
+          js = _context19.v;
           j = js.find(x => x.steps.some(s => s.k === "bike") && !x.steps.some(s => s.k === "pt"));
           if (j) sec = j.dur;
-          _context17.n = 4;
+          _context19.n = 4;
           break;
         case 3:
-          _context17.p = 3;
-          _t11 = _context17.v;
+          _context19.p = 3;
+          _t12 = _context19.v;
         case 4:
           if (sec == null) sec = Math.round(hav(a, b) * 1.3 / (15 / 3.6)); /* repli : 15 km/h */
-          return _context17.a(2, ebike ? Math.round(sec * 0.8) : sec);
+          return _context19.a(2, ebike ? Math.round(sec * 0.8) : sec);
       }
     }, null, null, [[1, 3]], Promise);
   }
   function routeBike(from, to) {
     var st, drop, end, eb, w1, b, w2, t0, tBike, tW2, arr, steps;
-    return _regeneratorAsync(function (_context18) {
-      while (1) switch (_context18.n) {
+    return _regeneratorAsync(function (_context20) {
+      while (1) switch (_context20.n) {
         case 0:
           st = (state.velib || []).filter(v => v && v.coord && v.ok !== false && v.mech + v.eb > 0).sort((a, b) => b.mech + b.eb - (a.mech + a.eb))[0];
           if (st) {
-            _context18.n = 1;
+            _context20.n = 1;
             break;
           }
-          return _context18.a(2, {
+          return _context20.a(2, {
             none: "Aucun vélo disponible dans vos stations Vélib' pour le moment."
           });
         case 1:
           if (!(!from.coord || !to.coord)) {
-            _context18.n = 2;
+            _context20.n = 2;
             break;
           }
-          return _context18.a(2, null);
+          return _context20.a(2, null);
         case 2:
-          _context18.n = 3;
+          _context20.n = 3;
           return _awaitAsyncGenerator(dropStation(to.coord).catch(() => null));
         case 3:
-          drop = _context18.v;
+          drop = _context20.v;
           end = drop ? drop.coord : to.coord, eb = st.eb > 0;
           w1 = walkSec(from.coord, st.coord);
-          _context18.n = 4;
+          _context20.n = 4;
           return _awaitAsyncGenerator(bikeSec(st.coord, end, eb));
         case 4:
-          b = _context18.v;
+          b = _context20.v;
           w2 = drop ? walkSec(drop.coord, to.coord) : 0;
           t0 = Date.now(), tBike = t0 + (w1 + 60) * 1000, tW2 = tBike + b * 1000 + 60000, arr = new Date(tW2 + w2 * 1000);
           steps = [{
@@ -5615,7 +5710,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             dur: w2,
             to: to.name
           });
-          return _context18.a(2, {
+          return _context20.a(2, {
             bike: true,
             pickCoord: st.coord,
             pickName: st.name,
@@ -5832,16 +5927,16 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     };
   }
   function planRoute() {
-    var q, my, _to, from, _await$Promise$all, _await$Promise$all2, m, r, c, msg, _t12, _t13;
-    return _regeneratorAsync(function (_context19) {
-      while (1) switch (_context19.p = _context19.n) {
+    var q, my, _to2, from, _await$Promise$all, _await$Promise$all2, m, r, c, msg, _t13, _t14;
+    return _regeneratorAsync(function (_context21) {
+      while (1) switch (_context21.p = _context21.n) {
         case 0:
           q = qIn.value.trim();
           if (q) {
-            _context19.n = 1;
+            _context21.n = 1;
             break;
           }
-          return _context19.a(2);
+          return _context21.a(2);
         case 1:
           qIn.blur();
           my = ++routeSeq;
@@ -5850,80 +5945,80 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           routeEl.innerHTML = routeHead(q, "Calcul des itinéraires…") + '<div class="routes"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
           armRouteIdle();
           if (cfg.prim) {
-            _context19.n = 2;
+            _context21.n = 2;
             break;
           }
           renderRoutes(q, demoRoutes(), null, null, true);
-          return _context19.a(2);
+          return _context21.a(2);
         case 2:
-          _context19.p = 2;
-          _t12 = chosen;
-          if (_t12) {
-            _context19.n = 4;
+          _context21.p = 2;
+          _t13 = chosen;
+          if (_t13) {
+            _context21.n = 4;
             break;
           }
-          _context19.n = 3;
+          _context21.n = 3;
           return _awaitAsyncGenerator(searchPlaces(q));
         case 3:
-          _t12 = _context19.v[0];
+          _t13 = _context21.v[0];
         case 4:
-          _to = _t12;
-          if (_to) {
-            _context19.n = 5;
+          _to2 = _t13;
+          if (_to2) {
+            _context21.n = 5;
             break;
           }
           throw new Error("Adresse introuvable. Ajoutez la ville, par exemple « 10 rue de Rivoli, Paris ».");
         case 5:
-          _context19.n = 6;
+          _context21.n = 6;
           return _awaitAsyncGenerator(homePlace());
         case 6:
-          from = _context19.v;
+          from = _context21.v;
           if (!(my !== routeSeq)) {
-            _context19.n = 7;
+            _context21.n = 7;
             break;
           }
-          return _context19.a(2);
+          return _context21.a(2);
         case 7:
-          _context19.n = 8;
-          return _awaitAsyncGenerator(Promise.all([routeMetro(from, _to).catch(() => null), routeRer(from, _to).catch(() => null), routeBike(from, _to).catch(() => null)]));
+          _context21.n = 8;
+          return _awaitAsyncGenerator(Promise.all([routeMetro(from, _to2).catch(() => null), routeRer(from, _to2).catch(() => null), routeBike(from, _to2).catch(() => null)]));
         case 8:
-          _await$Promise$all = _context19.v;
+          _await$Promise$all = _context21.v;
           _await$Promise$all2 = _slicedToArray(_await$Promise$all, 3);
           m = _await$Promise$all2[0];
           r = _await$Promise$all2[1];
           c = _await$Promise$all2[2];
           if (!(my !== routeSeq)) {
-            _context19.n = 9;
+            _context21.n = 9;
             break;
           }
-          return _context19.a(2);
+          return _context21.a(2);
         case 9:
           if (!(!m && !r && !(c && c.arr))) {
-            _context19.n = 10;
+            _context21.n = 10;
             break;
           }
           throw new Error("Aucun itinéraire trouvé pour le moment. Réessayez dans un instant.");
         case 10:
-          renderRoutes(_to.name, {
+          renderRoutes(_to2.name, {
             metro: m,
             rer: r,
             bike: c
-          }, from, _to, false);
-          _context19.n = 13;
+          }, from, _to2, false);
+          _context21.n = 13;
           break;
         case 11:
-          _context19.p = 11;
-          _t13 = _context19.v;
+          _context21.p = 11;
+          _t14 = _context21.v;
           if (!(my !== routeSeq)) {
-            _context19.n = 12;
+            _context21.n = 12;
             break;
           }
-          return _context19.a(2);
+          return _context21.a(2);
         case 12:
-          msg = _t13 && _t13.message && !/HTTP|abort|fetch/i.test(_t13.message) ? _t13.message : "Le calcul n'a pas abouti (" + errText(_t13) + "). Réessayez dans un instant.";
+          msg = _t14 && _t14.message && !/HTTP|abort|fetch/i.test(_t14.message) ? _t14.message : "Le calcul n'a pas abouti (" + errText(_t14) + "). Réessayez dans un instant.";
           routeEl.innerHTML = routeHead(q, "") + '<div class="rc"><span class="none">' + esc(msg) + '</span></div>';
         case 13:
-          return _context19.a(2);
+          return _context21.a(2);
       }
     }, null, null, [[2, 11]], Promise);
   }
@@ -6555,36 +6650,36 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     return !!(a && a.closest && a.closest("#p-plants") && a.tagName === "SELECT");
   };
   function loadPlants() {
-    var r, all, map, _t14;
-    return _regeneratorAsync(function (_context20) {
-      while (1) switch (_context20.p = _context20.n) {
+    var r, all, map, _t15;
+    return _regeneratorAsync(function (_context22) {
+      while (1) switch (_context22.p = _context22.n) {
         case 0:
-          _context20.n = 1;
+          _context22.n = 1;
           return _awaitAsyncGenerator(loadWeather());
         case 1:
           if (!haReady()) {
-            _context20.n = 8;
+            _context22.n = 8;
             break;
           }
-          _context20.p = 2;
-          _context20.n = 3;
+          _context22.p = 2;
+          _context22.n = 3;
           return _awaitAsyncGenerator(fetch(haBase() + "/api/states", {
             headers: {
               Authorization: "Bearer " + cfg.hatok
             }
           }));
         case 3:
-          r = _context20.v;
+          r = _context22.v;
           if (r.ok) {
-            _context20.n = 4;
+            _context22.n = 4;
             break;
           }
           throw new Error("HTTP " + r.status);
         case 4:
-          _context20.n = 5;
+          _context22.n = 5;
           return _awaitAsyncGenerator(r.json());
         case 5:
-          all = _context20.v;
+          all = _context22.v;
           map = {};
           all.forEach(e => {
             map[e.entity_id] = {
@@ -6598,14 +6693,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             name: (e.attributes || {}).friendly_name || e.entity_id
           }));
           plErr = null;
-          _context20.n = 7;
+          _context22.n = 7;
           break;
         case 6:
-          _context20.p = 6;
-          _t14 = _context20.v;
-          plErr = _t14;
+          _context22.p = 6;
+          _t15 = _context22.v;
+          plErr = _t15;
         case 7:
-          _context20.n = 9;
+          _context22.n = 9;
           break;
         case 8:
           plSensors = {};
@@ -6614,7 +6709,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
         case 9:
           if (plBusy()) plBadge();else renderPlants();
         case 10:
-          return _context20.a(2);
+          return _context22.a(2);
       }
     }, null, null, [[2, 6]], Promise);
   }
@@ -6723,21 +6818,21 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   $("#plRows").addEventListener("input", plYamlRefresh);
   $("#plNotify").addEventListener("input", plYamlRefresh);
   $("#plCopy").addEventListener("click", () => {
-    var t, _t15;
-    return _regeneratorAsync(function (_context21) {
-      while (1) switch (_context21.p = _context21.n) {
+    var t, _t16;
+    return _regeneratorAsync(function (_context23) {
+      while (1) switch (_context23.p = _context23.n) {
         case 0:
           t = $("#plYaml");
-          _context21.p = 1;
-          _context21.n = 2;
+          _context23.p = 1;
+          _context23.n = 2;
           return _awaitAsyncGenerator(navigator.clipboard.writeText(t.value));
         case 2:
           toast("YAML copié");
-          _context21.n = 4;
+          _context23.n = 4;
           break;
         case 3:
-          _context21.p = 3;
-          _t15 = _context21.v;
+          _context23.p = 3;
+          _t16 = _context23.v;
           t.focus();
           t.select();
           try {
@@ -6747,7 +6842,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             toast("Sélectionnez le texte et copiez-le");
           }
         case 4:
-          return _context21.a(2);
+          return _context23.a(2);
       }
     }, null, null, [[1, 3]], Promise);
   });
@@ -6892,34 +6987,34 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     });
   });
   function useAddr() {
-    var q, k, j, p, c, _t16;
-    return _regeneratorAsync(function (_context22) {
-      while (1) switch (_context22.p = _context22.n) {
+    var q, k, j, p, c, _t17;
+    return _regeneratorAsync(function (_context24) {
+      while (1) switch (_context24.p = _context24.n) {
         case 0:
           q = $("#c-home").value.trim();
           if (q) {
-            _context22.n = 1;
+            _context24.n = 1;
             break;
           }
           toast("Saisissez une adresse");
-          return _context22.a(2);
+          return _context24.a(2);
         case 1:
           k = keyNow();
           if (k) {
-            _context22.n = 2;
+            _context24.n = 2;
             break;
           }
           toast("Ajoutez d'abord votre clé PRIM");
-          return _context22.a(2);
+          return _context24.a(2);
         case 2:
-          _context22.p = 2;
-          _context22.n = 3;
+          _context24.p = 2;
+          _context24.n = 3;
           return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&count=1", k));
         case 3:
-          j = _context22.v;
+          j = _context24.v;
           p = (j.places || [])[0], c = p && (p.address || {}).coord;
           if (c) {
-            _context22.n = 4;
+            _context24.n = 4;
             break;
           }
           throw new Error("introuvable");
@@ -6932,14 +7027,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             at: Date.now(),
             src: "addr"
           }, " Position enregistrée à partir de l'adresse");
-          _context22.n = 6;
+          _context24.n = 6;
           break;
         case 5:
-          _context22.p = 5;
-          _t16 = _context22.v;
-          toast("Adresse introuvable · " + errText(_t16));
+          _context24.p = 5;
+          _t17 = _context24.v;
+          toast("Adresse introuvable · " + errText(_t17));
         case 6:
-          return _context22.a(2);
+          return _context24.a(2);
       }
     }, null, null, [[2, 5]], Promise);
   }
@@ -6949,32 +7044,32 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Arrêts */
   var stopCands = [];
   function searchStops() {
-    var q, ul, k, j, _t17;
-    return _regeneratorAsync(function (_context23) {
-      while (1) switch (_context23.p = _context23.n) {
+    var q, ul, k, j, _t18;
+    return _regeneratorAsync(function (_context25) {
+      while (1) switch (_context25.p = _context25.n) {
         case 0:
           q = $("#stopQ").value.trim(), ul = $("#stopRes");
           if (!(q.length < 2)) {
-            _context23.n = 1;
+            _context25.n = 1;
             break;
           }
-          return _context23.a(2);
+          return _context25.a(2);
         case 1:
           k = keyNow();
           if (k) {
-            _context23.n = 2;
+            _context25.n = 2;
             break;
           }
           toast("Ajoutez d'abord votre clé PRIM");
-          return _context23.a(2);
+          return _context25.a(2);
         case 2:
           ul.hidden = false;
           ul.innerHTML = '<li class="ty">Recherche…</li>';
-          _context23.p = 3;
-          _context23.n = 4;
+          _context25.p = 3;
+          _context25.n = 4;
           return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=stop_area&count=10", k));
         case 4:
-          j = _context23.v;
+          j = _context25.v;
           stopCands = (j.places || []).filter(p => p.embedded_type === "stop_area").map(p => {
             var sa = p.stop_area || {};
             return {
@@ -6988,14 +7083,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             };
           });
           ul.innerHTML = stopCands.length ? stopCands.map((c, i) => '<li data-i="' + i + '"><span> ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + '</span></li>').join("") : '<li class="ty">Aucun arrêt trouvé.</li>';
-          _context23.n = 6;
+          _context25.n = 6;
           break;
         case 5:
-          _context23.p = 5;
-          _t17 = _context23.v;
-          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t17)) + '</li>';
+          _context25.p = 5;
+          _t18 = _context25.v;
+          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t18)) + '</li>';
         case 6:
-          return _context23.a(2);
+          return _context25.a(2);
       }
     }, null, null, [[3, 5]], Promise);
   }
@@ -7003,24 +7098,24 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   noEnter("#stopQ", searchStops);
   var MODE_ORDER = ["rer", "train", "metro", "tram", "bus"];
   $("#stopRes").addEventListener("click", e => {
-    var li, c, k, s, j, _t18, _t19, _t20, _t21;
-    return _regeneratorAsync(function (_context24) {
-      while (1) switch (_context24.p = _context24.n) {
+    var li, c, k, s, j, _t19, _t20, _t21, _t22;
+    return _regeneratorAsync(function (_context26) {
+      while (1) switch (_context26.p = _context26.n) {
         case 0:
           li = e.target.closest("li[data-i]");
           if (li) {
-            _context24.n = 1;
+            _context26.n = 1;
             break;
           }
-          return _context24.a(2);
+          return _context26.a(2);
         case 1:
           c = stopCands[+li.dataset.i];
           if (!myStops.some(s => s.id === c.id)) {
-            _context24.n = 2;
+            _context26.n = 2;
             break;
           }
           toast("Cet arrêt est déjà dans la liste");
-          return _context24.a(2);
+          return _context26.a(2);
         case 2:
           k = keyNow();
           li.textContent = "Ajout de « " + c.name + " »…";
@@ -7035,11 +7130,11 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             hideD: [],
             dests: []
           };
-          _context24.p = 3;
-          _context24.n = 4;
+          _context26.p = 3;
+          _context26.n = 4;
           return _awaitAsyncGenerator(primGet(NAV + "/stop_areas/" + encodeURIComponent(c.id) + "/lines?count=60&depth=1", k));
         case 4:
-          j = _context24.v;
+          j = _context26.v;
           s.lines = (j.lines || []).map(l => ({
             k: lineKey(l.id),
             code: String(l.code || l.name || "?"),
@@ -7049,24 +7144,24 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           })).sort((a, b) => MODE_ORDER.indexOf(a.mode) - MODE_ORDER.indexOf(b.mode) || a.code.localeCompare(b.code, "fr", {
             numeric: true
           }));
-          _context24.n = 6;
+          _context26.n = 6;
           break;
         case 5:
-          _context24.p = 5;
-          _t18 = _context24.v;
+          _context26.p = 5;
+          _t19 = _context26.v;
         case 6:
-          _context24.p = 6;
-          _t19 = learnDests;
-          _t20 = s;
-          _context24.n = 7;
+          _context26.p = 6;
+          _t20 = learnDests;
+          _t21 = s;
+          _context26.n = 7;
           return _awaitAsyncGenerator(stopVisits(s.mon, k));
         case 7:
-          _t19(_t20, _context24.v);
-          _context24.n = 9;
+          _t20(_t21, _context26.v);
+          _context26.n = 9;
           break;
         case 8:
-          _context24.p = 8;
-          _t21 = _context24.v;
+          _context26.p = 8;
+          _t22 = _context26.v;
         case 9:
           myStops.push(s);
           saveStops();
@@ -7075,7 +7170,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           renderStopList();
           toast("« " + s.name + " » ajouté");
         case 10:
-          return _context24.a(2);
+          return _context26.a(2);
       }
     }, null, null, [[6, 8], [3, 5]], Promise);
   });
@@ -7088,79 +7183,79 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     }).join("") : '<p class="help">Aucun arrêt pour l\'instant.</p>';
   }
   $("#stopList").addEventListener("click", e => {
-    var b, card, i, s, a, tog, _t22, _t23, _t24;
-    return _regeneratorAsync(function (_context25) {
-      while (1) switch (_context25.p = _context25.n) {
+    var b, card, i, s, a, tog, _t23, _t24, _t25;
+    return _regeneratorAsync(function (_context27) {
+      while (1) switch (_context27.p = _context27.n) {
         case 0:
           b = e.target.closest("button[data-a]");
           if (b) {
-            _context25.n = 1;
+            _context27.n = 1;
             break;
           }
-          return _context25.a(2);
+          return _context27.a(2);
         case 1:
           card = b.closest(".mi"), i = +card.dataset.i, s = myStops[i];
           if (s) {
-            _context25.n = 2;
+            _context27.n = 2;
             break;
           }
-          return _context25.a(2);
+          return _context27.a(2);
         case 2:
           a = b.dataset.a, tog = (arr, v) => {
             var x = arr.indexOf(v);
             if (x < 0) arr.push(v);else arr.splice(x, 1);
           };
           if (!(a === "rm")) {
-            _context25.n = 3;
+            _context27.n = 3;
             break;
           }
           myStops.splice(i, 1);
           delete state.transit[s.id];
           delete state.err[s.id];
-          _context25.n = 9;
+          _context27.n = 9;
           break;
         case 3:
           if (!(a === "line")) {
-            _context25.n = 4;
+            _context27.n = 4;
             break;
           }
           s.hideL = s.hideL || [];
           tog(s.hideL, b.dataset.k);
-          _context25.n = 9;
+          _context27.n = 9;
           break;
         case 4:
           if (!(a === "dir")) {
-            _context25.n = 5;
+            _context27.n = 5;
             break;
           }
           s.hideD = s.hideD || [];
           tog(s.hideD, normD(b.dataset.d));
-          _context25.n = 9;
+          _context27.n = 9;
           break;
         case 5:
           if (!(a === "dirs")) {
-            _context25.n = 9;
+            _context27.n = 9;
             break;
           }
-          _context25.p = 6;
-          _t22 = learnDests;
-          _t23 = s;
-          _context25.n = 7;
+          _context27.p = 6;
+          _t23 = learnDests;
+          _t24 = s;
+          _context27.n = 7;
           return _awaitAsyncGenerator(stopVisits(s.mon, keyNow()));
         case 7:
-          _t22(_t23, _context25.v);
+          _t23(_t24, _context27.v);
           toast("Directions mises à jour");
-          _context25.n = 9;
+          _context27.n = 9;
           break;
         case 8:
-          _context25.p = 8;
-          _t24 = _context25.v;
-          toast("Impossible pour le moment · " + errText(_t24));
+          _context27.p = 8;
+          _t25 = _context27.v;
+          toast("Impossible pour le moment · " + errText(_t25));
         case 9:
           saveStops();
           renderStopList();
         case 10:
-          return _context25.a(2);
+          return _context27.a(2);
       }
     }, null, null, [[6, 8]], Promise);
   });
@@ -7177,46 +7272,46 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Stations Vélib' */
   var velCands = [];
   function searchVel(near) {
-    var ul, where, order, g, P, q, j, _t25;
-    return _regeneratorAsync(function (_context26) {
-      while (1) switch (_context26.p = _context26.n) {
+    var ul, where, order, g, P, q, j, _t26;
+    return _regeneratorAsync(function (_context28) {
+      while (1) switch (_context28.p = _context28.n) {
         case 0:
           ul = $("#velRes");
           order = "";
           if (!near) {
-            _context26.n = 2;
+            _context28.n = 2;
             break;
           }
           g = store.get("geo", null);
           if (g) {
-            _context26.n = 1;
+            _context28.n = 1;
             break;
           }
           toast("Réglez d'abord la position de la tablette");
-          return _context26.a(2);
+          return _context28.a(2);
         case 1:
           P = "geom'POINT(" + g.lon + " " + g.lat + ")'";
           where = "within_distance(coordonnees_geo, " + P + ", 1500m)";
           order = "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
-          _context26.n = 4;
+          _context28.n = 4;
           break;
         case 2:
           q = $("#velQ").value.trim().replace(/["\\]/g, "");
           if (!(q.length < 2)) {
-            _context26.n = 3;
+            _context28.n = 3;
             break;
           }
-          return _context26.a(2);
+          return _context28.a(2);
         case 3:
           where = 'search(name,"' + q + '")';
         case 4:
           ul.hidden = false;
           ul.innerHTML = '<li class="ty">Recherche…</li>';
-          _context26.p = 5;
-          _context26.n = 6;
+          _context28.p = 5;
+          _context28.n = 6;
           return _awaitAsyncGenerator(getJSON(PARIS_OD + "?limit=10&where=" + encodeURIComponent(where) + order, {}, true));
         case 6:
-          j = _context26.v;
+          j = _context28.v;
           velCands = (j.results || []).map(r => {
             var g = r.coordonnees_geo || {};
             return {
@@ -7233,14 +7328,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             var w = autoWalk(c.coord, 0);
             return '<li data-i="' + i + '"><span> ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + (w != null ? ' · ' + w + ' min à pied' : '') + '</span></li>';
           }).join("") : '<li class="ty">Aucune station trouvée.</li>';
-          _context26.n = 8;
+          _context28.n = 8;
           break;
         case 7:
-          _context26.p = 7;
-          _t25 = _context26.v;
-          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t25)) + '</li>';
+          _context28.p = 7;
+          _t26 = _context28.v;
+          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t26)) + '</li>';
         case 8:
-          return _context26.a(2);
+          return _context28.a(2);
       }
     }, null, null, [[5, 7]], Promise);
   }
@@ -7337,33 +7432,33 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Dans Fully Kiosk, c'est Fully qui gère l'allumage (détection de mouvement) : Genkan ne force pas l'écran. */
   var IN_FULLY = typeof window.fully !== "undefined";
   function wake() {
-    var _t26;
-    return _regeneratorAsync(function (_context27) {
-      while (1) switch (_context27.p = _context27.n) {
+    var _t27;
+    return _regeneratorAsync(function (_context29) {
+      while (1) switch (_context29.p = _context29.n) {
         case 0:
           if (!IN_FULLY) {
-            _context27.n = 1;
+            _context29.n = 1;
             break;
           }
-          return _context27.a(2);
+          return _context29.a(2);
         case 1:
-          _context27.p = 1;
+          _context29.p = 1;
           if (!("wakeLock" in navigator && document.visibilityState === "visible")) {
-            _context27.n = 3;
+            _context29.n = 3;
             break;
           }
-          _context27.n = 2;
+          _context29.n = 2;
           return _awaitAsyncGenerator(navigator.wakeLock.request("screen"));
         case 2:
-          lock = _context27.v;
+          lock = _context29.v;
         case 3:
-          _context27.n = 5;
+          _context29.n = 5;
           break;
         case 4:
-          _context27.p = 4;
-          _t26 = _context27.v;
+          _context29.p = 4;
+          _t27 = _context29.v;
         case 5:
-          return _context27.a(2);
+          return _context29.a(2);
       }
     }, null, null, [[1, 4]], Promise);
   }
@@ -7401,8 +7496,8 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   setInterval(clockWarn, 60000);
   function runDiag() {
     var ul, k, tests, relay;
-    return _regeneratorAsync(function (_context29) {
-      while (1) switch (_context29.n) {
+    return _regeneratorAsync(function (_context31) {
+      while (1) switch (_context31.n) {
         case 0:
           ul = $("#diagList"), k = keyNow();
           tests = [["Météo (Open-Meteo)", () => getJSON("https://api.open-meteo.com/v1/forecast?latitude=48.86&longitude=2.35&current=temperature_2m", {}, true)], ["Vélib' (Paris Open Data)", () => getJSON(PARIS_OD + "?limit=1", {}, true)], ["Transports (PRIM)", () => k ? primGet(NAV + "/places?q=Chatelet&count=1", k) : Promise.reject(new Error("nokey"))]];
@@ -7422,32 +7517,32 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           if (relay) relay.textContent = String(cfg.proxy || "").trim() ? "Relais enregistré : " + cfg.proxy : "Aucun relais enregistré (champ « Relais CORS » vide).";
           ul.innerHTML = tests.map(t => '<li><span>' + esc(t[0]) + '</span><span>…</span></li>').join("");
           clockWarn();
-          _context29.n = 1;
+          _context31.n = 1;
           return _awaitAsyncGenerator(Promise.all(tests.map((t, i) => {
-            var res, _t27;
-            return _regeneratorAsync(function (_context28) {
-              while (1) switch (_context28.p = _context28.n) {
+            var res, _t28;
+            return _regeneratorAsync(function (_context30) {
+              while (1) switch (_context30.p = _context30.n) {
                 case 0:
-                  _context28.p = 0;
-                  _context28.n = 1;
+                  _context30.p = 0;
+                  _context30.n = 1;
                   return _awaitAsyncGenerator(t[1]());
                 case 1:
                   res = '<span class="ok">✓ OK</span>';
-                  _context28.n = 3;
+                  _context30.n = 3;
                   break;
                 case 2:
-                  _context28.p = 2;
-                  _t27 = _context28.v;
-                  res = '<span class="ko">✗ ' + esc(errText(_t27)) + '</span>';
+                  _context30.p = 2;
+                  _t28 = _context30.v;
+                  res = '<span class="ko">✗ ' + esc(errText(_t28)) + '</span>';
                 case 3:
                   ul.children[i].lastElementChild.outerHTML = res;
                 case 4:
-                  return _context28.a(2);
+                  return _context30.a(2);
               }
             }, null, null, [[0, 2]], Promise);
           })));
         case 1:
-          return _context29.a(2);
+          return _context31.a(2);
       }
     }, null, null, null, Promise);
   }
