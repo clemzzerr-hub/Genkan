@@ -119,7 +119,7 @@ function clockOk(){ return new Date().getFullYear()>=2026; }
 function clockWarn(){
   const bad=!clockOk(); let el=document.getElementById("oldwarn");
   if(bad&&!el){ el=document.createElement("div"); el.id="oldwarn"; el.className="oldwarn";
-    el.textContent="⚠️ L'horloge de la tablette est fausse ("+new Date().getFullYear()+") : les connexions sécurisées échoueront. Réglez la date dans Paramètres › Date et heure.";
+    el.textContent="Attention : l'horloge de la tablette est fausse ("+new Date().getFullYear()+") : les connexions sécurisées échoueront. Réglez la date dans Paramètres › Date et heure.";
     document.body.appendChild(el); }
   if(!bad&&el) el.remove();
   const cs=$("#clockState"); if(cs) cs.innerHTML=bad?'<span class="warn">Date de la tablette incorrecte : '+esc(new Date().toLocaleString("fr-FR"))+'</span>':"✓ Date de la tablette correcte";
