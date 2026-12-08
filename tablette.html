@@ -3827,11 +3827,24 @@ var qrcode = function() {
 if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelectorAll("dialog"), function(d){ dialogPolyfill.registerDialog(d); }); }
 </script>
 <script>
+function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
+function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
+function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, u, i = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { i = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: i = !1 }; }, e: function e(r) { a = !0, u = r; }, f: function f() { try { i || null == _n.return || _n.return(); } finally { if (a) throw u; } } }; }
+function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
+function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
+function _regeneratorAsync(n, r, t, o, u) { var a = _regeneratorAsyncGen(n, r, t, o, u); return a.next().then(function (e) { return e.done ? e.value : a.next(); }); }
+function _regeneratorAsyncGen(o, t, n, a, m) { return new _regeneratorAsyncIterator(_regenerator().w(o, t, n, a), m || Promise); }
+function _regeneratorAsyncIterator(r, e) { function o(n, i, c, u) { try { var f = r[n](i), a = f.value; return a instanceof _OverloadYield ? e.resolve(a.v).then(function (t) { o("next", t, c, u); }, function (t) { o("throw", t, c, u); }) : e.resolve(a).then(function (t) { f.value = t, c(f); }, function (t) { return o("throw", t, c, u); }); } catch (t) { u(t); } } var i; this.next || (_regeneratorDefine2(_regeneratorAsyncIterator.prototype), _regeneratorDefine2(_regeneratorAsyncIterator.prototype, "function" == typeof Symbol && Symbol.asyncIterator || "@asyncIterator", function () { return this; })), _regeneratorDefine2(this, "_invoke", function (t, n, r) { function c() { return new e(function (n, e) { o(t, r, n, e); }); } return i = i ? i.then(c, c) : c(); }, !0); }
+function _regenerator() { /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/babel/babel/blob/main/packages/babel-helpers/LICENSE */ var r, e, o = "function" == typeof Symbol ? Symbol : {}, n = o.iterator || "@@iterator", a = o.toStringTag || "@@toStringTag"; function i(o, n, a, i) { var u = n && n.prototype instanceof Generator ? n : Generator, f = Object.create(u.prototype); return _regeneratorDefine2(f, "_invoke", function (t, o, n) { var a, i, u, f = 0, p = n || [], y = !1, G = { p: 0, n: 0, v: r, a: l, f: l.bind(r, 4), d: function d(t, e) { return a = t, i = 0, u = r, G.n = e, c; } }; function l(t, o) { for (i = t, u = o, e = 0; !y && f && !n && e < p.length; e++) { var n, a = p[e], l = G.p, F = a[2]; t > 3 ? (n = F === o) && (u = a[(i = a[4]) ? 5 : (i = 3, 3)], a[4] = a[5] = r) : a[0] <= l && ((n = t < 2 && l < a[1]) ? (i = 0, G.v = o, G.n = a[1]) : l < F && (n = t < 3 || a[0] > o || o > F) && (a[4] = t, a[5] = o, G.n = F, i = 0)); } if (n || t > 1) return c; throw y = !0, o; } return function (n, p, F) { if (f > 1) throw TypeError("Generator is already running"); for (y && 1 === p && l(p, F), i = p, u = F; (e = i < 2 ? r : u) || !y;) { a || (i ? (i > 1 && (G.n = i < 3 ? -1 : u), l(i, u)) : G.v = u); try { if (f = 2, a) { if (i || (n = "next"), e = a[n]) { if (!(e = e.call(a, u))) throw TypeError("iterator result is not an object"); if (!e.done) return e; u = e.value, i < 2 && (i = 0); } else 1 === i && (e = a.return) && e.call(a), i < 2 && (u = TypeError("The iterator does not provide a '" + n + "' method"), i = 1); a = r; } else if ((e = (y = G.n < 0) ? u : t.call(o, G)) !== c) break; } catch (t) { a = r, i = 1, u = t; } finally { f = 1; } } return { value: e, done: y }; }; }(o, a, i), !0), f; } var c = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} e = Object.getPrototypeOf; var u = [][n] ? e(e([][n]())) : (_regeneratorDefine2(e = {}, n, function () { return this; }), e), f = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(u); function p(r) { return Object.setPrototypeOf ? Object.setPrototypeOf(r, GeneratorFunctionPrototype) : (r.__proto__ = GeneratorFunctionPrototype, _regeneratorDefine2(r, a, "GeneratorFunction")), r.prototype = Object.create(f), r; } return GeneratorFunction.prototype = GeneratorFunctionPrototype, _regeneratorDefine2(f, "constructor", GeneratorFunctionPrototype), _regeneratorDefine2(GeneratorFunctionPrototype, "constructor", GeneratorFunction), GeneratorFunction.displayName = "GeneratorFunction", _regeneratorDefine2(GeneratorFunctionPrototype, a, "GeneratorFunction"), _regeneratorDefine2(f), _regeneratorDefine2(f, a, "Generator"), _regeneratorDefine2(f, n, function () { return this; }), _regeneratorDefine2(f, "toString", function () { return "[object Generator]"; }), (_regenerator = function _regenerator() { return { w: i, m: p }; })(); }
+function _regeneratorDefine2(e, r, n, t) { var i = Object.defineProperty; try { i({}, "", {}); } catch (e) { i = 0; } _regeneratorDefine2 = function _regeneratorDefine(e, r, n, t) { function o(r, n) { _regeneratorDefine2(e, r, function (e) { return this._invoke(r, n, e); }); } r ? i ? i(e, r, { value: n, enumerable: !t, configurable: !t, writable: !t }) : e[r] = n : (o("next", 0), o("throw", 1), o("return", 2)); }, _regeneratorDefine2(e, r, n, t); }
+function _awaitAsyncGenerator(r) { return new _OverloadYield(r, 0); }
+function _OverloadYield(e, d) { this.v = e, this.k = d; }
 (() => {
   "use strict";
 
   /* ---------- Réglages ---------- */
-  const DEF = {
+  var DEF = {
     prim: "",
     proxy: "",
     home: "",
@@ -3841,10 +3854,10 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     theme: "auto",
     every: 5
   };
-  const store = {
+  var store = {
     get(k, d) {
       try {
-        const v = localStorage.getItem("genkan." + k);
+        var v = localStorage.getItem("genkan." + k);
         return v ? JSON.parse(v) : d;
       } catch (e) {
         return d;
@@ -3856,9 +3869,9 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       } catch (e) {}
     }
   };
-  let cfg = Object.assign({}, DEF, store.get("cfg", {}));
-  const $ = s => document.querySelector(s);
-  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+  var cfg = Object.assign({}, DEF, store.get("cfg", {}));
+  var $ = s => document.querySelector(s);
+  var esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -3866,57 +3879,57 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     "'": "&#39;"
   })[c]);
   function toast(t) {
-    const el = $("#toast");
+    var el = $("#toast");
     el.textContent = t;
     el.classList.add("show");
     clearTimeout(toast.t);
     toast.t = setTimeout(() => el.classList.remove("show"), 2600);
   }
   function applyTheme() {
-    const r = document.documentElement;
+    var r = document.documentElement;
     if (cfg.theme === "clair") r.dataset.theme = "light";else if (cfg.theme === "sombre") r.dataset.theme = "dark";else delete r.dataset.theme;
   }
   applyTheme();
 
   /* ---------- Horloge ---------- */
-  const fmtT = new Intl.DateTimeFormat("fr-FR", {
+  var fmtT = new Intl.DateTimeFormat("fr-FR", {
     hour: "2-digit",
     minute: "2-digit"
   });
-  const fmtD = new Intl.DateTimeFormat("fr-FR", {
+  var fmtD = new Intl.DateTimeFormat("fr-FR", {
     weekday: "long",
     day: "numeric",
     month: "long"
   });
   function tick() {
-    const n = new Date();
+    var n = new Date();
     $("#clock").textContent = fmtT.format(n);
-    const d = fmtD.format(n);
+    var d = fmtD.format(n);
     $("#date").innerHTML = "<b>" + esc(d.split(" ")[0]) + "</b> " + esc(d.split(" ").slice(1).join(" "));
   }
   tick();
   setInterval(tick, 10000);
 
   /* ---------- Mes arrêts et stations : choisis dans ⚙︎, enregistrés sur cet appareil seulement ---------- */
-  let myStops = store.get("stops", []); /* {id, mon, name, town, lines:[{k,code,color,tcolor,mode}], hideL:[], hideD:[], dests:[], walk} */
-  let myVelib = store.get("velibs", []); /* {code, name, town, walk} */
-  const saveStops = () => store.set("stops", myStops);
-  const saveVelib = () => store.set("velibs", myVelib);
-  const MODE_IC = {
+  var myStops = store.get("stops", []); /* {id, mon, name, town, lines:[{k,code,color,tcolor,mode}], hideL:[], hideD:[], dests:[], walk} */
+  var myVelib = store.get("velibs", []); /* {code, name, town, walk} */
+  var saveStops = () => store.set("stops", myStops);
+  var saveVelib = () => store.set("velibs", myVelib);
+  var MODE_IC = {
     rer: "🚆",
     train: "🚆",
     metro: "🚇",
     tram: "🚊",
     bus: "🚌"
   };
-  const MODE_FR = {
+  var MODE_FR = {
     rer: "RER",
     train: "Train",
     metro: "Métro",
     tram: "Tram",
     bus: "Bus"
   };
-  const GROUPS = [{
+  var GROUPS = [{
     jp: "電車",
     fr: "RER & trains",
     m: ["rer", "train"]
@@ -3930,81 +3943,159 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     m: ["bus"]
   }];
   function modeOf(l) {
-    const s = ((l.physical_modes || []).map(m => m.id + " " + m.name).join(" ") + " " + ((l.commercial_mode || {}).name || "")).toLowerCase();
+    var s = ((l.physical_modes || []).map(m => m.id + " " + m.name).join(" ") + " " + ((l.commercial_mode || {}).name || "")).toLowerCase();
     return /rapidtransit|\brer\b/.test(s) ? "rer" : /train|transilien|ter\b/.test(s) ? "train" : /metro|métro/.test(s) ? "metro" : /tram/.test(s) ? "tram" : "bus";
   }
-  const lineKey = ref => {
-    const m = String(ref || "").match(/C\d{5}/);
+  var lineKey = ref => {
+    var m = String(ref || "").match(/C\d{5}/);
     return m ? m[0] : String(ref || "");
   };
-  const normD = s => String(s || "").trim().toLowerCase();
-  const hexc = c => /^[0-9a-f]{6}$/i.test(c || "") ? "#" + c : null;
-  const lineOf = (s, k) => (s.lines || []).find(l => l.k === k);
+  var normD = s => String(s || "").trim().toLowerCase();
+  var hexc = c => /^[0-9a-f]{6}$/i.test(c || "") ? "#" + c : null;
+  var lineOf = (s, k) => (s.lines || []).find(l => l.k === k);
   function stopMode(s) {
-    const ms = (s.lines || []).filter(l => !(s.hideL || []).includes(l.k)).map(l => l.mode);
+    var ms = (s.lines || []).filter(l => !(s.hideL || []).includes(l.k)).map(l => l.mode);
     return ["rer", "train", "metro", "tram", "bus"].find(m => ms.includes(m)) || "bus";
   }
   function lbadge(l) {
     return '<span class="lb2" style="background:' + (l && hexc(l.color) || "var(--ai)") + ';color:' + (l && hexc(l.tcolor) || "#FFFFFF") + '">' + esc(l ? l.code : "?") + '</span>';
   }
-  const lineName = l => l ? l.mode === "bus" || l.mode === "tram" ? MODE_FR[l.mode] + " " + l.code : MODE_FR[l.mode] + " " + l.code : "Ligne";
+  var lineName = l => l ? l.mode === "bus" || l.mode === "tram" ? MODE_FR[l.mode] + " " + l.code : MODE_FR[l.mode] + " " + l.code : "Ligne";
 
   /* ---------- Réseau ---------- */
-  const PRIM = "https://prim.iledefrance-mobilites.fr/marketplace";
-  const NAV = "/v2/navitia";
-  const GBFS = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/";
-  const PARIS_OD = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records";
+  var PRIM = "https://prim.iledefrance-mobilites.fr/marketplace";
+  var NAV = "/v2/navitia";
+  var GBFS = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/";
+  var PARIS_OD = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records";
   function viaProxy(url) {
     if (!cfg.proxy) return url;
     return cfg.proxy.includes("{url}") ? cfg.proxy.replace("{url}", encodeURIComponent(url)) : cfg.proxy + url;
   }
-  async function getJSON(url, headers = {}, direct = false) {
-    let to;
-    const timeout = new Promise((_, rej) => {
-      to = setTimeout(() => rej(new Error("abort")), 20000);
-    });
-    try {
-      const r = await Promise.race([fetch(direct ? url : viaProxy(url), {
-        headers: Object.assign({
-          Accept: "application/json"
-        }, headers)
-      }), timeout]);
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      return await Promise.race([r.json(), timeout]);
-    } finally {
-      clearTimeout(to);
-    }
+  function getJSON(url, headers = {}, direct = false) {
+    var to, timeout, r;
+    return _regeneratorAsync(function (_context) {
+      while (1) switch (_context.p = _context.n) {
+        case 0:
+          timeout = new Promise((_, rej) => {
+            to = setTimeout(() => rej(new Error("abort")), 20000);
+          });
+          _context.p = 1;
+          _context.n = 2;
+          return _awaitAsyncGenerator(Promise.race([fetch(direct ? url : viaProxy(url), {
+            headers: Object.assign({
+              Accept: "application/json"
+            }, headers)
+          }), timeout]));
+        case 2:
+          r = _context.v;
+          if (r.ok) {
+            _context.n = 3;
+            break;
+          }
+          throw new Error("HTTP " + r.status);
+        case 3:
+          _context.n = 4;
+          return _awaitAsyncGenerator(Promise.race([r.json(), timeout]));
+        case 4:
+          return _context.a(2, _context.v);
+        case 5:
+          _context.p = 5;
+          clearTimeout(to);
+          return _context.f(5);
+        case 6:
+          return _context.a(2);
+      }
+    }, null, null, [[1,, 5, 6]], Promise);
   }
-  const primGet = (path, key) => getJSON(PRIM + path, {
+  var primGet = (path, key) => getJSON(PRIM + path, {
     apikey: key || cfg.prim
   });
-  const val = x => Array.isArray(x) ? x[0] && x[0].value : x && x.value !== undefined ? x.value : x;
-  async function stopVisits(monRef, key) {
-    const j = await primGet("/stop-monitoring?MonitoringRef=" + encodeURIComponent(monRef), key);
-    const del = (((j || {}).Siri || {}).ServiceDelivery || {}).StopMonitoringDelivery || [];
-    const out = [];
-    for (const d of del) for (const v of d.MonitoredStopVisit || []) {
-      const mvj = v.MonitoredVehicleJourney || {};
-      const c = mvj.MonitoredCall || {};
-      const exp = c.ExpectedDepartureTime || c.ExpectedArrivalTime || c.AimedDepartureTime || c.AimedArrivalTime;
-      if (!exp) continue;
-      const aim = c.AimedDepartureTime || c.AimedArrivalTime || null;
-      out.push({
-        t: new Date(exp).getTime(),
-        aim: aim ? new Date(aim).getTime() : null,
-        dest: val(c.DestinationDisplay) || val(mvj.DestinationName) || val(mvj.DirectionName) || "",
-        lineRef: val(mvj.LineRef) || "",
-        code: val(mvj.JourneyNote) || "",
-        status: (c.DepartureStatus || c.ArrivalStatus || "").toLowerCase(),
-        atStop: !!c.VehicleAtStop
-      });
-    }
-    return out;
+  var val = x => Array.isArray(x) ? x[0] && x[0].value : x && x.value !== undefined ? x.value : x;
+  function stopVisits(monRef, key) {
+    var j, del, out, _iterator, _step, d, _iterator2, _step2, v, mvj, c, exp, aim, _t, _t2;
+    return _regeneratorAsync(function (_context2) {
+      while (1) switch (_context2.p = _context2.n) {
+        case 0:
+          _context2.n = 1;
+          return _awaitAsyncGenerator(primGet("/stop-monitoring?MonitoringRef=" + encodeURIComponent(monRef), key));
+        case 1:
+          j = _context2.v;
+          del = (((j || {}).Siri || {}).ServiceDelivery || {}).StopMonitoringDelivery || [];
+          out = [];
+          _iterator = _createForOfIteratorHelper(del);
+          _context2.p = 2;
+          _iterator.s();
+        case 3:
+          if ((_step = _iterator.n()).done) {
+            _context2.n = 12;
+            break;
+          }
+          d = _step.value;
+          _iterator2 = _createForOfIteratorHelper(d.MonitoredStopVisit || []);
+          _context2.p = 4;
+          _iterator2.s();
+        case 5:
+          if ((_step2 = _iterator2.n()).done) {
+            _context2.n = 8;
+            break;
+          }
+          v = _step2.value;
+          mvj = v.MonitoredVehicleJourney || {};
+          c = mvj.MonitoredCall || {};
+          exp = c.ExpectedDepartureTime || c.ExpectedArrivalTime || c.AimedDepartureTime || c.AimedArrivalTime;
+          if (exp) {
+            _context2.n = 6;
+            break;
+          }
+          return _context2.a(3, 7);
+        case 6:
+          aim = c.AimedDepartureTime || c.AimedArrivalTime || null;
+          out.push({
+            t: new Date(exp).getTime(),
+            aim: aim ? new Date(aim).getTime() : null,
+            dest: val(c.DestinationDisplay) || val(mvj.DestinationName) || val(mvj.DirectionName) || "",
+            lineRef: val(mvj.LineRef) || "",
+            code: val(mvj.JourneyNote) || "",
+            status: (c.DepartureStatus || c.ArrivalStatus || "").toLowerCase(),
+            atStop: !!c.VehicleAtStop
+          });
+        case 7:
+          _context2.n = 5;
+          break;
+        case 8:
+          _context2.n = 10;
+          break;
+        case 9:
+          _context2.p = 9;
+          _t = _context2.v;
+          _iterator2.e(_t);
+        case 10:
+          _context2.p = 10;
+          _iterator2.f();
+          return _context2.f(10);
+        case 11:
+          _context2.n = 3;
+          break;
+        case 12:
+          _context2.n = 14;
+          break;
+        case 13:
+          _context2.p = 13;
+          _t2 = _context2.v;
+          _iterator.e(_t2);
+        case 14:
+          _context2.p = 14;
+          _iterator.f();
+          return _context2.f(14);
+        case 15:
+          return _context2.a(2, out);
+      }
+    }, null, null, [[4, 9, 10, 11], [2, 13, 14, 15]], Promise);
   }
   /* Mémorise les directions vues à un arrêt, pour pouvoir les choisir dans les réglages */
   function learnDests(s, vs) {
-    const have = new Set((s.dests || []).map(normD));
-    let add = false;
+    var have = new Set((s.dests || []).map(normD));
+    var add = false;
     vs.forEach(v => {
       if (v.dest && !have.has(normD(v.dest))) {
         (s.dests = s.dests || []).push(v.dest);
@@ -4019,42 +4110,71 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }
 
   /* ---------- État ---------- */
-  const state = {
+  var state = {
     transit: {},
     velib: [],
     lastOk: null,
     err: {}
   };
-  async function loadTransit() {
-    if (!myStops.length) return;
-    if (!cfg.prim) {
-      myStops.forEach(s => state.err[s.id] = new Error("nokey"));
-      return;
-    }
-    await Promise.all(myStops.map(async s => {
-      try {
-        let vs = await stopVisits(s.mon);
-        learnDests(s, vs);
-        const hl = s.hideL || [],
-          hd = s.hideD || [];
-        vs = vs.filter(v => !hl.includes(lineKey(v.lineRef)) && !hd.includes(normD(v.dest))).filter(v => v.t > Date.now() - 60000).sort((a, b) => a.t - b.t);
-        /* une même course peut apparaître sur deux quais : on dédoublonne */
-        const seen = new Set();
-        vs = vs.filter(v => {
-          const k = Math.round(v.t / 30000) + v.dest + lineKey(v.lineRef);
-          if (seen.has(k)) return false;
-          seen.add(k);
-          return true;
-        });
-        state.transit[s.id] = vs.slice(0, 5);
-        state.err[s.id] = null;
-      } catch (e) {
-        state.err[s.id] = e;
+  function loadTransit() {
+    return _regeneratorAsync(function (_context4) {
+      while (1) switch (_context4.n) {
+        case 0:
+          if (myStops.length) {
+            _context4.n = 1;
+            break;
+          }
+          return _context4.a(2);
+        case 1:
+          if (cfg.prim) {
+            _context4.n = 2;
+            break;
+          }
+          myStops.forEach(s => state.err[s.id] = new Error("nokey"));
+          return _context4.a(2);
+        case 2:
+          _context4.n = 3;
+          return _awaitAsyncGenerator(Promise.all(myStops.map(s => {
+            var vs, hl, hd, seen, _t3;
+            return _regeneratorAsync(function (_context3) {
+              while (1) switch (_context3.p = _context3.n) {
+                case 0:
+                  _context3.p = 0;
+                  _context3.n = 1;
+                  return _awaitAsyncGenerator(stopVisits(s.mon));
+                case 1:
+                  vs = _context3.v;
+                  learnDests(s, vs);
+                  hl = s.hideL || [], hd = s.hideD || [];
+                  vs = vs.filter(v => !hl.includes(lineKey(v.lineRef)) && !hd.includes(normD(v.dest))).filter(v => v.t > Date.now() - 60000).sort((a, b) => a.t - b.t);
+                  /* une même course peut apparaître sur deux quais : on dédoublonne */
+                  seen = new Set();
+                  vs = vs.filter(v => {
+                    var k = Math.round(v.t / 30000) + v.dest + lineKey(v.lineRef);
+                    if (seen.has(k)) return false;
+                    seen.add(k);
+                    return true;
+                  });
+                  state.transit[s.id] = vs.slice(0, 5);
+                  state.err[s.id] = null;
+                  _context3.n = 3;
+                  break;
+                case 2:
+                  _context3.p = 2;
+                  _t3 = _context3.v;
+                  state.err[s.id] = _t3;
+                case 3:
+                  return _context3.a(2);
+              }
+            }, null, null, [[0, 2]], Promise);
+          })));
+        case 3:
+          return _context4.a(2);
       }
-    }));
+    }, null, null, null, Promise);
   }
   function velRec(r, v) {
-    const g = r.coordonnees_geo || {};
+    var g = r.coordonnees_geo || {};
     return {
       name: r.name || v.name,
       code: v.code,
@@ -4070,69 +4190,97 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       } : null
     };
   }
-  let velibInfo = store.get("velibInfo2", null);
-  async function loadVelib() {
-    if (!myVelib.length) {
-      state.velib = [];
-      return;
-    }
-    try {
-      const where = myVelib.map(v => 'stationcode="' + String(v.code).replace(/"/g, "") + '"').join(" or ");
-      const j = await getJSON(PARIS_OD + "?limit=50&where=" + encodeURIComponent(where), {}, true);
-      const recs = j.results || [];
-      state.velib = myVelib.map(v => {
-        const r = recs.find(x => String(x.stationcode) === String(v.code));
-        return r ? velRec(r, v) : null;
-      });
-      state.err.velib = null;
-      return;
-    } catch (e1) {/* on tente la source officielle Vélib' */}
-    try {
-      if (!velibInfo || Date.now() - velibInfo.at > 86400000) {
-        const inf = await getJSON(GBFS + "station_information.json", {}, !cfg.proxy);
-        velibInfo = {
-          at: Date.now(),
-          st: (inf.data.stations || []).map(x => ({
-            id: String(x.station_id),
-            code: String(x.stationCode),
-            name: x.name,
-            lat: +x.lat,
-            lon: +x.lon
-          }))
-        };
-        store.set("velibInfo2", velibInfo);
-      }
-      const s = await getJSON(GBFS + "station_status.json", {}, !cfg.proxy),
-        all = s.data.stations || [];
-      state.velib = myVelib.map(v => {
-        const i = velibInfo.st.find(x => x.code === String(v.code));
-        if (!i) return null;
-        const st = all.find(x => String(x.station_id) === i.id);
-        if (!st) return null;
-        const ty = st.num_bikes_available_types || [];
-        return {
-          name: i.name,
-          code: v.code,
-          mech: ty.reduce((a, t) => a + (t.mechanical || 0), 0),
-          eb: ty.reduce((a, t) => a + (t.ebike || 0), 0),
-          docks: st.num_docks_available,
-          ok: !!st.is_renting,
-          town: v.town || "",
-          coord: {
-            lat: i.lat,
-            lon: i.lon
+  var velibInfo = store.get("velibInfo2", null);
+  function loadVelib() {
+    var where, j, recs, inf, s, all, _t4, _t5;
+    return _regeneratorAsync(function (_context5) {
+      while (1) switch (_context5.p = _context5.n) {
+        case 0:
+          if (myVelib.length) {
+            _context5.n = 1;
+            break;
           }
-        };
-      });
-      state.err.velib = null;
-    } catch (e) {
-      state.err.velib = e;
-    }
+          state.velib = [];
+          return _context5.a(2);
+        case 1:
+          _context5.p = 1;
+          where = myVelib.map(v => 'stationcode="' + String(v.code).replace(/"/g, "") + '"').join(" or ");
+          _context5.n = 2;
+          return _awaitAsyncGenerator(getJSON(PARIS_OD + "?limit=50&where=" + encodeURIComponent(where), {}, true));
+        case 2:
+          j = _context5.v;
+          recs = j.results || [];
+          state.velib = myVelib.map(v => {
+            var r = recs.find(x => String(x.stationcode) === String(v.code));
+            return r ? velRec(r, v) : null;
+          });
+          state.err.velib = null;
+          return _context5.a(2);
+        case 3:
+          _context5.p = 3;
+          _t4 = _context5.v;
+          _context5.p = 4;
+          if (!(!velibInfo || Date.now() - velibInfo.at > 86400000)) {
+            _context5.n = 6;
+            break;
+          }
+          _context5.n = 5;
+          return _awaitAsyncGenerator(getJSON(GBFS + "station_information.json", {}, !cfg.proxy));
+        case 5:
+          inf = _context5.v;
+          velibInfo = {
+            at: Date.now(),
+            st: (inf.data.stations || []).map(x => ({
+              id: String(x.station_id),
+              code: String(x.stationCode),
+              name: x.name,
+              lat: +x.lat,
+              lon: +x.lon
+            }))
+          };
+          store.set("velibInfo2", velibInfo);
+        case 6:
+          _context5.n = 7;
+          return _awaitAsyncGenerator(getJSON(GBFS + "station_status.json", {}, !cfg.proxy));
+        case 7:
+          s = _context5.v;
+          all = s.data.stations || [];
+          state.velib = myVelib.map(v => {
+            var i = velibInfo.st.find(x => x.code === String(v.code));
+            if (!i) return null;
+            var st = all.find(x => String(x.station_id) === i.id);
+            if (!st) return null;
+            var ty = st.num_bikes_available_types || [];
+            return {
+              name: i.name,
+              code: v.code,
+              mech: ty.reduce((a, t) => a + (t.mechanical || 0), 0),
+              eb: ty.reduce((a, t) => a + (t.ebike || 0), 0),
+              docks: st.num_docks_available,
+              ok: !!st.is_renting,
+              town: v.town || "",
+              coord: {
+                lat: i.lat,
+                lon: i.lon
+              }
+            };
+          });
+          state.err.velib = null;
+          _context5.n = 9;
+          break;
+        case 8:
+          _context5.p = 8;
+          _t5 = _context5.v;
+          state.err.velib = _t5;
+        case 9:
+          return _context5.a(2);
+      }
+    }, null, null, [[4, 8], [1, 3]], Promise);
   }
 
   /* ---------- Rendu transports ---------- */
   function errText(e) {
-    const m = String(e && e.message || e || "");
+    var m = String(e && e.message || e || "");
     if (m === "nokey") return "clé PRIM à ajouter dans ⚙︎";
     if (/introuvable/i.test(m)) return "introuvable";
     if (/HTTP 40[13]/.test(m)) return "clé refusée (" + m.replace("HTTP ", "code ") + ")";
@@ -4141,38 +4289,38 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     if (/abort/i.test(m)) return "délai dépassé";
     return "connexion bloquée par le navigateur";
   }
-  const minsTo = t => Math.floor((t - Date.now()) / 60000);
+  var minsTo = t => Math.floor((t - Date.now()) / 60000);
   function minHTML(mn) {
     return mn <= 0 ? '<span class="m now">à quai</span>' : '<span class="m">' + mn + '<small>min</small></span>';
   }
   function stopHTML(s) {
-    const vs = state.transit[s.id] || [],
+    var vs = state.transit[s.id] || [],
       walk = walkOf(s);
-    const ls = (s.lines || []).filter(l => !(s.hideL || []).includes(l.k));
-    let rows = vs.filter(v => minsTo(v.t) >= 0).slice(0, 4).map(v => {
-      const mn = minsTo(v.t),
+    var ls = (s.lines || []).filter(l => !(s.hideL || []).includes(l.k));
+    var rows = vs.filter(v => minsTo(v.t) >= 0).slice(0, 4).map(v => {
+      var mn = minsTo(v.t),
         late = v.aim ? Math.round((v.t - v.aim) / 60000) : 0;
-      const cxl = /cancel|annul|noreport/.test(v.status);
-      const tag = cxl ? '<span class="tag cxl">Supprimé</span>' : late >= 2 ? '<span class="tag late">+' + late + ' min</span>' : v.atStop ? '<span class="tag">À quai</span>' : '<span class="tag">' + fmtT.format(new Date(v.t)) + '</span>';
-      const cls = cxl ? "cancel" : walk && mn < walk ? "miss" : "";
-      const l = lineOf(s, lineKey(v.lineRef));
+      var cxl = /cancel|annul|noreport/.test(v.status);
+      var tag = cxl ? '<span class="tag cxl">Supprimé</span>' : late >= 2 ? '<span class="tag late">+' + late + ' min</span>' : v.atStop ? '<span class="tag">À quai</span>' : '<span class="tag">' + fmtT.format(new Date(v.t)) + '</span>';
+      var cls = cxl ? "cancel" : walk && mn < walk ? "miss" : "";
+      var l = lineOf(s, lineKey(v.lineRef));
       return '<li class="' + cls + '">' + minHTML(mn) + '<span class="dest">' + (ls.length > 1 && l ? lbadge(l) + ' ' : '') + esc(v.dest) + (v.code ? '<span class="code">' + esc(v.code) + '</span>' : '') + '</span>' + tag + '</li>';
     }).join("");
     if (!rows) rows = state.err[s.id] ? '<li><span class="empty">Horaires indisponibles · ' + esc(errText(state.err[s.id])) + '</span></li>' : '<li><span class="empty">Aucun passage annoncé pour le moment.</span></li>';
-    const dir = s.hideD && s.hideD.length ? "Directions choisies" : "Toutes directions";
+    var dir = s.hideD && s.hideD.length ? "Directions choisies" : "Toutes directions";
     return '<div class="stop"><h3>' + ls.slice(0, 4).map(lbadge).join("") + ' ' + MODE_IC[stopMode(s)] + ' ' + esc(s.name) + '</h3><div class="dir">' + dir + (walk ? ' · ' + walk + ' min à pied' : '') + '</div><ul class="rows">' + rows + '</ul></div>';
   }
   function velibHTML(d, v) {
     if (!d) return '<div class="stop"><h3><span class="badge velib">V</span> 🚲 ' + esc(v.name) + '</h3><div class="empty">' + (state.err.velib ? 'Données indisponibles · ' + esc(errText(state.err.velib)) : 'Station introuvable dans les données Vélib\'.') + '</div></div>';
-    const tot = d.mech + d.eb + d.docks || 1,
+    var tot = d.mech + d.eb + d.docks || 1,
       walk = walkOfV(v);
     return '<div class="stop"><h3><span class="badge velib">V</span> 🚲 ' + esc(d.name) + '</h3><div class="dir">' + esc(d.town || "") + (walk ? ' · ' + walk + ' min à pied' : '') + (d.ok ? '' : ' · station fermée') + '</div>' + '<div class="bikes">' + '<div class="bk"><span class="n' + (d.mech ? '' : ' zero') + '">' + d.mech + '</span><span class="lb">mécaniques</span></div>' + '<div class="bk"><span class="n' + (d.eb ? '' : ' zero') + '">' + d.eb + '</span><span class="lb">électriques ⚡</span></div>' + '<div class="bk"><span class="n' + (d.docks ? '' : ' zero') + '">' + d.docks + '</span><span class="lb">places libres</span></div>' + '</div><div class="bar" aria-hidden="true"><i class="me" style="width:' + d.mech / tot * 100 + '%"></i><i class="eb" style="width:' + d.eb / tot * 100 + '%"></i></div></div>';
   }
   function renderHero() {
-    const opts = [];
+    var opts = [];
     myStops.forEach(s => (state.transit[s.id] || []).forEach(v => {
       if (/cancel|annul/.test(v.status)) return;
-      const mn = minsTo(v.t),
+      var mn = minsTo(v.t),
         walk = walkOf(s),
         leave = mn - walk;
       if (mn < 0 || leave < 0) return;
@@ -4185,19 +4333,20 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       });
     }));
     opts.sort((a, b) => a.leave - b.leave);
-    const best = opts[0];
-    const el = $("#best");
+    var best = opts[0];
+    var el = $("#best");
     if (!best) {
       el.innerHTML = '<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">' + (myStops.length ? 'Aucun départ annoncé pour le moment.' : 'Ajoutez vos arrêts dans ⚙︎ Réglages.') + '</div>';
       $("#next3").innerHTML = "";
       return;
     }
-    const walking = walkOf(best.s) > 0,
+    var walking = walkOf(best.s) > 0,
       ic = o => MODE_IC[o.l ? o.l.mode : stopMode(o.s)];
     el.innerHTML = '<div class="k">' + (walking ? 'Partez dans' : 'Prochain départ') + '</div>' + '<div class="main"><span class="min">' + (walking ? best.leave : Math.max(best.mn, 0)) + '<small>min</small></span><span class="what">' + ic(best) + ' ' + esc(lineName(best.l)) + '</span></div>' + '<div class="where">' + esc(best.s.name) + ' · départ ' + fmtT.format(new Date(best.v.t)) + ' · vers ' + esc(best.v.dest) + '</div>';
-    const others = [];
-    const used = new Set([best.s.id + best.v.t]);
-    for (const o of opts) {
+    var others = [];
+    var used = new Set([best.s.id + best.v.t]);
+    for (var _i = 0, _opts = opts; _i < _opts.length; _i++) {
+      var o = _opts[_i];
       if (others.length >= 3) break;
       if (used.has(o.s.id + o.v.t)) continue;
       used.add(o.s.id + o.v.t);
@@ -4206,12 +4355,12 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     $("#next3").innerHTML = others.map(o => '<div class="chip"><span class="t">' + o.mn + '<small>min</small></span><span class="l">' + ic(o) + ' <b>' + esc(lineName(o.l)) + '</b> · ' + esc(o.s.name) + '</span></div>').join("");
   }
   function renderTransit() {
-    const g = $("#tgrid");
+    var g = $("#tgrid");
     if (!myStops.length && !myVelib.length) {
       g.innerHTML = '<div class="onb"><h3>Bienvenue dans Genkan 👋</h3><p>Ajoutez votre clé PRIM (gratuite), puis vos arrêts de bus, métro, tram ou RER et vos stations Vélib\'. Tout reste enregistré sur cet appareil, rien n\'est envoyé ailleurs.</p><button class="go" type="button" data-open-set>Ouvrir les réglages</button></div>';
     } else {
       g.innerHTML = GROUPS.map(G => {
-        const ss = myStops.filter(s => G.m.includes(stopMode(s)));
+        var ss = myStops.filter(s => G.m.includes(stopMode(s)));
         if (!ss.length) return "";
         return '<div class="col"><div class="eyebrow"><span class="jp">' + G.jp + '</span><span class="fr">' + G.fr + '</span></div>' + ss.map(stopHTML).join("") + '</div>';
       }).join("") + (myVelib.length ? '<div class="col"><div class="eyebrow"><span class="jp">自転車</span><span class="fr">Vélib\' en direct</span></div>' + myVelib.map((v, i) => velibHTML(state.velib[i], v)).join("") + '</div>' : "");
@@ -4224,11 +4373,11 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     if (e.target.closest("[data-open-set]")) $("#openSet").click();
   });
   function renderStamp() {
-    const el = $("#stamp");
-    const ago = state.lastOk ? Math.floor((Date.now() - state.lastOk) / 60000) : null;
-    let t = ago === null ? "Chargement…" : ago < 1 ? "Mis à jour à l'instant" : "Mis à jour il y a " + ago + " min";
+    var el = $("#stamp");
+    var ago = state.lastOk ? Math.floor((Date.now() - state.lastOk) / 60000) : null;
+    var t = ago === null ? "Chargement…" : ago < 1 ? "Mis à jour à l'instant" : "Mis à jour il y a " + ago + " min";
     if (myStops.length && !cfg.prim) t += '<br><span class="demo">Clé PRIM à ajouter dans ⚙︎</span>';else {
-      const bad = myStops.filter(s => state.err[s.id]).map(s => s.name);
+      var bad = myStops.filter(s => state.err[s.id]).map(s => s.name);
       if (state.err.velib && myVelib.length) bad.push("Vélib'");
       if (bad.length) t += "<br><span class=\"dot\">·</span>Sans réponse : " + esc(bad.join(", "));
     }
@@ -4236,100 +4385,133 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }
 
   /* ---------- Météo du jour (Open-Meteo) : page Transports + rythme d'arrosage des plantes ---------- */
-  const PARIS_LL = {
+  var PARIS_LL = {
     lat: 48.8566,
     lon: 2.3522
   };
-  let wx = store.get("wx2", null);
-  const WMO = c => c === 0 ? ["☀️", "Ciel dégagé"] : c === 1 ? ["🌤️", "Plutôt dégagé"] : c === 2 ? ["⛅", "Partiellement nuageux"] : c === 3 ? ["☁️", "Couvert"] : c === 45 || c === 48 ? ["🌫️", "Brouillard"] : c >= 51 && c <= 57 ? ["🌦️", "Bruine"] : c >= 61 && c <= 67 ? ["🌧️", "Pluie"] : c >= 71 && c <= 77 ? ["🌨️", "Neige"] : c >= 80 && c <= 82 ? ["🌦️", "Averses"] : c >= 85 && c <= 86 ? ["🌨️", "Averses de neige"] : c >= 95 ? ["⛈️", "Orage"] : ["🌥️", "—"];
-  async function loadWeather() {
-    if (wx && wx.days && Date.now() - wx.at < 30 * 60000) return;
-    const g = store.get("geo", null) || PARIS_LL;
-    const url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
-    try {
-      const j = await getJSON(url, {}, true),
-        H = j.hourly || {},
-        D = j.daily || {},
-        days = {},
-        rain = [];
-      (H.time || []).forEach((t, i) => {
-        const d = t.slice(0, 10),
-          h = +t.slice(11, 13);
-        if (!(d in days)) days[d] = 0;
-        if (h >= 13 && h <= 20) days[d] += (+H.sunshine_duration[i] || 0) / 3600;
-        if (H.precipitation_probability && H.precipitation_probability[i] != null) rain.push([t, +H.precipitation_probability[i]]);
-      });
-      const tmax = {},
-        tmin = {};
-      (D.time || []).forEach((d, i) => {
-        tmax[d] = D.temperature_2m_max[i];
-        tmin[d] = D.temperature_2m_min[i];
-      });
-      const now = Date.now(),
-        keep = rain.filter(r => {
-          const x = new Date(r[0]).getTime();
-          return x > now - 3600000 && x < now + 36 * 3600000;
-        });
-      const c = j.current || {};
-      wx = {
-        at: now,
-        days,
-        tmax,
-        tmin,
-        rain: keep,
-        cur: {
-          t: c.temperature_2m,
-          app: c.apparent_temperature,
-          code: c.weather_code,
-          day: c.is_day
-        }
-      };
-      store.set("wx2", wx);
-    } catch (e) {/* on garde la dernière météo connue */}
+  var wx = store.get("wx2", null);
+  var WMO = c => c === 0 ? ["☀️", "Ciel dégagé"] : c === 1 ? ["🌤️", "Plutôt dégagé"] : c === 2 ? ["⛅", "Partiellement nuageux"] : c === 3 ? ["☁️", "Couvert"] : c === 45 || c === 48 ? ["🌫️", "Brouillard"] : c >= 51 && c <= 57 ? ["🌦️", "Bruine"] : c >= 61 && c <= 67 ? ["🌧️", "Pluie"] : c >= 71 && c <= 77 ? ["🌨️", "Neige"] : c >= 80 && c <= 82 ? ["🌦️", "Averses"] : c >= 85 && c <= 86 ? ["🌨️", "Averses de neige"] : c >= 95 ? ["⛈️", "Orage"] : ["🌥️", "—"];
+  function loadWeather() {
+    var g, url, j, H, D, days, rain, tmax, tmin, now, keep, c, _t6;
+    return _regeneratorAsync(function (_context6) {
+      while (1) switch (_context6.p = _context6.n) {
+        case 0:
+          if (!(wx && wx.days && Date.now() - wx.at < 30 * 60000)) {
+            _context6.n = 1;
+            break;
+          }
+          return _context6.a(2);
+        case 1:
+          g = store.get("geo", null) || PARIS_LL;
+          url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
+          _context6.p = 2;
+          _context6.n = 3;
+          return _awaitAsyncGenerator(getJSON(url, {}, true));
+        case 3:
+          j = _context6.v;
+          H = j.hourly || {};
+          D = j.daily || {};
+          days = {};
+          rain = [];
+          (H.time || []).forEach((t, i) => {
+            var d = t.slice(0, 10),
+              h = +t.slice(11, 13);
+            if (!(d in days)) days[d] = 0;
+            if (h >= 13 && h <= 20) days[d] += (+H.sunshine_duration[i] || 0) / 3600;
+            if (H.precipitation_probability && H.precipitation_probability[i] != null) rain.push([t, +H.precipitation_probability[i]]);
+          });
+          tmax = {}, tmin = {};
+          (D.time || []).forEach((d, i) => {
+            tmax[d] = D.temperature_2m_max[i];
+            tmin[d] = D.temperature_2m_min[i];
+          });
+          now = Date.now(), keep = rain.filter(r => {
+            var x = new Date(r[0]).getTime();
+            return x > now - 3600000 && x < now + 36 * 3600000;
+          });
+          c = j.current || {};
+          wx = {
+            at: now,
+            days,
+            tmax,
+            tmin,
+            rain: keep,
+            cur: {
+              t: c.temperature_2m,
+              app: c.apparent_temperature,
+              code: c.weather_code,
+              day: c.is_day
+            }
+          };
+          store.set("wx2", wx);
+          _context6.n = 5;
+          break;
+        case 4:
+          _context6.p = 4;
+          _t6 = _context6.v;
+        case 5:
+          return _context6.a(2);
+      }
+    }, null, null, [[2, 4]], Promise);
   }
   function renderWx() {
-    const el = $("#wx");
+    var el = $("#wx");
     if (!el) return;
     if (!wx || !wx.cur) {
       el.innerHTML = '<div class="wxm"><span class="wxi">🌥️</span><span class="wxd"><b>Météo indisponible pour le moment</b><span>Nouvel essai à la prochaine actualisation.</span></span></div>';
       return;
     }
-    const k = dkey(Date.now()),
+    var k = dkey(Date.now()),
       c = wx.cur,
       w = WMO(+c.code),
       night = c.day === 0 && +c.code <= 1;
-    const r1 = v => v == null ? "–" : Math.round(v);
-    const now = Date.now(),
+    var r1 = v => v == null ? "–" : Math.round(v);
+    var now = Date.now(),
       today = wx.rain.filter(r => r[0].slice(0, 10) === k && new Date(r[0]).getTime() >= now - 3600000);
-    const wet = today.find(r => r[1] >= 50);
-    const rainTxt = wet ? "Pluie probable vers " + +wet[0].slice(11, 13) + " h (" + wet[1] + " %)" : today.length ? "Pas de pluie prévue d'ici ce soir" : "Pluie : prévision indisponible";
-    const sun = wx.days[k],
+    var wet = today.find(r => r[1] >= 50);
+    var rainTxt = wet ? "Pluie probable vers " + +wet[0].slice(11, 13) + " h (" + wet[1] + " %)" : today.length ? "Pas de pluie prévue d'ici ce soir" : "Pluie : prévision indisponible";
+    var sun = wx.days[k],
       fmt = x => x.toFixed(1).replace(".", ",").replace(/,0$/, "");
     el.innerHTML = '<div class="wxm"><span class="wxi">' + (night ? "🌙" : w[0]) + '</span><span class="wxt">' + r1(c.t) + '°<small>ressenti ' + r1(c.app) + '°</small></span></div>' + '<div class="wxd"><b>' + esc(w[1]) + '</b><span>Min ' + r1(wx.tmin[k]) + '° · max ' + r1(wx.tmax[k]) + '°</span></div>' + '<div class="wxd"><b>' + (wet ? '☔ ' : '🌂 ') + esc(rainTxt) + '</b>' + (sun != null ? '<span>☀️ ' + fmt(sun) + ' h de soleil cet après-midi sur la façade</span>' : '') + '</div>';
   }
 
   /* ---------- Cycle d'actualisation ---------- */
-  let nextAt = 0,
+  var nextAt = 0,
     busy = false;
-  const C = 2 * Math.PI * 21.5;
-  const ring = $("#ringc");
+  var C = 2 * Math.PI * 21.5;
+  var ring = $("#ringc");
   ring.style.strokeDasharray = C;
-  async function refreshAll() {
-    if (busy) return;
-    busy = true;
-    $("#refresh").classList.add("spin");
-    try {
-      await Promise.all([loadTransit(), loadVelib(), page === 1 ? loadHome() : Promise.resolve(), loadPlants()]);
-      state.lastOk = Date.now();
-    } finally {
-      busy = false;
-      $("#refresh").classList.remove("spin");
-      nextAt = Date.now() + Math.max(1, +cfg.every || 5) * 60000;
-      renderTransit();
-    }
+  function refreshAll() {
+    return _regeneratorAsync(function (_context7) {
+      while (1) switch (_context7.p = _context7.n) {
+        case 0:
+          if (!busy) {
+            _context7.n = 1;
+            break;
+          }
+          return _context7.a(2);
+        case 1:
+          busy = true;
+          $("#refresh").classList.add("spin");
+          _context7.p = 2;
+          _context7.n = 3;
+          return _awaitAsyncGenerator(Promise.all([loadTransit(), loadVelib(), page === 1 ? loadHome() : Promise.resolve(), loadPlants()]));
+        case 3:
+          state.lastOk = Date.now();
+        case 4:
+          _context7.p = 4;
+          busy = false;
+          $("#refresh").classList.remove("spin");
+          nextAt = Date.now() + Math.max(1, +cfg.every || 5) * 60000;
+          renderTransit();
+          return _context7.f(4);
+        case 5:
+          return _context7.a(2);
+      }
+    }, null, null, [[2,, 4, 5]], Promise);
   }
   setInterval(() => {
-    const span = Math.max(1, +cfg.every || 5) * 60000,
+    var span = Math.max(1, +cfg.every || 5) * 60000,
       left = Math.max(0, nextAt - Date.now());
     ring.style.strokeDashoffset = C * (left / span);
     if (left <= 0 && !busy) refreshAll();
@@ -4340,7 +4522,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   $("#refresh").addEventListener("click", refreshAll);
 
   /* ---------- Maison (Home Assistant, relié à Google Home) ---------- */
-  const DOMAINS = [{
+  var DOMAINS = [{
     d: "light",
     title: "Lumières",
     ic: "💡"
@@ -4373,7 +4555,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     title: "Ambiances",
     ic: "🍵"
   }];
-  let home = {
+  var home = {
     entities: [],
     demo: true,
     err: null
@@ -4455,13 +4637,13 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       }
     }];
   }
-  const haReady = () => cfg.haurl && cfg.hatok;
-  const haBase = () => cfg.haurl.replace(/\/+$/, "");
+  var haReady = () => cfg.haurl && cfg.hatok;
+  var haBase = () => cfg.haurl.replace(/\/+$/, "");
   /* ---------- Mode Google Home (sans matériel) ---------- */
-  const IS_ANDROID = /Android/i.test(navigator.userAgent);
-  const GH_WEB = "https://home.google.com";
-  const GH_APP = "intent://#Intent;package=com.google.android.apps.chromecast.app;S.browser_fallback_url=" + encodeURIComponent(GH_WEB) + ";end";
-  const CHECK = [{
+  var IS_ANDROID = /Android/i.test(navigator.userAgent);
+  var GH_WEB = "https://home.google.com";
+  var GH_APP = "intent://#Intent;package=com.google.android.apps.chromecast.app;S.browser_fallback_url=" + encodeURIComponent(GH_WEB) + ";end";
+  var CHECK = [{
     k: "light",
     ic: "💡",
     t: "Lumières éteintes"
@@ -4486,9 +4668,9 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     ic: "🚪",
     t: "Porte verrouillée"
   }];
-  const today = () => new Date().toDateString();
+  var today = () => new Date().toDateString();
   function getChecks() {
-    const c = store.get("checks", null);
+    var c = store.get("checks", null);
     return c && c.day === today() ? c : {
       day: today(),
       done: {}
@@ -4496,14 +4678,14 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }
   function renderGoogle() {
     $("#goBtn").hidden = true;
-    const gb = $("#ghBtn");
+    var gb = $("#ghBtn");
     gb.hidden = false;
     gb.href = IS_ANDROID ? GH_APP : GH_WEB;
     if (IS_ANDROID) gb.removeAttribute("target");else {
       gb.target = "_blank";
       gb.rel = "noopener";
     }
-    const c = getChecks(),
+    var c = getChecks(),
       n = CHECK.filter(x => c.done[x.k]).length;
     $("#homeSummary").innerHTML = n === CHECK.length ? "<b>Tout est prêt ✨</b> Bonne route." : "Lancez votre routine <b>« Je pars »</b> dans Google Home, puis cochez la liste. <b>" + n + " / " + CHECK.length + "</b>";
     $("#sections").className = "gh";
@@ -4511,75 +4693,122 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     $("#hanote").innerHTML = '<span class="tag">Google Home · sans boîtier</span><a href="' + GH_WEB + '" target="_blank" rel="noopener">Ouvrir la version web</a>';
   }
   $("#sections").addEventListener("click", ev => {
-    const b = ev.target.closest("[data-chk]");
+    var b = ev.target.closest("[data-chk]");
     if (!b) return;
-    const c = getChecks();
+    var c = getChecks();
     if (b.dataset.chk === "__reset") c.done = {};else c.done[b.dataset.chk] = !c.done[b.dataset.chk];
     store.set("checks", c);
     renderGoogle();
     if (CHECK.every(x => c.done[x.k])) toast("Tout est prêt 🍃 Bonne route.");
   });
-  async function loadHome() {
-    if (!haReady()) {
-      renderGoogle();
-      return;
-    }
-    $("#ghBtn").hidden = true;
-    $("#goBtn").hidden = false;
-    $("#sections").className = "sections";
-    try {
-      const r = await fetch(haBase() + "/api/states", {
-        headers: {
-          Authorization: "Bearer " + cfg.hatok
-        }
-      });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const all = await r.json();
-      home = {
-        entities: all.filter(e => DOMAINS.some(x => e.entity_id.startsWith(x.d + "."))).filter(e => !(e.attributes || {}).hidden),
-        demo: false,
-        err: null
-      };
-    } catch (e) {
-      home.err = e;
-      if (!home.entities.length) {
-        home.entities = [];
+  function loadHome() {
+    var r, all, _t7;
+    return _regeneratorAsync(function (_context8) {
+      while (1) switch (_context8.p = _context8.n) {
+        case 0:
+          if (haReady()) {
+            _context8.n = 1;
+            break;
+          }
+          renderGoogle();
+          return _context8.a(2);
+        case 1:
+          $("#ghBtn").hidden = true;
+          $("#goBtn").hidden = false;
+          $("#sections").className = "sections";
+          _context8.p = 2;
+          _context8.n = 3;
+          return _awaitAsyncGenerator(fetch(haBase() + "/api/states", {
+            headers: {
+              Authorization: "Bearer " + cfg.hatok
+            }
+          }));
+        case 3:
+          r = _context8.v;
+          if (r.ok) {
+            _context8.n = 4;
+            break;
+          }
+          throw new Error("HTTP " + r.status);
+        case 4:
+          _context8.n = 5;
+          return _awaitAsyncGenerator(r.json());
+        case 5:
+          all = _context8.v;
+          home = {
+            entities: all.filter(e => DOMAINS.some(x => e.entity_id.startsWith(x.d + "."))).filter(e => !(e.attributes || {}).hidden),
+            demo: false,
+            err: null
+          };
+          _context8.n = 7;
+          break;
+        case 6:
+          _context8.p = 6;
+          _t7 = _context8.v;
+          home.err = _t7;
+          if (!home.entities.length) {
+            home.entities = [];
+          }
+        case 7:
+          if (!(!home.err && !home.entities.length)) {
+            _context8.n = 8;
+            break;
+          }
+          renderGoogle();
+          return _context8.a(2);
+        case 8:
+          renderHome();
+        case 9:
+          return _context8.a(2);
       }
-    }
-    /* Boîtier présent mais sans lumières ni prises (seulement les capteurs des plantes) : on garde le mode Google Home */
-    if (!home.err && !home.entities.length) {
-      renderGoogle();
-      return;
-    }
-    renderHome();
+    }, null, null, [[2, 6]], Promise);
   }
-  async function haCall(domain, service, data) {
-    if (home.demo) {
-      demoApply(domain, service, data);
-      return;
-    }
-    const r = await fetch(haBase() + "/api/services/" + domain + "/" + service, {
-      method: "POST",
-      headers: {
-        Authorization: "Bearer " + cfg.hatok,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify(data || {})
-    });
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    setTimeout(loadHome, 600);
+  function haCall(domain, service, data) {
+    var r;
+    return _regeneratorAsync(function (_context9) {
+      while (1) switch (_context9.n) {
+        case 0:
+          if (!home.demo) {
+            _context9.n = 1;
+            break;
+          }
+          demoApply(domain, service, data);
+          return _context9.a(2);
+        case 1:
+          _context9.n = 2;
+          return _awaitAsyncGenerator(fetch(haBase() + "/api/services/" + domain + "/" + service, {
+            method: "POST",
+            headers: {
+              Authorization: "Bearer " + cfg.hatok,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data || {})
+          }));
+        case 2:
+          r = _context9.v;
+          if (r.ok) {
+            _context9.n = 3;
+            break;
+          }
+          throw new Error("HTTP " + r.status);
+        case 3:
+          setTimeout(loadHome, 600);
+        case 4:
+          return _context9.a(2);
+      }
+    }, null, null, null, Promise);
   }
   function demoApply(domain, service, data) {
-    const ids = [].concat(data.entity_id || []);
+    var ids = [].concat(data.entity_id || []);
     home.entities.forEach(e => {
-      const hit = ids.includes("all") ? e.entity_id.startsWith(domain + ".") : ids.includes(e.entity_id);
+      var hit = ids.includes("all") ? e.entity_id.startsWith(domain + ".") : ids.includes(e.entity_id);
       if (!hit) return;
       if (service === "turn_on") e.state = "on";else if (service === "turn_off") e.state = "off";else if (service === "toggle") e.state = e.state === "on" ? "off" : "on";else if (service === "open_cover") e.state = "open";else if (service === "close_cover") e.state = "closed";else if (service === "lock") e.state = "locked";else if (service === "unlock") e.state = "unlocked";else if (service === "media_pause") e.state = "paused";else if (service === "media_play") e.state = "playing";else if (service === "set_temperature") e.attributes.temperature = data.temperature;
     });
     renderHome();
   }
-  const nm = e => e.attributes && e.attributes.friendly_name || e.entity_id.split(".")[1];
-  const STATE_FR = {
+  var nm = e => e.attributes && e.attributes.friendly_name || e.entity_id.split(".")[1];
+  var STATE_FR = {
     on: "Allumé",
     off: "Éteint",
     open: "Ouverts",
@@ -4596,33 +4825,33 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     cool: "Clim",
     auto: "Auto"
   };
-  const isOn = e => ["on", "open", "unlocked", "playing", "heat", "cool", "auto", "heat_cool"].includes(e.state);
+  var isOn = e => ["on", "open", "unlocked", "playing", "heat", "cool", "auto", "heat_cool"].includes(e.state);
   function renderHome() {
-    const ents = home.entities;
-    const lights = ents.filter(e => e.entity_id.startsWith("light.") && e.state === "on").length;
-    const plugs = ents.filter(e => e.entity_id.startsWith("switch.") && e.state === "on").length;
-    const open = ents.filter(e => e.entity_id.startsWith("lock.") && e.state === "unlocked").length;
-    const clim = ents.find(e => e.entity_id.startsWith("climate."));
-    const bits = [];
+    var ents = home.entities;
+    var lights = ents.filter(e => e.entity_id.startsWith("light.") && e.state === "on").length;
+    var plugs = ents.filter(e => e.entity_id.startsWith("switch.") && e.state === "on").length;
+    var open = ents.filter(e => e.entity_id.startsWith("lock.") && e.state === "unlocked").length;
+    var clim = ents.find(e => e.entity_id.startsWith("climate."));
+    var bits = [];
     bits.push(lights ? "<b>" + lights + " lumière" + (lights > 1 ? "s" : "") + " allumée" + (lights > 1 ? "s" : "") + "</b>" : "Toutes les lumières sont éteintes ✨");
     if (plugs) bits.push("<b>" + plugs + " prise" + (plugs > 1 ? "s" : "") + " active" + (plugs > 1 ? "s" : "") + "</b>");
     if (open) bits.push("<b>porte déverrouillée</b>");
     if (clim && clim.attributes.current_temperature != null) bits.push(clim.attributes.current_temperature + " °C à l'intérieur");
     $("#homeSummary").innerHTML = home.err && !ents.length ? "Home Assistant ne répond pas. Vérifiez l'adresse et le jeton dans ⚙︎." : bits.join(" · ");
     $("#sections").innerHTML = DOMAINS.map(D => {
-      const list = ents.filter(e => e.entity_id.startsWith(D.d + "."));
+      var list = ents.filter(e => e.entity_id.startsWith(D.d + "."));
       if (!list.length) return "";
       return '<div class="sec"><h4>' + D.ic + ' ' + D.title + '</h4><div class="tiles">' + list.map(e => tile(D, e)).join("") + '</div></div>';
     }).join("");
-    const n = $("#hanote");
+    var n = $("#hanote");
     n.innerHTML = (home.demo ? '<span class="tag">Exemple · reliez Home Assistant dans ⚙︎</span>' : home.err ? '<span class="tag late">Connexion perdue, nouvel essai dans une minute</span>' : '<span class="tag">Home Assistant connecté</span>') + '<a href="intent://#Intent;package=com.google.android.apps.chromecast.app;end">Ouvrir l\'app Google Home</a>';
   }
   function tile(D, e) {
-    const id = esc(e.entity_id),
+    var id = esc(e.entity_id),
       on = isOn(e),
       st = STATE_FR[e.state] || e.state;
     if (D.d === "climate") {
-      const a = e.attributes || {};
+      var a = e.attributes || {};
       return '<div class="tile wide' + (on ? '' : '') + '"><div class="nm">' + esc(nm(e)) + ' · ' + esc(st) + '</div><div class="thermo"><span class="tv">' + (a.current_temperature != null ? a.current_temperature : "–") + '°<small> consigne ' + (a.temperature != null ? a.temperature : "–") + '°</small></span>' + '<span class="pm"><button data-act="temp" data-id="' + id + '" data-v="-0.5" aria-label="Baisser">−</button><button data-act="temp" data-id="' + id + '" data-v="0.5" aria-label="Monter">+</button></span></div></div>';
     }
     if (D.d === "cover") {
@@ -4631,93 +4860,188 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     if (D.d === "scene") {
       return '<button class="tile" data-act="scene" data-id="' + id + '"><span class="ic">' + D.ic + '</span><span class="nm">' + esc(nm(e)) + '</span><span class="st">Lancer</span></button>';
     }
-    const ic = D.d === "lock" ? e.state === "locked" ? "🔒" : "🔓" : D.ic;
+    var ic = D.d === "lock" ? e.state === "locked" ? "🔒" : "🔓" : D.ic;
     return '<button class="tile' + (on ? ' on' : '') + '" data-act="toggle" data-d="' + D.d + '" data-id="' + id + '" aria-pressed="' + on + '"><span class="ic">' + ic + '</span><span class="nm">' + esc(nm(e)) + '</span><span class="st">' + esc(st) + '</span></button>';
   }
-  $("#sections").addEventListener("click", async ev => {
-    const b = ev.target.closest("[data-act]");
-    if (!b) return;
-    const id = b.dataset.id,
-      e = home.entities.find(x => x.entity_id === id);
-    if (!e) return;
-    const tl = b.closest(".tile");
-    tl && tl.classList.add("busy");
-    try {
-      const act = b.dataset.act;
-      if (act === "toggle") {
-        const d = b.dataset.d;
-        if (d === "lock") await haCall("lock", e.state === "locked" ? "unlock" : "lock", {
-          entity_id: id
-        });else if (d === "media_player") await haCall("media_player", e.state === "playing" ? "media_pause" : "media_play", {
-          entity_id: id
-        });else await haCall(d, e.state === "on" ? "turn_off" : "turn_on", {
-          entity_id: id
-        });
-      } else if (act === "temp") {
-        const t = Math.round(((+e.attributes.temperature || 19) + +b.dataset.v) * 2) / 2;
-        await haCall("climate", "set_temperature", {
-          entity_id: id,
-          temperature: t
-        });
-        toast("Consigne réglée à " + t + " °C");
-      } else if (act === "cover") {
-        await haCall("cover", b.dataset.s, {
-          entity_id: id
-        });
-      } else if (act === "scene") {
-        await haCall("scene", "turn_on", {
-          entity_id: id
-        });
-        toast("Ambiance « " + nm(e) + " » lancée");
+  $("#sections").addEventListener("click", ev => {
+    var b, id, e, tl, act, d, t, _t8;
+    return _regeneratorAsync(function (_context0) {
+      while (1) switch (_context0.p = _context0.n) {
+        case 0:
+          b = ev.target.closest("[data-act]");
+          if (b) {
+            _context0.n = 1;
+            break;
+          }
+          return _context0.a(2);
+        case 1:
+          id = b.dataset.id, e = home.entities.find(x => x.entity_id === id);
+          if (e) {
+            _context0.n = 2;
+            break;
+          }
+          return _context0.a(2);
+        case 2:
+          tl = b.closest(".tile");
+          tl && tl.classList.add("busy");
+          _context0.p = 3;
+          act = b.dataset.act;
+          if (!(act === "toggle")) {
+            _context0.n = 9;
+            break;
+          }
+          d = b.dataset.d;
+          if (!(d === "lock")) {
+            _context0.n = 5;
+            break;
+          }
+          _context0.n = 4;
+          return _awaitAsyncGenerator(haCall("lock", e.state === "locked" ? "unlock" : "lock", {
+            entity_id: id
+          }));
+        case 4:
+          _context0.n = 8;
+          break;
+        case 5:
+          if (!(d === "media_player")) {
+            _context0.n = 7;
+            break;
+          }
+          _context0.n = 6;
+          return _awaitAsyncGenerator(haCall("media_player", e.state === "playing" ? "media_pause" : "media_play", {
+            entity_id: id
+          }));
+        case 6:
+          _context0.n = 8;
+          break;
+        case 7:
+          _context0.n = 8;
+          return _awaitAsyncGenerator(haCall(d, e.state === "on" ? "turn_off" : "turn_on", {
+            entity_id: id
+          }));
+        case 8:
+          _context0.n = 15;
+          break;
+        case 9:
+          if (!(act === "temp")) {
+            _context0.n = 11;
+            break;
+          }
+          t = Math.round(((+e.attributes.temperature || 19) + +b.dataset.v) * 2) / 2;
+          _context0.n = 10;
+          return _awaitAsyncGenerator(haCall("climate", "set_temperature", {
+            entity_id: id,
+            temperature: t
+          }));
+        case 10:
+          toast("Consigne réglée à " + t + " °C");
+          _context0.n = 15;
+          break;
+        case 11:
+          if (!(act === "cover")) {
+            _context0.n = 13;
+            break;
+          }
+          _context0.n = 12;
+          return _awaitAsyncGenerator(haCall("cover", b.dataset.s, {
+            entity_id: id
+          }));
+        case 12:
+          _context0.n = 15;
+          break;
+        case 13:
+          if (!(act === "scene")) {
+            _context0.n = 15;
+            break;
+          }
+          _context0.n = 14;
+          return _awaitAsyncGenerator(haCall("scene", "turn_on", {
+            entity_id: id
+          }));
+        case 14:
+          toast("Ambiance « " + nm(e) + " » lancée");
+        case 15:
+          _context0.n = 17;
+          break;
+        case 16:
+          _context0.p = 16;
+          _t8 = _context0.v;
+          toast("La commande n'est pas passée. Réessayez.");
+        case 17:
+          _context0.p = 17;
+          tl && tl.classList.remove("busy");
+          return _context0.f(17);
+        case 18:
+          return _context0.a(2);
       }
-    } catch (err) {
-      toast("La commande n'est pas passée. Réessayez.");
-    } finally {
-      tl && tl.classList.remove("busy");
-    }
+    }, null, null, [[3, 16, 17, 18]], Promise);
   });
 
   /* « Je pars » : deux appuis pour confirmer */
-  const go = $("#goBtn");
-  let armed = null;
-  go.addEventListener("click", async () => {
-    if (!armed) {
-      go.classList.add("confirm");
-      go.textContent = "Confirmer ?";
-      armed = setTimeout(() => {
-        armed = null;
-        go.classList.remove("confirm");
-        go.textContent = "Je pars";
-      }, 4000);
-      return;
-    }
-    clearTimeout(armed);
-    armed = null;
-    go.classList.remove("confirm");
-    go.textContent = "Je pars";
-    try {
-      if (cfg.hadep) {
-        const d = cfg.hadep.split(".")[0];
-        await haCall(d === "script" ? "script" : "scene", "turn_on", {
-          entity_id: cfg.hadep
-        });
-      } else {
-        await haCall("light", "turn_off", {
-          entity_id: "all"
-        });
-        await haCall("switch", "turn_off", {
-          entity_id: "all"
-        });
+  var go = $("#goBtn");
+  var armed = null;
+  go.addEventListener("click", () => {
+    var d, _t9;
+    return _regeneratorAsync(function (_context1) {
+      while (1) switch (_context1.p = _context1.n) {
+        case 0:
+          if (armed) {
+            _context1.n = 1;
+            break;
+          }
+          go.classList.add("confirm");
+          go.textContent = "Confirmer ?";
+          armed = setTimeout(() => {
+            armed = null;
+            go.classList.remove("confirm");
+            go.textContent = "Je pars";
+          }, 4000);
+          return _context1.a(2);
+        case 1:
+          clearTimeout(armed);
+          armed = null;
+          go.classList.remove("confirm");
+          go.textContent = "Je pars";
+          _context1.p = 2;
+          if (!cfg.hadep) {
+            _context1.n = 4;
+            break;
+          }
+          d = cfg.hadep.split(".")[0];
+          _context1.n = 3;
+          return _awaitAsyncGenerator(haCall(d === "script" ? "script" : "scene", "turn_on", {
+            entity_id: cfg.hadep
+          }));
+        case 3:
+          _context1.n = 6;
+          break;
+        case 4:
+          _context1.n = 5;
+          return _awaitAsyncGenerator(haCall("light", "turn_off", {
+            entity_id: "all"
+          }));
+        case 5:
+          _context1.n = 6;
+          return _awaitAsyncGenerator(haCall("switch", "turn_off", {
+            entity_id: "all"
+          }));
+        case 6:
+          toast("Bonne route 🍃 La maison se met en veille.");
+          _context1.n = 8;
+          break;
+        case 7:
+          _context1.p = 7;
+          _t9 = _context1.v;
+          toast("Home Assistant n'a pas répondu.");
+        case 8:
+          return _context1.a(2);
       }
-      toast("Bonne route 🍃 La maison se met en veille.");
-    } catch (e) {
-      toast("Home Assistant n'a pas répondu.");
-    }
+    }, null, null, [[2, 7]], Promise);
   });
 
   /* ---------- Itinéraires (calculateur Île-de-France Mobilités) ---------- */
   (function () {
-    const mq = window.matchMedia("(max-width:600px)"),
+    var mq = window.matchMedia("(max-width:600px)"),
       set = () => {
         $("#q").placeholder = mq.matches ? "Où allez-vous ?" : "Où allez-vous ? Une adresse, une gare, un lieu…";
       };
@@ -4728,45 +5052,54 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       mq.addListener && mq.addListener(set);
     }
   })();
-  const qIn = $("#q"),
+  var qIn = $("#q"),
     sugg = $("#sugg"),
     routeEl = $("#route"),
     live = $("#live");
-  let suggList = [],
+  var suggList = [],
     suggSel = -1,
     suggT = null,
     suggSeq = 0,
     chosen = null,
     routeSeq = 0,
     routeIdle = null;
-  const TYPE_FR = {
+  var TYPE_FR = {
     address: "Adresse",
     stop_area: "Gare · arrêt",
     poi: "Lieu",
     administrative_region: "Ville"
   };
-  const TYPE_IC = {
+  var TYPE_IC = {
     address: "📍",
     stop_area: "🚉",
     poi: "⭐",
     administrative_region: "🏙️"
   };
   function coordOf(p) {
-    const o = p[p.embedded_type] || {};
-    const c = o.coord;
+    var o = p[p.embedded_type] || {};
+    var c = o.coord;
     return c ? {
       lat: +c.lat,
       lon: +c.lon
     } : null;
   }
-  async function searchPlaces(q) {
-    const j = await primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&type[]=stop_area&type[]=poi&type[]=administrative_region&count=6");
-    return (j.places || []).map(p => ({
-      id: p.id,
-      name: p.name,
-      type: p.embedded_type,
-      coord: coordOf(p)
-    }));
+  function searchPlaces(q) {
+    var j;
+    return _regeneratorAsync(function (_context10) {
+      while (1) switch (_context10.n) {
+        case 0:
+          _context10.n = 1;
+          return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&type[]=stop_area&type[]=poi&type[]=administrative_region&count=6"));
+        case 1:
+          j = _context10.v;
+          return _context10.a(2, (j.places || []).map(p => ({
+            id: p.id,
+            name: p.name,
+            type: p.embedded_type,
+            coord: coordOf(p)
+          })));
+      }
+    }, null, null, null, Promise);
   }
   function showSugg() {
     if (!suggList.length) {
@@ -4782,21 +5115,41 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     $("#qclr").hidden = !qIn.value;
     armRouteIdle();
     clearTimeout(suggT);
-    const q = qIn.value.trim();
+    var q = qIn.value.trim();
     if (q.length < 3 || !cfg.prim) {
       suggList = [];
       showSugg();
       return;
     }
-    suggT = setTimeout(async () => {
-      const my = ++suggSeq;
-      try {
-        const r = await searchPlaces(q);
-        if (my !== suggSeq) return;
-        suggList = r;
-        suggSel = -1;
-        showSugg();
-      } catch (e) {}
+    suggT = setTimeout(() => {
+      var my, r, _t0;
+      return _regeneratorAsync(function (_context11) {
+        while (1) switch (_context11.p = _context11.n) {
+          case 0:
+            my = ++suggSeq;
+            _context11.p = 1;
+            _context11.n = 2;
+            return _awaitAsyncGenerator(searchPlaces(q));
+          case 2:
+            r = _context11.v;
+            if (!(my !== suggSeq)) {
+              _context11.n = 3;
+              break;
+            }
+            return _context11.a(2);
+          case 3:
+            suggList = r;
+            suggSel = -1;
+            showSugg();
+            _context11.n = 5;
+            break;
+          case 4:
+            _context11.p = 4;
+            _t0 = _context11.v;
+          case 5:
+            return _context11.a(2);
+        }
+      }, null, null, [[1, 4]], Promise);
     }, 350);
   });
   qIn.addEventListener("keydown", e => {
@@ -4820,7 +5173,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }, 200));
   sugg.addEventListener("mousedown", e => e.preventDefault());
   sugg.addEventListener("click", e => {
-    const li = e.target.closest("li");
+    var li = e.target.closest("li");
     if (li) pick(suggList[+li.dataset.i]);
   });
   function pick(p) {
@@ -4844,14 +5197,14 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
 
   /* Point de départ : la position de la tablette, réglée une fois dans ⚙︎. Repli : adresse des réglages. */
-  let originSrc = "geo";
+  var originSrc = "geo";
   function tabletPos() {
     return new Promise((res, rej) => {
-      const g = store.get("geo", null);
+      var g = store.get("geo", null);
       if (g) return res(g);
       if (!("geolocation" in navigator)) return rej(new Error("nogeo"));
       navigator.geolocation.getCurrentPosition(p => {
-        const v = {
+        var v = {
           lat: +p.coords.latitude.toFixed(5),
           lon: +p.coords.longitude.toFixed(5),
           at: Date.now()
@@ -4865,40 +5218,68 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       });
     });
   }
-  async function homePlace() {
-    try {
-      const g = await tabletPos();
-      originSrc = "geo";
-      return {
-        id: g.lon + ";" + g.lat,
-        name: "Position de la tablette",
-        coord: {
-          lat: g.lat,
-          lon: g.lon
-        }
-      };
-    } catch (e) {
-      originSrc = cfg.home ? "home" : "default";
-    }
-    const q = cfg.home;
-    if (!q) throw new Error("Indiquez la position de la tablette dans ⚙︎ Réglages.");
-    const h = store.get("homePlace", null);
-    if (h && h.q === q) return h;
-    const r = (await searchPlaces(q))[0];
-    if (!r) throw new Error("Votre adresse de départ est introuvable. Corrigez-la dans ⚙︎.");
-    r.q = q;
-    store.set("homePlace", r);
-    return r;
+  function homePlace() {
+    var g, q, h, r, _t1;
+    return _regeneratorAsync(function (_context12) {
+      while (1) switch (_context12.p = _context12.n) {
+        case 0:
+          _context12.p = 0;
+          _context12.n = 1;
+          return _awaitAsyncGenerator(tabletPos());
+        case 1:
+          g = _context12.v;
+          originSrc = "geo";
+          return _context12.a(2, {
+            id: g.lon + ";" + g.lat,
+            name: "Position de la tablette",
+            coord: {
+              lat: g.lat,
+              lon: g.lon
+            }
+          });
+        case 2:
+          _context12.p = 2;
+          _t1 = _context12.v;
+          originSrc = cfg.home ? "home" : "default";
+          q = cfg.home;
+          if (q) {
+            _context12.n = 3;
+            break;
+          }
+          throw new Error("Indiquez la position de la tablette dans ⚙︎ Réglages.");
+        case 3:
+          h = store.get("homePlace", null);
+          if (!(h && h.q === q)) {
+            _context12.n = 4;
+            break;
+          }
+          return _context12.a(2, h);
+        case 4:
+          _context12.n = 5;
+          return _awaitAsyncGenerator(searchPlaces(q));
+        case 5:
+          r = _context12.v[0];
+          if (r) {
+            _context12.n = 6;
+            break;
+          }
+          throw new Error("Votre adresse de départ est introuvable. Corrigez-la dans ⚙︎.");
+        case 6:
+          r.q = q;
+          store.set("homePlace", r);
+          return _context12.a(2, r);
+      }
+    }, null, null, [[0, 2]], Promise);
   }
-  const ndt = s => s ? new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(9, 11), +s.slice(11, 13), +s.slice(13, 15) || 0) : null;
-  const hex = c => /^[0-9a-f]{6}$/i.test(c || "") ? "#" + c : null;
+  var ndt = s => s ? new Date(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(9, 11), +s.slice(11, 13), +s.slice(13, 15) || 0) : null;
+  var hex = c => /^[0-9a-f]{6}$/i.test(c || "") ? "#" + c : null;
   function normJ(j) {
-    const steps = [];
+    var steps = [];
     (j.sections || []).forEach(s => {
-      const d = s.duration || 0,
+      var d = s.duration || 0,
         t = ndt(s.departure_date_time);
       if (s.type === "public_transport") {
-        const di = s.display_informations || {};
+        var di = s.display_informations || {};
         steps.push({
           k: "pt",
           t,
@@ -4913,7 +5294,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
           stops: Math.max(0, (s.stop_date_times || []).length - 1)
         });
       } else if (s.type === "street_network" || s.type === "crow_fly") {
-        const m = s.mode || "walking";
+        var m = s.mode || "walking";
         if (d < 60 && m === "walking") return;
         steps.push({
           k: m === "car" ? "car" : /bike/.test(m) ? "bike" : "walk",
@@ -4944,111 +5325,191 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       steps
     };
   }
-  async function navJourneys(f, t, extra) {
-    const j = await primGet(NAV + "/journeys?from=" + encodeURIComponent(f.id) + "&to=" + encodeURIComponent(t.id) + "&count=5" + (extra || ""));
-    return (j.journeys || []).map(normJ);
+  function navJourneys(f, t, extra) {
+    var j;
+    return _regeneratorAsync(function (_context13) {
+      while (1) switch (_context13.n) {
+        case 0:
+          _context13.n = 1;
+          return _awaitAsyncGenerator(primGet(NAV + "/journeys?from=" + encodeURIComponent(f.id) + "&to=" + encodeURIComponent(t.id) + "&count=5" + (extra || "")));
+        case 1:
+          j = _context13.v;
+          return _context13.a(2, (j.journeys || []).map(normJ));
+      }
+    }, null, null, null, Promise);
   }
-  const RE_METRO = /m[ée]tro/,
+  var RE_METRO = /m[ée]tro/,
     RE_RER = /\brer\b|rapidtransit/;
-  const hasM = (j, re) => j.steps.some(s => s.k === "pt" && re.test(s.mode));
-  async function routeMetro(f, t) {
-    const js = await navJourneys(f, t, "&forbidden_uris[]=physical_mode:RapidTransit&forbidden_uris[]=physical_mode:LocalTrain&forbidden_uris[]=physical_mode:Train");
-    return js.find(j => hasM(j, RE_METRO)) || js[0] || null;
+  var hasM = (j, re) => j.steps.some(s => s.k === "pt" && re.test(s.mode));
+  function routeMetro(f, t) {
+    var js;
+    return _regeneratorAsync(function (_context14) {
+      while (1) switch (_context14.n) {
+        case 0:
+          _context14.n = 1;
+          return _awaitAsyncGenerator(navJourneys(f, t, "&forbidden_uris[]=physical_mode:RapidTransit&forbidden_uris[]=physical_mode:LocalTrain&forbidden_uris[]=physical_mode:Train"));
+        case 1:
+          js = _context14.v;
+          return _context14.a(2, js.find(j => hasM(j, RE_METRO)) || js[0] || null);
+      }
+    }, null, null, null, Promise);
   }
-  async function routeRer(f, t) {
-    const js = await navJourneys(f, t, "");
-    return js.find(j => hasM(j, RE_RER)) || js[0] || null;
+  function routeRer(f, t) {
+    var js;
+    return _regeneratorAsync(function (_context15) {
+      while (1) switch (_context15.n) {
+        case 0:
+          _context15.n = 1;
+          return _awaitAsyncGenerator(navJourneys(f, t, ""));
+        case 1:
+          js = _context15.v;
+          return _context15.a(2, js.find(j => hasM(j, RE_RER)) || js[0] || null);
+      }
+    }, null, null, null, Promise);
   }
   /* Vélib' : on part de la station suivie la mieux fournie, on roule jusqu'à la station la plus proche de l'arrivée qui a des places libres. */
-  const hav = (a, b) => {
-    const R = 6371000,
+  var hav = (a, b) => {
+    var R = 6371000,
       r = x => x * Math.PI / 180,
       dLa = r(b.lat - a.lat),
       dLo = r(b.lon - a.lon);
-    const h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2;
+    var h = Math.sin(dLa / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dLo / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   };
-  const walkSec = (a, b) => Math.round(hav(a, b) * 1.3 / 1.25); /* 4,5 km/h, détours compris */
-  const pt = c => c.lon + ";" + c.lat;
-  async function dropStation(dest) {
-    const P = "geom'POINT(" + dest.lon + " " + dest.lat + ")'";
-    const url = PARIS_OD + "?limit=1&where=" + encodeURIComponent("within_distance(coordonnees_geo, " + P + ", 700m) and numdocksavailable>0") + "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
-    const r = ((await getJSON(url, {}, true)).results || [])[0];
-    if (!r || !r.coordonnees_geo) return null;
-    return {
-      name: r.name,
-      docks: +r.numdocksavailable || 0,
-      coord: {
-        lat: +r.coordonnees_geo.lat,
-        lon: +r.coordonnees_geo.lon
+  var walkSec = (a, b) => Math.round(hav(a, b) * 1.3 / 1.25); /* 4,5 km/h, détours compris */
+  var pt = c => c.lon + ";" + c.lat;
+  function dropStation(dest) {
+    var P, url, r, _t10;
+    return _regeneratorAsync(function (_context16) {
+      while (1) switch (_context16.n) {
+        case 0:
+          P = "geom'POINT(" + dest.lon + " " + dest.lat + ")'";
+          url = PARIS_OD + "?limit=1&where=" + encodeURIComponent("within_distance(coordonnees_geo, " + P + ", 700m) and numdocksavailable>0") + "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
+          _context16.n = 1;
+          return _awaitAsyncGenerator(getJSON(url, {}, true));
+        case 1:
+          _t10 = _context16.v.results;
+          if (_t10) {
+            _context16.n = 2;
+            break;
+          }
+          _t10 = [];
+        case 2:
+          r = _t10[0];
+          if (!(!r || !r.coordonnees_geo)) {
+            _context16.n = 3;
+            break;
+          }
+          return _context16.a(2, null);
+        case 3:
+          return _context16.a(2, {
+            name: r.name,
+            docks: +r.numdocksavailable || 0,
+            coord: {
+              lat: +r.coordonnees_geo.lat,
+              lon: +r.coordonnees_geo.lon
+            }
+          });
       }
-    };
+    }, null, null, null, Promise);
   }
-  async function bikeSec(a, b, ebike) {
-    let sec = null;
-    try {
-      const js = await navJourneys({
-        id: pt(a)
-      }, {
-        id: pt(b)
-      }, "&first_section_mode[]=bike&last_section_mode[]=bike&direct_path=only&direct_path_mode[]=bike");
-      const j = js.find(x => x.steps.some(s => s.k === "bike") && !x.steps.some(s => s.k === "pt"));
-      if (j) sec = j.dur;
-    } catch (e) {}
-    if (sec == null) sec = Math.round(hav(a, b) * 1.3 / (15 / 3.6)); /* repli : 15 km/h */
-    return ebike ? Math.round(sec * 0.8) : sec; /* électrique : environ 20 % plus rapide */
+  function bikeSec(a, b, ebike) {
+    var sec, js, j, _t11;
+    return _regeneratorAsync(function (_context17) {
+      while (1) switch (_context17.p = _context17.n) {
+        case 0:
+          sec = null;
+          _context17.p = 1;
+          _context17.n = 2;
+          return _awaitAsyncGenerator(navJourneys({
+            id: pt(a)
+          }, {
+            id: pt(b)
+          }, "&first_section_mode[]=bike&last_section_mode[]=bike&direct_path=only&direct_path_mode[]=bike"));
+        case 2:
+          js = _context17.v;
+          j = js.find(x => x.steps.some(s => s.k === "bike") && !x.steps.some(s => s.k === "pt"));
+          if (j) sec = j.dur;
+          _context17.n = 4;
+          break;
+        case 3:
+          _context17.p = 3;
+          _t11 = _context17.v;
+        case 4:
+          if (sec == null) sec = Math.round(hav(a, b) * 1.3 / (15 / 3.6)); /* repli : 15 km/h */
+          return _context17.a(2, ebike ? Math.round(sec * 0.8) : sec);
+      }
+    }, null, null, [[1, 3]], Promise);
   }
-  async function routeBike(from, to) {
-    const st = (state.velib || []).filter(v => v && v.coord && v.ok !== false && v.mech + v.eb > 0).sort((a, b) => b.mech + b.eb - (a.mech + a.eb))[0];
-    if (!st) return {
-      none: "Aucun vélo disponible dans vos stations Vélib' pour le moment."
-    };
-    if (!from.coord || !to.coord) return null;
-    const drop = await dropStation(to.coord).catch(() => null);
-    const end = drop ? drop.coord : to.coord,
-      eb = st.eb > 0;
-    const w1 = walkSec(from.coord, st.coord),
-      b = await bikeSec(st.coord, end, eb),
-      w2 = drop ? walkSec(drop.coord, to.coord) : 0;
-    const t0 = Date.now(),
-      tBike = t0 + (w1 + 60) * 1000,
-      tW2 = tBike + b * 1000 + 60000,
-      arr = new Date(tW2 + w2 * 1000);
-    const steps = [{
-      k: "walk",
-      t: new Date(t0),
-      dur: w1,
-      to: "Vélib' " + st.name,
-      note: st.mech + st.eb + " vélo" + (st.mech + st.eb > 1 ? "s" : "") + " dispo" + (st.eb ? ", dont " + st.eb + " ⚡" : "")
-    }, {
-      k: "bike",
-      t: new Date(tBike),
-      dur: b,
-      to: drop ? "Vélib' " + drop.name : to.name,
-      note: drop ? drop.docks + " place" + (drop.docks > 1 ? "s" : "") + " libre" + (drop.docks > 1 ? "s" : "") + " pour déposer" : "Station de dépôt à repérer près de l'arrivée"
-    }];
-    if (drop && w2 >= 60) steps.push({
-      k: "walk",
-      t: new Date(tW2),
-      dur: w2,
-      to: to.name
-    });
-    return {
-      bike: true,
-      pickCoord: st.coord,
-      pickName: st.name,
-      dep: new Date(t0),
-      arr,
-      dur: Math.round((arr - t0) / 1000),
-      walk: w1 + w2,
-      transfers: 0,
-      steps,
-      info: "Vélo à prendre à <b>" + esc(st.name) + "</b>" + (eb ? " · électrique ⚡ conseillé" : " · mécanique")
-    };
+  function routeBike(from, to) {
+    var st, drop, end, eb, w1, b, w2, t0, tBike, tW2, arr, steps;
+    return _regeneratorAsync(function (_context18) {
+      while (1) switch (_context18.n) {
+        case 0:
+          st = (state.velib || []).filter(v => v && v.coord && v.ok !== false && v.mech + v.eb > 0).sort((a, b) => b.mech + b.eb - (a.mech + a.eb))[0];
+          if (st) {
+            _context18.n = 1;
+            break;
+          }
+          return _context18.a(2, {
+            none: "Aucun vélo disponible dans vos stations Vélib' pour le moment."
+          });
+        case 1:
+          if (!(!from.coord || !to.coord)) {
+            _context18.n = 2;
+            break;
+          }
+          return _context18.a(2, null);
+        case 2:
+          _context18.n = 3;
+          return _awaitAsyncGenerator(dropStation(to.coord).catch(() => null));
+        case 3:
+          drop = _context18.v;
+          end = drop ? drop.coord : to.coord, eb = st.eb > 0;
+          w1 = walkSec(from.coord, st.coord);
+          _context18.n = 4;
+          return _awaitAsyncGenerator(bikeSec(st.coord, end, eb));
+        case 4:
+          b = _context18.v;
+          w2 = drop ? walkSec(drop.coord, to.coord) : 0;
+          t0 = Date.now(), tBike = t0 + (w1 + 60) * 1000, tW2 = tBike + b * 1000 + 60000, arr = new Date(tW2 + w2 * 1000);
+          steps = [{
+            k: "walk",
+            t: new Date(t0),
+            dur: w1,
+            to: "Vélib' " + st.name,
+            note: st.mech + st.eb + " vélo" + (st.mech + st.eb > 1 ? "s" : "") + " dispo" + (st.eb ? ", dont " + st.eb + " ⚡" : "")
+          }, {
+            k: "bike",
+            t: new Date(tBike),
+            dur: b,
+            to: drop ? "Vélib' " + drop.name : to.name,
+            note: drop ? drop.docks + " place" + (drop.docks > 1 ? "s" : "") + " libre" + (drop.docks > 1 ? "s" : "") + " pour déposer" : "Station de dépôt à repérer près de l'arrivée"
+          }];
+          if (drop && w2 >= 60) steps.push({
+            k: "walk",
+            t: new Date(tW2),
+            dur: w2,
+            to: to.name
+          });
+          return _context18.a(2, {
+            bike: true,
+            pickCoord: st.coord,
+            pickName: st.name,
+            dep: new Date(t0),
+            arr,
+            dur: Math.round((arr - t0) / 1000),
+            walk: w1 + w2,
+            transfers: 0,
+            steps,
+            info: "Vélo à prendre à <b>" + esc(st.name) + "</b>" + (eb ? " · électrique ⚡ conseillé" : " · mécanique")
+          });
+      }
+    }, null, null, null, Promise);
   }
-  const mins = sec => Math.max(1, Math.round(sec / 60)) + " min";
-  const dtxt = sec => {
-    const m = Math.max(1, Math.round(sec / 60));
+  var mins = sec => Math.max(1, Math.round(sec / 60)) + " min";
+  var dtxt = sec => {
+    var m = Math.max(1, Math.round(sec / 60));
     return m < 60 ? m + "<small> min</small>" : Math.floor(m / 60) + "<small> h </small>" + String(m % 60).padStart(2, "0");
   };
   function stepIcon(s) {
@@ -5059,13 +5520,13 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     if (s.k === "wait") return "⏳";
     return RE_METRO.test(s.mode) ? "🚇" : /rer|train|transilien/.test(s.mode) ? "🚆" : /tram/.test(s.mode) ? "🚊" : "🚌";
   }
-  const badge2 = s => '<span class="lb2" style="background:' + (s.color || "var(--ai)") + ';color:' + (s.tcolor || "var(--card)") + '">' + esc(s.code) + '</span>';
+  var badge2 = s => '<span class="lb2" style="background:' + (s.color || "var(--ai)") + ';color:' + (s.tcolor || "var(--card)") + '">' + esc(s.code) + '</span>';
   function legsHTML(j) {
     return j.steps.filter(s => s.k !== "transfer" && s.k !== "wait").map(s => s.k === "pt" ? '<span>' + stepIcon(s) + ' ' + badge2(s) + '</span>' : '<span class="walk">' + stepIcon(s) + ' ' + mins(s.dur) + '</span>').join('<span class="sep">›</span>');
   }
   function stepsHTML(j) {
     return '<ol class="steps">' + j.steps.map(s => {
-      let main,
+      var main,
         sub = "";
       if (s.k === "pt") {
         main = stepIcon(s) + " " + badge2(s) + " vers " + esc(s.dir);
@@ -5092,8 +5553,8 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }
   /* VTC : QR code vers le lien officiel Uber, trajet pré-rempli. Scanné par l'invité, il s'ouvre sur SON compte. */
   function uberLink(name, from, to) {
-    const q = ["action=setPickup"];
-    const add = (k, v) => q.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+    var q = ["action=setPickup"];
+    var add = (k, v) => q.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
     if (from && from.coord) {
       add("pickup[latitude]", from.coord.lat);
       add("pickup[longitude]", from.coord.lon);
@@ -5110,7 +5571,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   function qrSVG(text) {
     try {
       if (typeof qrcode !== "function") return null;
-      const q = qrcode(0, "M");
+      var q = qrcode(0, "M");
       q.addData(text);
       q.make();
       return q.createSvgTag({
@@ -5123,9 +5584,9 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     }
   }
   function vtcHTML(name, from, to) {
-    const url = uberLink(name, from, to),
+    var url = uberLink(name, from, to),
       svg = qrSVG(url);
-    const km = from && from.coord && to && to.coord ? hav(from.coord, to.coord) * 1.3 / 1000 : null;
+    var km = from && from.coord && to && to.coord ? hav(from.coord, to.coord) * 1.3 / 1000 : null;
     return '<div class="rc vtc">' + (svg ? '<div class="qr" role="img" aria-label="QR code Uber vers ' + esc(name) + '">' + svg + '</div>' : '') + '<div class="vt"><div class="rk"><span>🚕 VTC · Uber</span></div><h3>Scannez avec votre téléphone</h3>' + '<p>Uber s\'ouvre <b>sur votre propre compte</b>, avec le départ d\'ici et l\'arrivée à <b>' + esc(name) + '</b> déjà remplis. Le prix et l\'attente s\'affichent dans l\'appli avant de commander.</p>' + (km ? '<p>Environ ' + km.toFixed(1).replace(".", ",") + ' km par la route.</p>' : '') + (svg ? '' : '<p>QR code indisponible hors connexion.</p>') + '</div></div>';
   }
   function renderRoutes(name, R, from, to, demo) {
@@ -5135,21 +5596,21 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       from,
       to
     };
-    const cand = [["metro", R.metro], ["rer", R.rer], ["bike", R.bike]].filter(x => x[1] && x[1].arr);
-    const fastest = cand.length ? cand.reduce((a, b) => b[1].arr < a[1].arr ? b : a)[0] : null;
-    const card = (key, label, ic, j) => {
+    var cand = [["metro", R.metro], ["rer", R.rer], ["bike", R.bike]].filter(x => x[1] && x[1].arr);
+    var fastest = cand.length ? cand.reduce((a, b) => b[1].arr < a[1].arr ? b : a)[0] : null;
+    var card = (key, label, ic, j) => {
       if (!j || j.none) return '<div class="rc"><div class="rk"><span>' + ic + ' ' + label + '</span></div><span class="none">' + esc(j && j.none ? j.none : "Aucun trajet trouvé pour le moment.") + '</span></div>';
-      const lm = Math.round((j.dep - Date.now()) / 60000);
-      const other = key === "metro" && !hasM(j, RE_METRO) ? '<span class="tag">sans métro</span>' : key === "rer" && !hasM(j, RE_RER) ? '<span class="tag">sans RER</span>' : "";
+      var lm = Math.round((j.dep - Date.now()) / 60000);
+      var other = key === "metro" && !hasM(j, RE_METRO) ? '<span class="tag">sans métro</span>' : key === "rer" && !hasM(j, RE_RER) ? '<span class="tag">sans RER</span>' : "";
       return '<div class="rc' + (fastest === key ? ' win' : '') + '" data-pick="' + key + '"><div class="rk"><span>' + ic + ' ' + label + '</span>' + (fastest === key ? '<span class="fast">Le plus rapide</span>' : other) + '</div>' + '<div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b></div>' + '<div class="legs">' + legsHTML(j) + '</div>' + (j.info ? '<div class="rt">' + j.info + '</div>' : '') + '<div class="rt">' + (j.bike ? '' : (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'Sans correspondance') + ' · ') + mins(j.walk) + ' à pied</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="' + key + '">📱 Emporter sur mon téléphone</button></div>';
     };
-    const origin = demo ? "Depuis la position de la tablette" : originSrc === "geo" ? "📍 Depuis la position de la tablette" : "Depuis l'adresse des réglages";
+    var origin = demo ? "Depuis la position de la tablette" : originSrc === "geo" ? "📍 Depuis la position de la tablette" : "Depuis l'adresse des réglages";
     routeEl.innerHTML = routeHead(name, (demo ? '<span class="tag">Exemple · ajoutez votre clé dans ⚙︎</span> ' : '') + esc(origin) + ' · départ maintenant') + '<div class="routes">' + card("metro", "Métro", "🚇", R.metro) + card("rer", "RER", "🚆", R.rer) + card("bike", "Vélib'", "🚲", R.bike) + vtcHTML(name, from, to) + '</div>';
   }
   function demoRoutes() {
-    const n = Date.now(),
+    var n = Date.now(),
       at = m => new Date(n + m * 60000);
-    const S = (k, o) => Object.assign({
+    var S = (k, o) => Object.assign({
       k
     }, o);
     return {
@@ -5247,37 +5708,101 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       }
     };
   }
-  async function planRoute() {
-    const q = qIn.value.trim();
-    if (!q) return;
-    qIn.blur();
-    const my = ++routeSeq;
-    live.hidden = true;
-    routeEl.hidden = false;
-    routeEl.innerHTML = routeHead(q, "Calcul des itinéraires…") + '<div class="routes"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
-    armRouteIdle();
-    if (!cfg.prim) {
-      renderRoutes(q, demoRoutes(), null, null, true);
-      return;
-    }
-    try {
-      const to = chosen || (await searchPlaces(q))[0];
-      if (!to) throw new Error("Adresse introuvable. Ajoutez la ville, par exemple « 10 rue de Rivoli, Paris ».");
-      const from = await homePlace();
-      if (my !== routeSeq) return;
-      const [m, r, c] = await Promise.all([routeMetro(from, to).catch(() => null), routeRer(from, to).catch(() => null), routeBike(from, to).catch(() => null)]);
-      if (my !== routeSeq) return;
-      if (!m && !r && !(c && c.arr)) throw new Error("Aucun itinéraire trouvé pour le moment. Réessayez dans un instant.");
-      renderRoutes(to.name, {
-        metro: m,
-        rer: r,
-        bike: c
-      }, from, to, false);
-    } catch (e) {
-      if (my !== routeSeq) return;
-      const msg = e && e.message && !/HTTP|abort|fetch/i.test(e.message) ? e.message : "Le calcul n'a pas abouti (" + errText(e) + "). Réessayez dans un instant.";
-      routeEl.innerHTML = routeHead(q, "") + '<div class="rc"><span class="none">' + esc(msg) + '</span></div>';
-    }
+  function planRoute() {
+    var q, my, _to, from, _await$Promise$all, _await$Promise$all2, m, r, c, msg, _t12, _t13;
+    return _regeneratorAsync(function (_context19) {
+      while (1) switch (_context19.p = _context19.n) {
+        case 0:
+          q = qIn.value.trim();
+          if (q) {
+            _context19.n = 1;
+            break;
+          }
+          return _context19.a(2);
+        case 1:
+          qIn.blur();
+          my = ++routeSeq;
+          live.hidden = true;
+          routeEl.hidden = false;
+          routeEl.innerHTML = routeHead(q, "Calcul des itinéraires…") + '<div class="routes"><div class="skel"></div><div class="skel"></div><div class="skel"></div></div>';
+          armRouteIdle();
+          if (cfg.prim) {
+            _context19.n = 2;
+            break;
+          }
+          renderRoutes(q, demoRoutes(), null, null, true);
+          return _context19.a(2);
+        case 2:
+          _context19.p = 2;
+          _t12 = chosen;
+          if (_t12) {
+            _context19.n = 4;
+            break;
+          }
+          _context19.n = 3;
+          return _awaitAsyncGenerator(searchPlaces(q));
+        case 3:
+          _t12 = _context19.v[0];
+        case 4:
+          _to = _t12;
+          if (_to) {
+            _context19.n = 5;
+            break;
+          }
+          throw new Error("Adresse introuvable. Ajoutez la ville, par exemple « 10 rue de Rivoli, Paris ».");
+        case 5:
+          _context19.n = 6;
+          return _awaitAsyncGenerator(homePlace());
+        case 6:
+          from = _context19.v;
+          if (!(my !== routeSeq)) {
+            _context19.n = 7;
+            break;
+          }
+          return _context19.a(2);
+        case 7:
+          _context19.n = 8;
+          return _awaitAsyncGenerator(Promise.all([routeMetro(from, _to).catch(() => null), routeRer(from, _to).catch(() => null), routeBike(from, _to).catch(() => null)]));
+        case 8:
+          _await$Promise$all = _context19.v;
+          _await$Promise$all2 = _slicedToArray(_await$Promise$all, 3);
+          m = _await$Promise$all2[0];
+          r = _await$Promise$all2[1];
+          c = _await$Promise$all2[2];
+          if (!(my !== routeSeq)) {
+            _context19.n = 9;
+            break;
+          }
+          return _context19.a(2);
+        case 9:
+          if (!(!m && !r && !(c && c.arr))) {
+            _context19.n = 10;
+            break;
+          }
+          throw new Error("Aucun itinéraire trouvé pour le moment. Réessayez dans un instant.");
+        case 10:
+          renderRoutes(_to.name, {
+            metro: m,
+            rer: r,
+            bike: c
+          }, from, _to, false);
+          _context19.n = 13;
+          break;
+        case 11:
+          _context19.p = 11;
+          _t13 = _context19.v;
+          if (!(my !== routeSeq)) {
+            _context19.n = 12;
+            break;
+          }
+          return _context19.a(2);
+        case 12:
+          msg = _t13 && _t13.message && !/HTTP|abort|fetch/i.test(_t13.message) ? _t13.message : "Le calcul n'a pas abouti (" + errText(_t13) + "). Réessayez dans un instant.";
+          routeEl.innerHTML = routeHead(q, "") + '<div class="rc"><span class="none">' + esc(msg) + '</span></div>';
+        case 13:
+          return _context19.a(2);
+      }
+    }, null, null, [[2, 11]], Promise);
   }
   function closeRoute() {
     closeTake();
@@ -5294,18 +5819,18 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }
   routeEl.addEventListener("click", e => {
     if (e.target.closest("[data-back]")) return closeRoute();
-    const c = e.target.closest("[data-take]") || e.target.closest(".rc[data-pick]");
+    var c = e.target.closest("[data-take]") || e.target.closest(".rc[data-pick]");
     if (c) openTake(c.dataset.take || c.dataset.pick);
   });
   /* Emporter l'itinéraire : deux QR codes, Plans (iPhone) et Google Maps (Android) */
-  let lastRoute = null;
-  const ll = c => c.lat + "," + c.lon;
+  var lastRoute = null;
+  var ll = c => c.lat + "," + c.lon;
   function mapsLinks(kind) {
-    const L = lastRoute,
+    var L = lastRoute,
       j = L.R[kind],
       bike = kind === "bike";
-    const o = bike ? j && j.pickCoord : L.from && L.from.coord;
-    const dest = L.to && L.to.coord ? ll(L.to.coord) : L.name;
+    var o = bike ? j && j.pickCoord : L.from && L.from.coord;
+    var dest = L.to && L.to.coord ? ll(L.to.coord) : L.name;
     return {
       g: "https://www.google.com/maps/dir/?api=1" + (o ? "&origin=" + ll(o) : "") + "&destination=" + encodeURIComponent(dest) + "&travelmode=" + (bike ? "bicycling" : "transit"),
       a: "https://maps.apple.com/directions?" + (o ? "source=" + ll(o) + "&" : "") + "destination=" + encodeURIComponent(dest) + "&mode=" + (bike ? "cycling" : "transit")
@@ -5313,23 +5838,23 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }
   function openTake(kind) {
     if (!lastRoute || !lastRoute.R[kind] || lastRoute.R[kind].none) return;
-    const j = lastRoute.R[kind],
+    var j = lastRoute.R[kind],
       L = mapsLinks(kind);
-    const lab = {
+    var lab = {
       metro: "🚇 Métro",
       rer: "🚆 RER",
       bike: "🚲 Vélib'"
     }[kind];
     $("#tkKind").textContent = lab + " · " + Math.max(1, Math.round(j.dur / 60)) + " min";
     $("#tkTitle").textContent = "Vers " + lastRoute.name;
-    const fill = (id, url) => {
-      const svg = qrSVG(url);
+    var fill = (id, url) => {
+      var svg = qrSVG(url);
       $(id).innerHTML = svg || '<span class="tkn">QR code indisponible hors connexion.</span>';
     };
     fill("#qrA", L.a);
     fill("#qrG", L.g);
     $("#tkNote").textContent = kind === "bike" ? "L'itinéraire part de la station Vélib' " + (j.pickName || "choisie") + " : rejoignez-la à pied (" + Math.max(1, Math.round(j.steps[0].dur / 60)) + " min), puis suivez le guidage à vélo." : "Votre appli recalcule le trajet en direct en transports en commun. Elle peut proposer une variante proche de celle affichée ici.";
-    const d = $("#take");
+    var d = $("#take");
     try {
       d.showModal();
     } catch (e) {
@@ -5338,7 +5863,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     armRouteIdle();
   }
   function closeTake() {
-    const d = $("#take");
+    var d = $("#take");
     if (d.open) {
       try {
         d.close();
@@ -5368,7 +5893,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
 
   /* ---------- Plantes · guide d'entretien, exposition sud-ouest ---------- */
-  const PLANTS = [{
+  var PLANTS = [{
     id: "pin",
     ic: "🌲",
     name: "Pin noir du Japon",
@@ -5460,7 +5985,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     min: 40
   }];
   /* Sans capteur : intérieur ≥ 19 °C, air sec (DPE B). Sensibilité au soleil de l'après-midi selon la distance à la fenêtre sud-ouest. */
-  const SUN = {
+  var SUN = {
     pin: .3,
     amaryllis: .6,
     monstera: .3,
@@ -5476,22 +6001,22 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     if (p.id === "areca") p.mist = 1;
     if (p.id === "anthurium") p.mist = 2;
   });
-  const pad2 = n => String(n).padStart(2, "0");
-  const dkey = t => {
-    const d = new Date(t);
+  var pad2 = n => String(n).padStart(2, "0");
+  var dkey = t => {
+    var d = new Date(t);
     return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
   };
   /* Chaque jour consomme 1/intervalle de la réserve d'eau, davantage si le soleil de l'après-midi (13 h – 20 h) tape sur la façade. */
   function sunPlan(p, c, last) {
-    const rate = t => {
-      const h = wx && wx.days ? wx.days[dkey(t)] : null;
+    var rate = t => {
+      var h = wx && wx.days ? wx.days[dkey(t)] : null;
       return (1 + (p.sun || 0) * Math.min(1.5, (h || 0) / 4)) / c.every;
     };
-    const day = d => sod(last) + d * DAY + 12 * 3600000,
+    var day = d => sod(last) + d * DAY + 12 * 3600000,
       n0 = dAgo(last);
-    let used = 0,
+    var used = 0,
       cross = 0;
-    for (let d = 1; d <= n0; d++) {
+    for (var d = 1; d <= n0; d++) {
       used += rate(day(d));
       if (!cross && used >= 0.999) cross = d;
     }
@@ -5499,8 +6024,8 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       left: cross - n0,
       adv: Math.max(0, c.every - cross)
     };
-    let n = 0;
-    const today = sod(Date.now());
+    var n = 0;
+    var today = sod(Date.now());
     while (used < 0.999 && n < 60) {
       n++;
       used += rate(today + n * DAY + 12 * 3600000);
@@ -5511,7 +6036,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     };
   }
   /* Saisons : multiplicateur du rythme d'hiver et conseils propres à chaque plante */
-  const SE = {
+  var SE = {
     w: {
       ic: "❄️",
       name: "Hiver",
@@ -5537,11 +6062,11 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       adj: "d'automne"
     }
   };
-  const seasonNow = () => {
-    const m = new Date().getMonth();
+  var seasonNow = () => {
+    var m = new Date().getMonth();
     return m === 11 || m < 2 ? "w" : m < 5 ? "sp" : m < 8 ? "su" : "au";
   };
-  const CARE = {
+  var CARE = {
     pin: {
       bloom: "Pas de fleurs (conifère)",
       w: {
@@ -5729,13 +6254,13 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       }
     }
   };
-  const PH_ORDER = ["pre", "bloom", "leaf", "rest"];
+  var PH_ORDER = ["pre", "bloom", "leaf", "rest"];
   function plPhase(p) {
     if (p.id !== "amaryllis") return null;
-    const u = pu(p.id);
-    let k = u.phase;
+    var u = pu(p.id);
+    var k = u.phase;
     if (!CARE.amaryllis.ph[k]) {
-      const m = new Date().getMonth();
+      var m = new Date().getMonth();
       k = m === 11 || m <= 2 ? "bloom" : m <= 7 ? "leaf" : m <= 9 ? "rest" : "pre";
     }
     return Object.assign({
@@ -5743,39 +6268,39 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       auto: !u.phase
     }, CARE.amaryllis.ph[k]);
   }
-  let plOpen = new Set();
+  var plOpen = new Set();
   function seasonHTML(p) {
-    const C = CARE[p.id];
+    var C = CARE[p.id];
     if (!C) return '';
-    const se = seasonNow(),
+    var se = seasonNow(),
       ph = plPhase(p);
-    const items = ph ? PH_ORDER.map(k => {
-      const x = C.ph[k];
+    var items = ph ? PH_ORDER.map(k => {
+      var x = C.ph[k];
       return [x.ic + ' ' + x.name + ' · ' + x.months, x.t, k === ph.k];
     }) : ["w", "sp", "su", "au"].map(k => [SE[k].ic + ' ' + SE[k].name + ' · ' + SE[k].months, C[k].t, k === se]);
-    const cur = items.find(i => i[2]);
-    const sel = ph ? '<select data-pl="phase" data-id="' + p.id + '" aria-label="Phase de l\'amaryllis"><option value=""' + (ph.auto ? ' selected' : '') + '>Phase : automatique (selon le mois)</option>' + PH_ORDER.map(k => '<option value="' + k + '"' + (!ph.auto && ph.k === k ? ' selected' : '') + '>' + C.ph[k].ic + ' ' + esc(C.ph[k].name) + '</option>').join("") + '</select>' : '';
+    var cur = items.find(i => i[2]);
+    var sel = ph ? '<select data-pl="phase" data-id="' + p.id + '" aria-label="Phase de l\'amaryllis"><option value=""' + (ph.auto ? ' selected' : '') + '>Phase : automatique (selon le mois)</option>' + PH_ORDER.map(k => '<option value="' + k + '"' + (!ph.auto && ph.k === k ? ' selected' : '') + '>' + C.ph[k].ic + ' ' + esc(C.ph[k].name) + '</option>').join("") + '</select>' : '';
     return '<div class="season"><div class="sh"><b>' + esc(cur[0]) + '</b><span class="tag">🌸 ' + esc(C.bloom) + '</span></div><p>' + esc(cur[1]) + '</p>' + sel + '<details data-id="' + p.id + '"' + (plOpen.has(p.id) ? ' open' : '') + '><summary>Le reste de l\'année</summary><ul>' + items.filter(i => !i[2]).map(i => '<li><b>' + esc(i[0]) + '</b> — ' + esc(i[1]) + '</li>').join("") + '</ul></details></div>';
   }
-  const DAY = 86400000,
+  var DAY = 86400000,
     sod = t => {
-      const d = new Date(t);
+      var d = new Date(t);
       d.setHours(0, 0, 0, 0);
       return d.getTime();
     };
-  let plUser = store.get("plants", {}),
+  var plUser = store.get("plants", {}),
     plSensors = {},
     plMoist = [],
     plErr = null;
-  const pu = id => plUser[id] || (plUser[id] = {});
-  const plSave = () => store.set("plants", plUser);
+  var pu = id => plUser[id] || (plUser[id] = {});
+  var plSave = () => store.set("plants", plUser);
   function plCfg(p) {
-    const u = pu(p.id),
+    var u = pu(p.id),
       base = +u.every > 0 ? +u.every : p.every,
       ph = plPhase(p),
       se = seasonNow(),
       C = CARE[p.id];
-    const every = ph ? ph.rest ? 999 : Math.max(1, Math.round(ph.every * base / p.every)) : Math.max(1, Math.round(base * (C && C[se] ? C[se].m : 1)));
+    var every = ph ? ph.rest ? 999 : Math.max(1, Math.round(ph.every * base / p.every)) : Math.max(1, Math.round(base * (C && C[se] ? C[se].m : 1)));
     return {
       every,
       rest: !!(ph && ph.rest),
@@ -5785,21 +6310,21 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       entity: String(u.entity || "").trim()
     };
   }
-  const dAgo = t => Math.round((sod(Date.now()) - sod(t)) / DAY);
+  var dAgo = t => Math.round((sod(Date.now()) - sod(t)) / DAY);
   function relDay(t) {
-    const d = dAgo(t);
+    var d = dAgo(t);
     return d <= 0 ? "aujourd'hui" : d === 1 ? "hier" : d === 2 ? "avant-hier" : "il y a " + d + " j";
   }
   function sinceTxt(t) {
-    const m = Math.round((Date.now() - t) / 60000);
+    var m = Math.round((Date.now() - t) / 60000);
     return m < 1 ? "à l'instant" : m < 60 ? "il y a " + m + " min" : m < 1440 ? "il y a " + Math.round(m / 60) + " h" : "il y a " + Math.round(m / 1440) + " j";
   }
   function plStatus(p) {
-    const c = plCfg(p),
+    var c = plCfg(p),
       u = pu(p.id),
       s = c.entity ? plSensors[c.entity] : null;
-    const live = !!(s && isFinite(s.v) && Date.now() - s.at < 36 * 3600000);
-    let lv,
+    var live = !!(s && isFinite(s.v) && Date.now() - s.at < 36 * 3600000);
+    var lv,
       lab,
       adv = 0;
     if (c.rest) {
@@ -5809,7 +6334,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       lv = s.v < c.min ? "due" : s.v < c.min + 8 ? "soon" : "ok";
       lab = lv === "due" ? "À arroser" : lv === "soon" ? "Bientôt" : "Bien hydratée";
     } else if (u.lastWater) {
-      const sp = sunPlan(p, c, u.lastWater),
+      var sp = sunPlan(p, c, u.lastWater),
         d = sp.left;
       adv = sp.adv;
       lv = d <= 0 ? "due" : d === 1 ? "soon" : "ok";
@@ -5818,7 +6343,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       lv = "unknown";
       lab = "À suivre";
     }
-    const mist = c.mist > 0 && (!u.lastMist || dAgo(u.lastMist) >= c.mist);
+    var mist = c.mist > 0 && (!u.lastMist || dAgo(u.lastMist) >= c.mist);
     return {
       c,
       u,
@@ -5832,22 +6357,22 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     };
   }
   function plCard(p, st) {
-    const c = st.c,
+    var c = st.c,
       u = st.u;
-    let mid;
+    var mid;
     if (c.rest) {
       mid = '<div class="sub">Pas d\'arrosage pendant le repos : les rappels reprendront avec la phase suivante.</div>';
     } else if (st.live) {
-      const v = Math.max(0, Math.min(100, st.s.v));
+      var v = Math.max(0, Math.min(100, st.s.v));
       mid = '<div class="big">' + Math.round(st.s.v) + '<small>% d\'humidité</small></div><div class="gauge" aria-hidden="true"><i style="width:' + v + '%"></i><b style="left:' + c.min + '%"></b></div>' + '<div class="sub">Seuil ' + c.min + ' % · mesuré ' + sinceTxt(st.s.at) + (u.lastWater ? ' · arrosée ' + relDay(u.lastWater) : '') + '</div>';
     } else if (u.lastWater) {
       mid = '<div class="sub">Arrosée <b>' + relDay(u.lastWater) + '</b> · rythme ' + c.rlab + ' : tous les ' + c.every + ' j' + (st.adv ? ' · <span class="sunadj">☀️ avancé de ' + st.adv + ' j par le soleil</span>' : '') + (st.mute ? ' · <span class="warn">capteur muet</span>' : '') + '</div>';
     } else mid = '<div class="sub">Indiquez le dernier arrosage ci-dessous pour lancer les rappels.' + (st.mute ? ' <span class="warn">Capteur muet.</span>' : '') + '</div>';
-    const today = u.lastWater && dAgo(u.lastWater) === 0,
+    var today = u.lastWater && dAgo(u.lastWater) === 0,
       mistToday = u.lastMist && dAgo(u.lastMist) === 0;
     return '<article class="pl ' + st.lv + '"><div class="plh"><span class="plic" aria-hidden="true">' + p.ic + '</span><div><h3>' + esc(p.name) + '</h3><span class="lat">' + esc(p.sub) + '</span></div><span class="pls ' + st.lv + '">' + esc(st.lab) + '</span></div>' + mid + (st.mist ? '<div class="sub"><span class="tag">💨 À brumiser aujourd\'hui</span></div>' : '') + seasonHTML(p) + '<p class="plinfo"><span>💧 ' + esc(p.how) + '</span><span>📍 ' + esc(p.spot) + '</span></p>' + '<div class="placts"><button type="button" class="' + (today ? 'done' : st.lv === "due" ? 'pri' : '') + '" data-pl="water" data-id="' + p.id + '">' + (today ? '✓ Arrosée' : '💧 Arrosée') + '</button>' + (c.mist > 0 ? '<button type="button" class="' + (mistToday ? 'done' : st.mist ? 'pri' : '') + '" data-pl="mist" data-id="' + p.id + '">' + (mistToday ? '✓ Brumisée' : '💨 Brumisée') + '</button>' : '') + '<select data-pl="when" data-id="' + p.id + '" aria-label="Date du dernier arrosage"><option value="">Arrosée un autre jour…</option><option value="1">hier</option><option value="2">avant-hier</option><option value="3">il y a 3 jours</option><option value="5">il y a 5 jours</option><option value="7">il y a une semaine</option></select></div></article>';
   }
-  const LV = {
+  var LV = {
     due: 0,
     soon: 1,
     unknown: 2,
@@ -5855,84 +6380,114 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     rest: 4
   };
   function plSaucers() {
-    const now = Date.now(),
+    var now = Date.now(),
       s = store.get("saucers", []).filter(x => now - x.at < 3 * 3600000);
     store.set("saucers", s);
     return s;
   }
   function plBadge() {
-    const n = PLANTS.filter(p => plStatus(p).lv === "due").length,
+    var n = PLANTS.filter(p => plStatus(p).lv === "due").length,
       b = $("#plBadge");
     b.textContent = n;
     b.hidden = !n;
   }
   function renderPlants() {
-    const el = $("#p-plants");
+    var el = $("#p-plants");
     if (!el) return;
-    const list = PLANTS.map(p => ({
+    var list = PLANTS.map(p => ({
       p,
       st: plStatus(p)
     })).sort((a, b) => LV[a.st.lv] - LV[b.st.lv]);
-    const nDue = list.filter(x => x.st.lv === "due").length,
+    var nDue = list.filter(x => x.st.lv === "due").length,
       nMist = list.filter(x => x.st.mist).length,
       nUnk = list.filter(x => x.st.lv === "unknown").length,
       nLive = list.filter(x => x.st.live).length;
-    const bits = [nDue ? '<b>' + nDue + ' à arroser</b>' : 'Personne n\'a soif ✨'];
+    var bits = [nDue ? '<b>' + nDue + ' à arroser</b>' : 'Personne n\'a soif ✨'];
     if (nMist) bits.push(nMist + ' à brumiser');
     if (nUnk) bits.push(nUnk + ' à suivre');
-    const now = Date.now(),
+    var now = Date.now(),
       sc = plSaucers(),
       ready = sc.filter(x => x.at <= now),
       wait = sc.filter(x => x.at > now),
       names = a => esc([...new Set(a.map(x => x.n))].join(", "));
-    let saucer = '';
+    var saucer = '';
     if (ready.length) saucer = '<div class="saucer"><span>🫙 Videz la soucoupe : <b>' + names(ready) + '</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';else if (wait.length) saucer = '<div class="saucer"><span>🫙 Soucoupe à vider dans ' + Math.ceil((Math.min(...wait.map(x => x.at)) - now) / 60000) + ' min : ' + names(wait) + '</span></div>';
-    const mode = !haReady() ? '<span class="tag">☀️ Rythme ajusté au soleil du jour</span><span>Intérieur estimé : 19 °C minimum, air sec.</span>' : plErr ? '<span class="tag late">Home Assistant ne répond pas · rappels au calendrier en attendant</span>' : '<span class="tag">🔌 ' + nLive + ' capteur' + (nLive > 1 ? 's' : '') + ' en direct</span>';
+    var mode = !haReady() ? '<span class="tag">☀️ Rythme ajusté au soleil du jour</span><span>Intérieur estimé : 19 °C minimum, air sec.</span>' : plErr ? '<span class="tag late">Home Assistant ne répond pas · rappels au calendrier en attendant</span>' : '<span class="tag">🔌 ' + nLive + ' capteur' + (nLive > 1 ? 's' : '') + ' en direct</span>';
     el.innerHTML = '<div class="leave"><div><h2>Plantes 🪴</h2><p>' + bits.join(' · ') + '</p></div><button class="go" type="button" data-pl="settings">Réglages des rappels</button></div>' + saucer + '<div class="plgrid">' + list.map(x => plCard(x.p, x.st)).join("") + '</div>' + '<div class="hanote">' + mode + '<span>Eau à température ambiante, filtrée ou reposée 24 h.</span></div>';
     plBadge();
   }
-  const plBusy = () => {
-    const a = document.activeElement;
+  var plBusy = () => {
+    var a = document.activeElement;
     return !!(a && a.closest && a.closest("#p-plants") && a.tagName === "SELECT");
   };
-  async function loadPlants() {
-    await loadWeather();
-    if (haReady()) {
-      try {
-        const r = await fetch(haBase() + "/api/states", {
-          headers: {
-            Authorization: "Bearer " + cfg.hatok
+  function loadPlants() {
+    var r, all, map, _t14;
+    return _regeneratorAsync(function (_context20) {
+      while (1) switch (_context20.p = _context20.n) {
+        case 0:
+          _context20.n = 1;
+          return _awaitAsyncGenerator(loadWeather());
+        case 1:
+          if (!haReady()) {
+            _context20.n = 8;
+            break;
           }
-        });
-        if (!r.ok) throw new Error("HTTP " + r.status);
-        const all = await r.json(),
+          _context20.p = 2;
+          _context20.n = 3;
+          return _awaitAsyncGenerator(fetch(haBase() + "/api/states", {
+            headers: {
+              Authorization: "Bearer " + cfg.hatok
+            }
+          }));
+        case 3:
+          r = _context20.v;
+          if (r.ok) {
+            _context20.n = 4;
+            break;
+          }
+          throw new Error("HTTP " + r.status);
+        case 4:
+          _context20.n = 5;
+          return _awaitAsyncGenerator(r.json());
+        case 5:
+          all = _context20.v;
           map = {};
-        all.forEach(e => {
-          map[e.entity_id] = {
-            v: parseFloat(e.state),
-            at: Date.parse(e.last_reported || e.last_updated || e.last_changed) || 0
-          };
-        });
-        plSensors = map;
-        plMoist = all.filter(e => e.entity_id.startsWith("sensor.") && ((e.attributes || {}).device_class === "moisture" || /soil|_sol|moisture/i.test(e.entity_id))).map(e => ({
-          id: e.entity_id,
-          name: (e.attributes || {}).friendly_name || e.entity_id
-        }));
-        plErr = null;
-      } catch (e) {
-        plErr = e;
+          all.forEach(e => {
+            map[e.entity_id] = {
+              v: parseFloat(e.state),
+              at: Date.parse(e.last_reported || e.last_updated || e.last_changed) || 0
+            };
+          });
+          plSensors = map;
+          plMoist = all.filter(e => e.entity_id.startsWith("sensor.") && ((e.attributes || {}).device_class === "moisture" || /soil|_sol|moisture/i.test(e.entity_id))).map(e => ({
+            id: e.entity_id,
+            name: (e.attributes || {}).friendly_name || e.entity_id
+          }));
+          plErr = null;
+          _context20.n = 7;
+          break;
+        case 6:
+          _context20.p = 6;
+          _t14 = _context20.v;
+          plErr = _t14;
+        case 7:
+          _context20.n = 9;
+          break;
+        case 8:
+          plSensors = {};
+          plMoist = [];
+          plErr = null;
+        case 9:
+          if (plBusy()) plBadge();else renderPlants();
+        case 10:
+          return _context20.a(2);
       }
-    } else {
-      plSensors = {};
-      plMoist = [];
-      plErr = null;
-    }
-    if (plBusy()) plBadge();else renderPlants();
+    }, null, null, [[2, 6]], Promise);
   }
   $("#p-plants").addEventListener("click", ev => {
-    const b = ev.target.closest("button[data-pl]");
+    var b = ev.target.closest("button[data-pl]");
     if (!b) return;
-    const a = b.dataset.pl,
+    var a = b.dataset.pl,
       p = PLANTS.find(x => x.id === b.dataset.id);
     if (a === "settings") return openPlSet();
     if (a === "saucer") {
@@ -5941,11 +6496,11 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       return;
     }
     if (!p) return;
-    const u = pu(p.id);
+    var u = pu(p.id);
     if (a === "water") {
       u.lastWater = Date.now();
       plSave();
-      const s = plSaucers();
+      var s = plSaucers();
       s.push({
         n: p.name,
         at: Date.now() + 15 * 60000
@@ -5961,9 +6516,9 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     renderPlants();
   });
   $("#p-plants").addEventListener("change", ev => {
-    const s = ev.target.closest('select[data-pl="when"]');
+    var s = ev.target.closest('select[data-pl="when"]');
     if (!s || !s.value) return;
-    const p = PLANTS.find(x => x.id === s.dataset.id),
+    var p = PLANTS.find(x => x.id === s.dataset.id),
       u = pu(p.id);
     u.lastWater = sod(Date.now()) - +s.value * DAY + 12 * 3600000;
     plSave();
@@ -5972,31 +6527,31 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     renderPlants();
   });
   $("#p-plants").addEventListener("change", ev => {
-    const s = ev.target.closest('select[data-pl="phase"]');
+    var s = ev.target.closest('select[data-pl="phase"]');
     if (!s) return;
-    const u = pu(s.dataset.id);
+    var u = pu(s.dataset.id);
     if (s.value) u.phase = s.value;else delete u.phase;
     plSave();
-    const ph = plPhase(PLANTS.find(p => p.id === s.dataset.id));
+    var ph = plPhase(PLANTS.find(p => p.id === s.dataset.id));
     toast("Amaryllis : phase « " + ph.name + " »" + (ph.auto ? " (automatique)" : ""));
     s.blur();
     renderPlants();
   });
   $("#p-plants").addEventListener("toggle", e => {
-    const d = e.target;
+    var d = e.target;
     if (d && d.tagName === "DETAILS" && d.dataset.id) {
       if (d.open) plOpen.add(d.dataset.id);else plOpen.delete(d.dataset.id);
     }
   }, true);
   /* Réglages des plantes */
-  const plDlg = $("#plDlg");
+  var plDlg = $("#plDlg");
   function openPlSet() {
-    const n = plMoist.length;
+    var n = plMoist.length;
     $("#plHaState").innerHTML = !haReady() ? "Sans capteur : chaque plante garde son rythme classique, avancé automatiquement les jours où le soleil de l'après-midi tape sur la façade sud-ouest (météo du jour, actualisée toutes les heures). Intérieur estimé : 19 °C minimum, air sec." : plErr ? "Home Assistant ne répond pas (" + esc(errText(plErr)) + "). Vérifiez l'adresse en https et l'autorisation plus bas." : "Home Assistant relié ✓ · " + n + " capteur" + (n > 1 ? "s" : "") + " d'humidité du sol trouvé" + (n > 1 ? "s" : "") + ". Touchez un champ « Capteur » pour les voir.";
     $("#plEnt").innerHTML = plMoist.map(e => '<option value="' + esc(e.id) + '">' + esc(e.name) + '</option>').join("");
     $("#plRows").innerHTML = PLANTS.map(p => {
-      const u = pu(p.id);
-      const num = (k, lab, mn, mx) => '<label><span>' + lab + '</span><input data-k="' + k + '" type="number" min="' + mn + '" max="' + mx + '" inputmode="numeric" value="' + (u[k] != null ? esc(u[k]) : "") + '" placeholder="' + p[k] + '"></label>';
+      var u = pu(p.id);
+      var num = (k, lab, mn, mx) => '<label><span>' + lab + '</span><input data-k="' + k + '" type="number" min="' + mn + '" max="' + mx + '" inputmode="numeric" value="' + (u[k] != null ? esc(u[k]) : "") + '" placeholder="' + p[k] + '"></label>';
       return '<div class="plrow" data-id="' + p.id + '"><div class="pn">' + p.ic + ' ' + esc(p.name) + '</div>' + '<label class="ent"><span>Capteur</span><input data-k="entity" list="plEnt" value="' + esc(u.entity || "") + '" placeholder="sensor.…" autocomplete="off" spellcheck="false"></label>' + num("min", "Seuil %", 5, 90) + num("every", "Arroser (j)", 1, 30) + num("mist", "Brume (j)", 0, 30) + '</div>';
     }).join("");
     if (!haReady()) document.querySelectorAll('#plRows .ent,#plRows [data-k="min"]').forEach(i => {
@@ -6005,7 +6560,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     $("#plYaml").closest("fieldset").hidden = !haReady();
     $("#plCors").closest("fieldset").hidden = !haReady();
     $("#plNotify").value = store.get("plNotify", "") || "notify.mobile_app_mon_telephone";
-    const o = location.origin;
+    var o = location.origin;
     $("#plCors").value = o && o !== "null" ? "http:\n  cors_allowed_origins:\n    - " + o : "# Ouvrez Genkan dans son propre onglet pour afficher son adresse.";
     plYamlRefresh();
     try {
@@ -6015,34 +6570,47 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     }
   }
   function plYamlRefresh() {
-    const rows = [...document.querySelectorAll("#plRows .plrow")].map(r => {
-      const q = k => r.querySelector('[data-k="' + k + '"]');
+    var rows = [...document.querySelectorAll("#plRows .plrow")].map(r => {
+      var q = k => r.querySelector('[data-k="' + k + '"]');
       return {
         n: PLANTS.find(x => x.id === r.dataset.id).name,
         e: q("entity").value.trim(),
         min: +q("min").value || +q("min").placeholder
       };
     }).filter(r => /^sensor\.[a-z0-9_]+$/i.test(r.e));
-    const svc = $("#plNotify").value.trim() || "notify.mobile_app_mon_telephone";
+    var svc = $("#plNotify").value.trim() || "notify.mobile_app_mon_telephone";
     $("#plYaml").value = !rows.length ? "# Indiquez d'abord le capteur d'au moins une plante (champ « Capteur »)." : ['alias: "Plantes · alerte arrosage"', 'description: "Généré par Genkan"', 'mode: queued', 'triggers:'].concat(...rows.map(r => ['  - trigger: numeric_state', '    entity_id: ' + r.e, '    below: ' + r.min, '    for: "00:30:00"', '    id: "' + r.n.replace(/"/g, "") + '"'])).concat(['actions:', '  - action: ' + svc, '    data:', '      title: "🪴 {{ trigger.id }} a soif"', '      message: "Terre à {{ trigger.to_state.state }} % (seuil {{ trigger.below }} %). Videz la soucoupe 15 min après."']).join("\n");
   }
   $("#plRows").addEventListener("input", plYamlRefresh);
   $("#plNotify").addEventListener("input", plYamlRefresh);
-  $("#plCopy").addEventListener("click", async () => {
-    const t = $("#plYaml");
-    try {
-      await navigator.clipboard.writeText(t.value);
-      toast("YAML copié");
-    } catch (e) {
-      t.focus();
-      t.select();
-      try {
-        document.execCommand("copy");
-        toast("YAML copié");
-      } catch (_) {
-        toast("Sélectionnez le texte et copiez-le");
+  $("#plCopy").addEventListener("click", () => {
+    var t, _t15;
+    return _regeneratorAsync(function (_context21) {
+      while (1) switch (_context21.p = _context21.n) {
+        case 0:
+          t = $("#plYaml");
+          _context21.p = 1;
+          _context21.n = 2;
+          return _awaitAsyncGenerator(navigator.clipboard.writeText(t.value));
+        case 2:
+          toast("YAML copié");
+          _context21.n = 4;
+          break;
+        case 3:
+          _context21.p = 3;
+          _t15 = _context21.v;
+          t.focus();
+          t.select();
+          try {
+            document.execCommand("copy");
+            toast("YAML copié");
+          } catch (_) {
+            toast("Sélectionnez le texte et copiez-le");
+          }
+        case 4:
+          return _context21.a(2);
       }
-    }
+    }, null, null, [[1, 3]], Promise);
   });
   $("#plReset").addEventListener("click", () => {
     document.querySelectorAll('#plRows [data-k="min"],#plRows [data-k="every"],#plRows [data-k="mist"]').forEach(i => i.value = "");
@@ -6051,9 +6619,9 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
   $("#plSave").addEventListener("click", () => {
     document.querySelectorAll("#plRows .plrow").forEach(r => {
-      const u = pu(r.dataset.id);
+      var u = pu(r.dataset.id);
       r.querySelectorAll("[data-k]").forEach(i => {
-        const k = i.dataset.k,
+        var k = i.dataset.k,
           v = i.value.trim();
         if (k === "entity") {
           if (v) u.entity = v;else delete u.entity;
@@ -6070,7 +6638,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }, 30000);
 
   /* ---------- Pages & gestes ---------- */
-  let page = Math.min(2, Math.max(0, store.get("page", 0) | 0));
+  var page = Math.min(2, Math.max(0, store.get("page", 0) | 0));
   function goPage(p) {
     page = p;
     $("#track").style.transform = "translateX(" + -100 / 3 * p + "%)";
@@ -6082,7 +6650,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   $("#t0").onclick = () => goPage(0);
   $("#t1").onclick = () => goPage(1);
   $("#t2").onclick = () => goPage(2);
-  let tx = null,
+  var tx = null,
     ty = null;
   $("#pages").addEventListener("touchstart", e => {
     tx = e.touches[0].clientX;
@@ -6092,7 +6660,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
   $("#pages").addEventListener("touchend", e => {
     if (tx === null) return;
-    const dx = e.changedTouches[0].clientX - tx,
+    var dx = e.changedTouches[0].clientX - tx,
       dy = e.changedTouches[0].clientY - ty;
     if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) goPage(dx < 0 ? Math.min(2, page + 1) : Math.max(0, page - 1));
     tx = null;
@@ -6103,8 +6671,8 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     if (page === 1) loadHome();
   }, 60000);
   /* Retour automatique aux transports après 3 min sans toucher l'écran */
-  let idle;
-  const backHome = () => {
+  var idle;
+  var backHome = () => {
     clearTimeout(idle);
     idle = setTimeout(() => {
       if (page > 0) goPage(0);
@@ -6115,7 +6683,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   }));
 
   /* ---------- Réglages : position de la tablette, arrêts, stations Vélib' ---------- */
-  const ACCESS = {
+  var ACCESS = {
     rer: 3,
     train: 3,
     metro: 2,
@@ -6123,29 +6691,29 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     bus: 0
   }; /* minutes pour rejoindre le quai */
   function autoWalk(c, extra) {
-    const g = store.get("geo", null);
+    var g = store.get("geo", null);
     if (!g || !c) return null;
     return Math.max(1, Math.round(walkSec(g, c) / 60) + (extra || 0));
   }
   function walkOf(s) {
     if (s.walkMan != null) return +s.walkMan || 0;
-    const a = autoWalk(s.coord, ACCESS[stopMode(s)]);
+    var a = autoWalk(s.coord, ACCESS[stopMode(s)]);
     return a == null ? 0 : a;
   }
   function walkOfV(v) {
     if (v.walkMan != null) return +v.walkMan || 0;
-    const a = autoWalk(v.coord, 0);
+    var a = autoWalk(v.coord, 0);
     return a == null ? 0 : a;
   }
-  const keyNow = () => $("#c-prim").value.trim() || cfg.prim;
-  const noEnter = (id, fn) => $(id).addEventListener("keydown", e => {
+  var keyNow = () => $("#c-prim").value.trim() || cfg.prim;
+  var noEnter = (id, fn) => $(id).addEventListener("keydown", e => {
     if (e.key === "Enter") {
       e.preventDefault();
       fn && fn();
     }
   });
   function renderPos() {
-    const g = store.get("geo", null);
+    var g = store.get("geo", null);
     $("#posState").innerHTML = g ? "✓ Position enregistrée" + (g.src === "addr" ? " à partir de l'adresse" : "") + " · " + g.lat.toFixed(3) + ", " + g.lon.toFixed(3) : "Pas encore de position : météo de Paris et temps de marche à saisir à la main.";
   }
   function setPos(g, msg) {
@@ -6180,160 +6748,283 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       maximumAge: 0
     });
   });
-  async function useAddr() {
-    const q = $("#c-home").value.trim();
-    if (!q) {
-      toast("Saisissez une adresse");
-      return;
-    }
-    const k = keyNow();
-    if (!k) {
-      toast("Ajoutez d'abord votre clé PRIM");
-      return;
-    }
-    try {
-      const j = await primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&count=1", k);
-      const p = (j.places || [])[0],
-        c = p && (p.address || {}).coord;
-      if (!c) throw new Error("introuvable");
-      cfg.home = q;
-      store.set("cfg", cfg);
-      setPos({
-        lat: +(+c.lat).toFixed(5),
-        lon: +(+c.lon).toFixed(5),
-        at: Date.now(),
-        src: "addr"
-      }, "📍 Position enregistrée à partir de l'adresse");
-    } catch (e) {
-      toast("Adresse introuvable · " + errText(e));
-    }
+  function useAddr() {
+    var q, k, j, p, c, _t16;
+    return _regeneratorAsync(function (_context22) {
+      while (1) switch (_context22.p = _context22.n) {
+        case 0:
+          q = $("#c-home").value.trim();
+          if (q) {
+            _context22.n = 1;
+            break;
+          }
+          toast("Saisissez une adresse");
+          return _context22.a(2);
+        case 1:
+          k = keyNow();
+          if (k) {
+            _context22.n = 2;
+            break;
+          }
+          toast("Ajoutez d'abord votre clé PRIM");
+          return _context22.a(2);
+        case 2:
+          _context22.p = 2;
+          _context22.n = 3;
+          return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&count=1", k));
+        case 3:
+          j = _context22.v;
+          p = (j.places || [])[0], c = p && (p.address || {}).coord;
+          if (c) {
+            _context22.n = 4;
+            break;
+          }
+          throw new Error("introuvable");
+        case 4:
+          cfg.home = q;
+          store.set("cfg", cfg);
+          setPos({
+            lat: +(+c.lat).toFixed(5),
+            lon: +(+c.lon).toFixed(5),
+            at: Date.now(),
+            src: "addr"
+          }, "📍 Position enregistrée à partir de l'adresse");
+          _context22.n = 6;
+          break;
+        case 5:
+          _context22.p = 5;
+          _t16 = _context22.v;
+          toast("Adresse introuvable · " + errText(_t16));
+        case 6:
+          return _context22.a(2);
+      }
+    }, null, null, [[2, 5]], Promise);
   }
   $("#useAddr").addEventListener("click", useAddr);
   noEnter("#c-home", useAddr);
 
   /* Arrêts */
-  let stopCands = [];
-  async function searchStops() {
-    const q = $("#stopQ").value.trim(),
-      ul = $("#stopRes");
-    if (q.length < 2) return;
-    const k = keyNow();
-    if (!k) {
-      toast("Ajoutez d'abord votre clé PRIM");
-      return;
-    }
-    ul.hidden = false;
-    ul.innerHTML = '<li class="ty">Recherche…</li>';
-    try {
-      const j = await primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=stop_area&count=10", k);
-      stopCands = (j.places || []).filter(p => p.embedded_type === "stop_area").map(p => {
-        const sa = p.stop_area || {};
-        return {
-          id: sa.id || p.id,
-          name: String(sa.name || p.name).replace(/\s*\(.*\)$/, ""),
-          town: ((sa.administrative_regions || [])[0] || {}).name || "",
-          coord: sa.coord ? {
-            lat: +sa.coord.lat,
-            lon: +sa.coord.lon
-          } : null
-        };
-      });
-      ul.innerHTML = stopCands.length ? stopCands.map((c, i) => '<li data-i="' + i + '"><span>🚏 ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + '</span></li>').join("") : '<li class="ty">Aucun arrêt trouvé.</li>';
-    } catch (e) {
-      ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(e)) + '</li>';
-    }
+  var stopCands = [];
+  function searchStops() {
+    var q, ul, k, j, _t17;
+    return _regeneratorAsync(function (_context23) {
+      while (1) switch (_context23.p = _context23.n) {
+        case 0:
+          q = $("#stopQ").value.trim(), ul = $("#stopRes");
+          if (!(q.length < 2)) {
+            _context23.n = 1;
+            break;
+          }
+          return _context23.a(2);
+        case 1:
+          k = keyNow();
+          if (k) {
+            _context23.n = 2;
+            break;
+          }
+          toast("Ajoutez d'abord votre clé PRIM");
+          return _context23.a(2);
+        case 2:
+          ul.hidden = false;
+          ul.innerHTML = '<li class="ty">Recherche…</li>';
+          _context23.p = 3;
+          _context23.n = 4;
+          return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=stop_area&count=10", k));
+        case 4:
+          j = _context23.v;
+          stopCands = (j.places || []).filter(p => p.embedded_type === "stop_area").map(p => {
+            var sa = p.stop_area || {};
+            return {
+              id: sa.id || p.id,
+              name: String(sa.name || p.name).replace(/\s*\(.*\)$/, ""),
+              town: ((sa.administrative_regions || [])[0] || {}).name || "",
+              coord: sa.coord ? {
+                lat: +sa.coord.lat,
+                lon: +sa.coord.lon
+              } : null
+            };
+          });
+          ul.innerHTML = stopCands.length ? stopCands.map((c, i) => '<li data-i="' + i + '"><span>🚏 ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + '</span></li>').join("") : '<li class="ty">Aucun arrêt trouvé.</li>';
+          _context23.n = 6;
+          break;
+        case 5:
+          _context23.p = 5;
+          _t17 = _context23.v;
+          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t17)) + '</li>';
+        case 6:
+          return _context23.a(2);
+      }
+    }, null, null, [[3, 5]], Promise);
   }
   $("#stopGo").addEventListener("click", searchStops);
   noEnter("#stopQ", searchStops);
-  const MODE_ORDER = ["rer", "train", "metro", "tram", "bus"];
-  $("#stopRes").addEventListener("click", async e => {
-    const li = e.target.closest("li[data-i]");
-    if (!li) return;
-    const c = stopCands[+li.dataset.i];
-    if (myStops.some(s => s.id === c.id)) {
-      toast("Cet arrêt est déjà dans la liste");
-      return;
-    }
-    const k = keyNow();
-    li.textContent = "Ajout de « " + c.name + " »…";
-    const s = {
-      id: c.id,
-      mon: "STIF:StopArea:SP:" + String(c.id).split(":").pop() + ":",
-      name: c.name,
-      town: c.town,
-      coord: c.coord,
-      lines: [],
-      hideL: [],
-      hideD: [],
-      dests: []
-    };
-    try {
-      const j = await primGet(NAV + "/stop_areas/" + encodeURIComponent(c.id) + "/lines?count=60&depth=1", k);
-      s.lines = (j.lines || []).map(l => ({
-        k: lineKey(l.id),
-        code: String(l.code || l.name || "?"),
-        color: l.color || "",
-        tcolor: l.text_color || "",
-        mode: modeOf(l)
-      })).sort((a, b) => MODE_ORDER.indexOf(a.mode) - MODE_ORDER.indexOf(b.mode) || a.code.localeCompare(b.code, "fr", {
-        numeric: true
-      }));
-    } catch (err) {}
-    try {
-      learnDests(s, await stopVisits(s.mon, k));
-    } catch (err) {}
-    myStops.push(s);
-    saveStops();
-    $("#stopRes").hidden = true;
-    $("#stopQ").value = "";
-    renderStopList();
-    toast("« " + s.name + " » ajouté");
+  var MODE_ORDER = ["rer", "train", "metro", "tram", "bus"];
+  $("#stopRes").addEventListener("click", e => {
+    var li, c, k, s, j, _t18, _t19, _t20, _t21;
+    return _regeneratorAsync(function (_context24) {
+      while (1) switch (_context24.p = _context24.n) {
+        case 0:
+          li = e.target.closest("li[data-i]");
+          if (li) {
+            _context24.n = 1;
+            break;
+          }
+          return _context24.a(2);
+        case 1:
+          c = stopCands[+li.dataset.i];
+          if (!myStops.some(s => s.id === c.id)) {
+            _context24.n = 2;
+            break;
+          }
+          toast("Cet arrêt est déjà dans la liste");
+          return _context24.a(2);
+        case 2:
+          k = keyNow();
+          li.textContent = "Ajout de « " + c.name + " »…";
+          s = {
+            id: c.id,
+            mon: "STIF:StopArea:SP:" + String(c.id).split(":").pop() + ":",
+            name: c.name,
+            town: c.town,
+            coord: c.coord,
+            lines: [],
+            hideL: [],
+            hideD: [],
+            dests: []
+          };
+          _context24.p = 3;
+          _context24.n = 4;
+          return _awaitAsyncGenerator(primGet(NAV + "/stop_areas/" + encodeURIComponent(c.id) + "/lines?count=60&depth=1", k));
+        case 4:
+          j = _context24.v;
+          s.lines = (j.lines || []).map(l => ({
+            k: lineKey(l.id),
+            code: String(l.code || l.name || "?"),
+            color: l.color || "",
+            tcolor: l.text_color || "",
+            mode: modeOf(l)
+          })).sort((a, b) => MODE_ORDER.indexOf(a.mode) - MODE_ORDER.indexOf(b.mode) || a.code.localeCompare(b.code, "fr", {
+            numeric: true
+          }));
+          _context24.n = 6;
+          break;
+        case 5:
+          _context24.p = 5;
+          _t18 = _context24.v;
+        case 6:
+          _context24.p = 6;
+          _t19 = learnDests;
+          _t20 = s;
+          _context24.n = 7;
+          return _awaitAsyncGenerator(stopVisits(s.mon, k));
+        case 7:
+          _t19(_t20, _context24.v);
+          _context24.n = 9;
+          break;
+        case 8:
+          _context24.p = 8;
+          _t21 = _context24.v;
+        case 9:
+          myStops.push(s);
+          saveStops();
+          $("#stopRes").hidden = true;
+          $("#stopQ").value = "";
+          renderStopList();
+          toast("« " + s.name + " » ajouté");
+        case 10:
+          return _context24.a(2);
+      }
+    }, null, null, [[6, 8], [3, 5]], Promise);
   });
   function renderStopList() {
     $("#stopList").innerHTML = myStops.length ? myStops.map((s, i) => {
-      const auto = autoWalk(s.coord, ACCESS[stopMode(s)]),
+      var auto = autoWalk(s.coord, ACCESS[stopMode(s)]),
         hl = s.hideL || [],
         hd = s.hideD || [];
       return '<div class="mi" data-i="' + i + '"><div class="mih"><b>' + MODE_IC[stopMode(s)] + ' ' + esc(s.name) + '</b><span class="mt">' + esc(s.town || "") + '</span><button class="rm" type="button" data-a="rm">Retirer</button></div>' + (s.lines.length ? '<div class="chips"><span class="cl">Lignes</span>' + s.lines.map(l => '<button type="button" class="chipb' + (hl.includes(l.k) ? '' : ' on') + '" data-a="line" data-k="' + esc(l.k) + '" aria-pressed="' + !hl.includes(l.k) + '">' + lbadge(l) + '</button>').join("") + '</div>' : '') + '<div class="chips"><span class="cl">Directions</span>' + ((s.dests || []).length ? s.dests.map(d => '<button type="button" class="chipb' + (hd.includes(normD(d)) ? '' : ' on') + '" data-a="dir" data-d="' + esc(d) + '" aria-pressed="' + !hd.includes(normD(d)) + '">' + esc(d) + '</button>').join("") : '<span class="cl">aucune vue pour l\'instant (service terminé ?)</span>') + '<button type="button" class="chipb on" data-a="dirs" aria-label="Rechercher de nouvelles directions">↻</button></div>' + '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="' + (s.walkMan != null ? s.walkMan : "") + '" placeholder="' + (auto != null ? auto : "–") + '"><span class="cl">' + (s.walkMan != null ? 'saisi à la main · videz pour le calcul auto' : auto != null ? 'calculé depuis la tablette : ' + auto + ' min' : 'réglez la position de la tablette') + '</span></label></div>';
     }).join("") : '<p class="help">Aucun arrêt pour l\'instant.</p>';
   }
-  $("#stopList").addEventListener("click", async e => {
-    const b = e.target.closest("button[data-a]");
-    if (!b) return;
-    const card = b.closest(".mi"),
-      i = +card.dataset.i,
-      s = myStops[i];
-    if (!s) return;
-    const a = b.dataset.a,
-      tog = (arr, v) => {
-        const x = arr.indexOf(v);
-        if (x < 0) arr.push(v);else arr.splice(x, 1);
-      };
-    if (a === "rm") {
-      myStops.splice(i, 1);
-      delete state.transit[s.id];
-      delete state.err[s.id];
-    } else if (a === "line") {
-      s.hideL = s.hideL || [];
-      tog(s.hideL, b.dataset.k);
-    } else if (a === "dir") {
-      s.hideD = s.hideD || [];
-      tog(s.hideD, normD(b.dataset.d));
-    } else if (a === "dirs") {
-      try {
-        learnDests(s, await stopVisits(s.mon, keyNow()));
-        toast("Directions mises à jour");
-      } catch (err) {
-        toast("Impossible pour le moment · " + errText(err));
+  $("#stopList").addEventListener("click", e => {
+    var b, card, i, s, a, tog, _t22, _t23, _t24;
+    return _regeneratorAsync(function (_context25) {
+      while (1) switch (_context25.p = _context25.n) {
+        case 0:
+          b = e.target.closest("button[data-a]");
+          if (b) {
+            _context25.n = 1;
+            break;
+          }
+          return _context25.a(2);
+        case 1:
+          card = b.closest(".mi"), i = +card.dataset.i, s = myStops[i];
+          if (s) {
+            _context25.n = 2;
+            break;
+          }
+          return _context25.a(2);
+        case 2:
+          a = b.dataset.a, tog = (arr, v) => {
+            var x = arr.indexOf(v);
+            if (x < 0) arr.push(v);else arr.splice(x, 1);
+          };
+          if (!(a === "rm")) {
+            _context25.n = 3;
+            break;
+          }
+          myStops.splice(i, 1);
+          delete state.transit[s.id];
+          delete state.err[s.id];
+          _context25.n = 9;
+          break;
+        case 3:
+          if (!(a === "line")) {
+            _context25.n = 4;
+            break;
+          }
+          s.hideL = s.hideL || [];
+          tog(s.hideL, b.dataset.k);
+          _context25.n = 9;
+          break;
+        case 4:
+          if (!(a === "dir")) {
+            _context25.n = 5;
+            break;
+          }
+          s.hideD = s.hideD || [];
+          tog(s.hideD, normD(b.dataset.d));
+          _context25.n = 9;
+          break;
+        case 5:
+          if (!(a === "dirs")) {
+            _context25.n = 9;
+            break;
+          }
+          _context25.p = 6;
+          _t22 = learnDests;
+          _t23 = s;
+          _context25.n = 7;
+          return _awaitAsyncGenerator(stopVisits(s.mon, keyNow()));
+        case 7:
+          _t22(_t23, _context25.v);
+          toast("Directions mises à jour");
+          _context25.n = 9;
+          break;
+        case 8:
+          _context25.p = 8;
+          _t24 = _context25.v;
+          toast("Impossible pour le moment · " + errText(_t24));
+        case 9:
+          saveStops();
+          renderStopList();
+        case 10:
+          return _context25.a(2);
       }
-    }
-    saveStops();
-    renderStopList();
+    }, null, null, [[6, 8]], Promise);
   });
   $("#stopList").addEventListener("change", e => {
-    const inp = e.target.closest('input[data-a="walk"]');
+    var inp = e.target.closest('input[data-a="walk"]');
     if (!inp) return;
-    const s = myStops[+inp.closest(".mi").dataset.i],
+    var s = myStops[+inp.closest(".mi").dataset.i],
       v = inp.value.trim();
     if (v === "") delete s.walkMan;else s.walkMan = Math.max(0, parseInt(v, 10) || 0);
     saveStops();
@@ -6341,56 +7032,82 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
 
   /* Stations Vélib' */
-  let velCands = [];
-  async function searchVel(near) {
-    const ul = $("#velRes");
-    let where,
-      order = "";
-    if (near) {
-      const g = store.get("geo", null);
-      if (!g) {
-        toast("Réglez d'abord la position de la tablette");
-        return;
+  var velCands = [];
+  function searchVel(near) {
+    var ul, where, order, g, P, q, j, _t25;
+    return _regeneratorAsync(function (_context26) {
+      while (1) switch (_context26.p = _context26.n) {
+        case 0:
+          ul = $("#velRes");
+          order = "";
+          if (!near) {
+            _context26.n = 2;
+            break;
+          }
+          g = store.get("geo", null);
+          if (g) {
+            _context26.n = 1;
+            break;
+          }
+          toast("Réglez d'abord la position de la tablette");
+          return _context26.a(2);
+        case 1:
+          P = "geom'POINT(" + g.lon + " " + g.lat + ")'";
+          where = "within_distance(coordonnees_geo, " + P + ", 1500m)";
+          order = "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
+          _context26.n = 4;
+          break;
+        case 2:
+          q = $("#velQ").value.trim().replace(/["\\]/g, "");
+          if (!(q.length < 2)) {
+            _context26.n = 3;
+            break;
+          }
+          return _context26.a(2);
+        case 3:
+          where = 'search(name,"' + q + '")';
+        case 4:
+          ul.hidden = false;
+          ul.innerHTML = '<li class="ty">Recherche…</li>';
+          _context26.p = 5;
+          _context26.n = 6;
+          return _awaitAsyncGenerator(getJSON(PARIS_OD + "?limit=10&where=" + encodeURIComponent(where) + order, {}, true));
+        case 6:
+          j = _context26.v;
+          velCands = (j.results || []).map(r => {
+            var g = r.coordonnees_geo || {};
+            return {
+              code: String(r.stationcode),
+              name: r.name,
+              town: r.nom_arrondissement_communes || "",
+              coord: g.lat != null ? {
+                lat: +g.lat,
+                lon: +g.lon
+              } : null
+            };
+          });
+          ul.innerHTML = velCands.length ? velCands.map((c, i) => {
+            var w = autoWalk(c.coord, 0);
+            return '<li data-i="' + i + '"><span>🚲 ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + (w != null ? ' · ' + w + ' min à pied' : '') + '</span></li>';
+          }).join("") : '<li class="ty">Aucune station trouvée.</li>';
+          _context26.n = 8;
+          break;
+        case 7:
+          _context26.p = 7;
+          _t25 = _context26.v;
+          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t25)) + '</li>';
+        case 8:
+          return _context26.a(2);
       }
-      const P = "geom'POINT(" + g.lon + " " + g.lat + ")'";
-      where = "within_distance(coordonnees_geo, " + P + ", 1500m)";
-      order = "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
-    } else {
-      const q = $("#velQ").value.trim().replace(/["\\]/g, "");
-      if (q.length < 2) return;
-      where = 'search(name,"' + q + '")';
-    }
-    ul.hidden = false;
-    ul.innerHTML = '<li class="ty">Recherche…</li>';
-    try {
-      const j = await getJSON(PARIS_OD + "?limit=10&where=" + encodeURIComponent(where) + order, {}, true);
-      velCands = (j.results || []).map(r => {
-        const g = r.coordonnees_geo || {};
-        return {
-          code: String(r.stationcode),
-          name: r.name,
-          town: r.nom_arrondissement_communes || "",
-          coord: g.lat != null ? {
-            lat: +g.lat,
-            lon: +g.lon
-          } : null
-        };
-      });
-      ul.innerHTML = velCands.length ? velCands.map((c, i) => {
-        const w = autoWalk(c.coord, 0);
-        return '<li data-i="' + i + '"><span>🚲 ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + (w != null ? ' · ' + w + ' min à pied' : '') + '</span></li>';
-      }).join("") : '<li class="ty">Aucune station trouvée.</li>';
-    } catch (e) {
-      ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(e)) + '</li>';
-    }
+    }, null, null, [[5, 7]], Promise);
   }
   $("#velGo").addEventListener("click", () => searchVel(false));
   $("#velNear").addEventListener("click", () => searchVel(true));
   noEnter("#velQ", () => searchVel(false));
   $("#velRes").addEventListener("click", e => {
-    const li = e.target.closest("li[data-i]");
+    var li = e.target.closest("li[data-i]");
     if (!li) return;
-    const c = velCands[+li.dataset.i];
+    var c = velCands[+li.dataset.i];
     if (myVelib.some(v => v.code === c.code)) {
       toast("Cette station est déjà dans la liste");
       return;
@@ -6404,12 +7121,12 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
   function renderVelList() {
     $("#velList").innerHTML = myVelib.length ? myVelib.map((v, i) => {
-      const auto = autoWalk(v.coord, 0);
+      var auto = autoWalk(v.coord, 0);
       return '<div class="mi" data-i="' + i + '"><div class="mih"><b>🚲 ' + esc(v.name) + '</b><span class="mt">' + esc(v.town || "") + '</span><button class="rm" type="button" data-a="rm">Retirer</button></div>' + '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="' + (v.walkMan != null ? v.walkMan : "") + '" placeholder="' + (auto != null ? auto : "–") + '"><span class="cl">' + (v.walkMan != null ? 'saisi à la main' : auto != null ? 'calculé : ' + auto + ' min' : 'réglez la position de la tablette') + '</span></label></div>';
     }).join("") : '<p class="help">Aucune station pour l\'instant.</p>';
   }
   $("#velList").addEventListener("click", e => {
-    const b = e.target.closest('button[data-a="rm"]');
+    var b = e.target.closest('button[data-a="rm"]');
     if (!b) return;
     myVelib.splice(+b.closest(".mi").dataset.i, 1);
     state.velib = [];
@@ -6417,9 +7134,9 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     renderVelList();
   });
   $("#velList").addEventListener("change", e => {
-    const inp = e.target.closest('input[data-a="walk"]');
+    var inp = e.target.closest('input[data-a="walk"]');
     if (!inp) return;
-    const v = myVelib[+inp.closest(".mi").dataset.i],
+    var v = myVelib[+inp.closest(".mi").dataset.i],
       x = inp.value.trim();
     if (x === "") delete v.walkMan;else v.walkMan = Math.max(0, parseInt(x, 10) || 0);
     saveVelib();
@@ -6427,7 +7144,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
 
   /* ---------- Réglages ---------- */
-  const dlg = $("#dlg");
+  var dlg = $("#dlg");
   $("#openSet").onclick = () => {
     $("#c-prim").value = cfg.prim;
     $("#c-proxy").value = cfg.proxy;
@@ -6447,14 +7164,14 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     }
   };
   $("#saveSet").addEventListener("click", () => {
-    const prevKey = cfg.prim;
+    var prevKey = cfg.prim;
     cfg.prim = $("#c-prim").value.trim();
     cfg.proxy = $("#c-proxy").value.trim();
     cfg.home = $("#c-home").value.trim();
     cfg.haurl = $("#c-haurl").value.trim();
     cfg.hatok = $("#c-hatok").value.trim();
     cfg.hadep = $("#c-hadep").value.trim();
-    const th = $("#c-theme").value.trim().toLowerCase();
+    var th = $("#c-theme").value.trim().toLowerCase();
     cfg.theme = ["clair", "sombre"].includes(th) ? th : "auto";
     cfg.every = Math.min(30, Math.max(1, parseInt($("#c-every").value, 10) || 5));
     store.set("cfg", cfg);
@@ -6473,14 +7190,39 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
   });
 
   /* ---------- Écran toujours allumé ---------- */
-  let lock = null;
+  var lock = null;
   /* Dans Fully Kiosk, c'est Fully qui gère l'allumage (détection de mouvement) : Genkan ne force pas l'écran. */
-  const IN_FULLY = typeof window.fully !== "undefined";
-  async function wake() {
-    if (IN_FULLY) return;
-    try {
-      if ("wakeLock" in navigator && document.visibilityState === "visible") lock = await navigator.wakeLock.request("screen");
-    } catch (e) {}
+  var IN_FULLY = typeof window.fully !== "undefined";
+  function wake() {
+    var _t26;
+    return _regeneratorAsync(function (_context27) {
+      while (1) switch (_context27.p = _context27.n) {
+        case 0:
+          if (!IN_FULLY) {
+            _context27.n = 1;
+            break;
+          }
+          return _context27.a(2);
+        case 1:
+          _context27.p = 1;
+          if (!("wakeLock" in navigator && document.visibilityState === "visible")) {
+            _context27.n = 3;
+            break;
+          }
+          _context27.n = 2;
+          return _awaitAsyncGenerator(navigator.wakeLock.request("screen"));
+        case 2:
+          lock = _context27.v;
+        case 3:
+          _context27.n = 5;
+          break;
+        case 4:
+          _context27.p = 4;
+          _t26 = _context27.v;
+        case 5:
+          return _context27.a(2);
+      }
+    }, null, null, [[1, 4]], Promise);
   }
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
@@ -6499,8 +7241,8 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
     return new Date().getFullYear() >= 2026;
   }
   function clockWarn() {
-    const bad = !clockOk();
-    let el = document.getElementById("oldwarn");
+    var bad = !clockOk();
+    var el = document.getElementById("oldwarn");
     if (bad && !el) {
       el = document.createElement("div");
       el.id = "oldwarn";
@@ -6509,34 +7251,55 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
       document.body.appendChild(el);
     }
     if (!bad && el) el.remove();
-    const cs = $("#clockState");
+    var cs = $("#clockState");
     if (cs) cs.innerHTML = bad ? '<span class="warn">Date de la tablette incorrecte : ' + esc(new Date().toLocaleString("fr-FR")) + '</span>' : "✓ Date de la tablette correcte";
   }
   clockWarn();
   setInterval(clockWarn, 60000);
-  async function runDiag() {
-    const ul = $("#diagList"),
-      k = keyNow();
-    const tests = [["Météo (Open-Meteo)", () => getJSON("https://api.open-meteo.com/v1/forecast?latitude=48.86&longitude=2.35&current=temperature_2m", {}, true)], ["Vélib' (Paris Open Data)", () => getJSON(PARIS_OD + "?limit=1", {}, true)], ["Transports (PRIM)", () => k ? primGet(NAV + "/places?q=Chatelet&count=1", k) : Promise.reject(new Error("nokey"))]];
-    if (haReady()) tests.push(["Home Assistant", () => fetch(haBase() + "/api/", {
-      headers: {
-        Authorization: "Bearer " + cfg.hatok
+  function runDiag() {
+    var ul, k, tests;
+    return _regeneratorAsync(function (_context29) {
+      while (1) switch (_context29.n) {
+        case 0:
+          ul = $("#diagList"), k = keyNow();
+          tests = [["Météo (Open-Meteo)", () => getJSON("https://api.open-meteo.com/v1/forecast?latitude=48.86&longitude=2.35&current=temperature_2m", {}, true)], ["Vélib' (Paris Open Data)", () => getJSON(PARIS_OD + "?limit=1", {}, true)], ["Transports (PRIM)", () => k ? primGet(NAV + "/places?q=Chatelet&count=1", k) : Promise.reject(new Error("nokey"))]];
+          if (haReady()) tests.push(["Home Assistant", () => fetch(haBase() + "/api/", {
+            headers: {
+              Authorization: "Bearer " + cfg.hatok
+            }
+          }).then(r => {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+          })]);
+          ul.innerHTML = tests.map(t => '<li><span>' + esc(t[0]) + '</span><span>…</span></li>').join("");
+          clockWarn();
+          _context29.n = 1;
+          return _awaitAsyncGenerator(Promise.all(tests.map((t, i) => {
+            var res, _t27;
+            return _regeneratorAsync(function (_context28) {
+              while (1) switch (_context28.p = _context28.n) {
+                case 0:
+                  _context28.p = 0;
+                  _context28.n = 1;
+                  return _awaitAsyncGenerator(t[1]());
+                case 1:
+                  res = '<span class="ok">✓ OK</span>';
+                  _context28.n = 3;
+                  break;
+                case 2:
+                  _context28.p = 2;
+                  _t27 = _context28.v;
+                  res = '<span class="ko">✗ ' + esc(errText(_t27)) + '</span>';
+                case 3:
+                  ul.children[i].lastElementChild.outerHTML = res;
+                case 4:
+                  return _context28.a(2);
+              }
+            }, null, null, [[0, 2]], Promise);
+          })));
+        case 1:
+          return _context29.a(2);
       }
-    }).then(r => {
-      if (!r.ok) throw new Error("HTTP " + r.status);
-    })]);
-    ul.innerHTML = tests.map(t => '<li><span>' + esc(t[0]) + '</span><span>…</span></li>').join("");
-    clockWarn();
-    await Promise.all(tests.map(async (t, i) => {
-      let res;
-      try {
-        await t[1]();
-        res = '<span class="ok">✓ OK</span>';
-      } catch (e) {
-        res = '<span class="ko">✗ ' + esc(errText(e)) + '</span>';
-      }
-      ul.children[i].lastElementChild.outerHTML = res;
-    }));
+    }, null, null, null, Promise);
   }
   $("#diagGo").addEventListener("click", runDiag);
   $("#openSet").addEventListener("click", () => {
