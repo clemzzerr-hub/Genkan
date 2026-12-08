@@ -73,7 +73,7 @@ function plRow(p,st){
   const u=st.u, w=u.lastWater?dAgo(u.lastWater):null, m=u.lastMist&&dAgo(u.lastMist)===0, open=plOpenRow.has(p.id);
   const box=(k,on,lab)=>'<td class="ck"><label><input type="checkbox" data-pl="'+k+'" data-id="'+p.id+'"'+(on?' checked':'')+'><span>'+lab+'</span></label></td>';
   return '<tr class="plr '+st.lv+(open?' open':'')+'"><th scope="row"><button type="button" class="pln" data-pl="info" data-id="'+p.id+'" aria-expanded="'+open+'">'+
-      '<span class="car">'+(open?'▾':'▸')+'</span>'+esc(p.name)+'</button></th>'+
+      '<span class="car"></span>'+esc(p.name)+'</button></th>'+
     '<td><span class="pls '+st.lv+'">'+esc(st.lab)+'</span>'+(st.mist?' <span class="tag">à brumiser</span>':'')+'</td>'+
     box("w0",w===0,"Arrosée")+box("w1",w===1,"Hier")+box("w2",w===2,"Avant-hier")+
     (st.c.mist>0?box("mist",m,"Brumisée"):'<td class="ck"></td>')+'</tr>'+(open?plInfo(p,st):'');
@@ -181,7 +181,14 @@ css = '''
 .pltab th,.pltab td{padding:0 10px;border-top:1px solid var(--line);text-align:left;vertical-align:middle;height:46px}
 .pltab tr:first-child th,.pltab tr:first-child td{border-top:0}
 .pln{font-family:var(--f-disp);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;padding:8px 0;text-align:left;display:block;width:100%}
-.pln .car{display:inline-block;width:18px;color:var(--mute);font-size:13px}
+.pln .car{display:inline-block;vertical-align:middle;width:0;height:0;border-style:solid;border-width:6px 0 6px 8px;border-color:transparent transparent transparent var(--mute);margin:0 12px 2px 2px}
+.plr.open .pln .car{border-width:8px 6px 0 6px;border-color:var(--mute) transparent transparent transparent;margin-right:10px}
+/* Hauteur des pages calculée par positionnement absolu (fiable sur Firefox 52) */
+.app{display:flex;flex-direction:column;height:100%}
+.top,.tabs{flex:0 0 auto}
+.pages{flex:1 1 auto;position:relative;min-height:0}
+.track{position:absolute;top:0;bottom:0;left:0;height:auto}
+.page{box-sizing:border-box}
 .plr.due .pln{color:var(--beni)}
 .pltab .c-n{width:27%}.pltab .c-s{width:21%}.pltab .c-k{width:13%}
 .ck{white-space:nowrap;padding:0 4px!important;text-align:center!important}
