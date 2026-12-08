@@ -382,6 +382,62 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
   .placts select{margin-left:0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---- Tablette 1280×800 : compact ---- */
+.app{padding-left:24px;padding-right:24px}
+.top{align-items:center;padding-top:6px;padding-bottom:6px}
+.clock{font-size:40px;line-height:1}
+.date{margin-top:2px;font-size:13px}
+.top .wx{-webkit-box-flex:1;flex:1;min-width:0;margin:0 0 0 28px;padding:0;background:none;border:0;flex-wrap:nowrap;grid-gap:22px;gap:22px}
+.top .wxt{font-size:28px}
+.top .wxd{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wxi:empty{display:none}
+.iconbtn{width:38px;height:38px}
+.ring svg.prog{width:40px;height:40px}
+.page{padding-top:10px;padding-bottom:8px}
+.search{margin-bottom:10px}
+.sbar{padding:3px 3px 3px 16px}
+.sbar input{font-size:15px;padding:6px 4px}
+.sgo{padding:8px 18px}
+.hero{margin-bottom:10px;grid-gap:10px;gap:10px}
+.best{min-height:0;padding:10px 16px;grid-gap:2px;gap:2px}
+.best .min{font-size:38px}
+.best .what{font-size:15px}
+.next3{grid-gap:10px;gap:10px}
+.chip{padding:8px 12px;grid-gap:2px;gap:2px}
+.chip .t{font-size:24px}
+#tgrid{display:grid;grid-gap:10px;gap:10px;grid-gap:10px;align-items:stretch}
+.stop{padding:8px 12px 4px;overflow:hidden;box-sizing:border-box}
+.stop h3{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.stop .dir{font-size:11.5px;margin-bottom:2px}
+.rows li{padding:4px 0;grid-template-columns:50px minmax(0,1fr) auto;grid-gap:8px;gap:8px;grid-gap:8px}
+.m{font-size:20px}
+.dest{font-size:13px}
+.tag{font-size:11px}
+.bikes{padding:2px 0 6px}
+.bk .n{font-size:22px}
+.tabs{padding-top:4px;padding-bottom:6px}
+.tab{padding:6px 18px}
+.leave{padding:12px 18px;margin-bottom:12px}
+/* Plantes */
+.plhead{display:flex;align-items:center;grid-gap:16px;gap:16px;margin-bottom:10px}
+.plhead h2{margin:0;font-family:var(--f-disp);font-size:24px;font-weight:600}
+.plhead p{margin:0;color:var(--mute);flex:1}
+.pltab{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pltab th,.pltab td{padding:0 10px;border-top:1px solid var(--line);text-align:left;vertical-align:middle;height:46px}
+.pltab tr:first-child th,.pltab tr:first-child td{border-top:0}
+.pln{font-family:var(--f-disp);font-size:18px;font-weight:600;padding:8px 0;text-align:left;display:block;width:100%}
+.pln .car{display:inline-block;width:18px;color:var(--mute);font-size:13px}
+.plr.due .pln{color:var(--beni)}
+.ck{width:1%;white-space:nowrap}
+.ck label{display:inline-block;padding:8px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:0 6px 0 0;vertical-align:middle}
+.ck span{vertical-align:middle}
+.pldet td{height:auto;padding:4px 12px 12px 38px;border-top:0;background:var(--paper)}
+.pldet .sub{margin:6px 0 8px;font-size:13.5px}
+.pldet .season{margin-bottom:8px}
+.hanote{font-size:12.5px}
+@supports not (grid-gap:1px){ .top .wx>*+*{margin-left:22px;gap:1px){ .top .wx>*+*{margin-left:22px} .plhead>*+*{margin-left:16px} }
 dialog {
   position: absolute;
   left: 0; right: 0;
@@ -471,6 +527,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
       <div class="clock" id="clock">--:--</div>
       <div class="date" id="date"></div>
     </div>
+    <div class="wx" id="wx" aria-live="polite"><div class="wxm"><span class="wxt">Météo…</span></div></div>
     <div class="status">
       <div class="stamp" id="stamp">Chargement…</div>
       <button class="iconbtn ring" id="refresh" aria-label="Actualiser maintenant">
@@ -489,16 +546,15 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
       <section class="page" id="p-transit" aria-label="Transports">
         <form class="search" id="sform" autocomplete="off" role="search">
           <div class="sbar">
-            <span class="sic" aria-hidden="true">🧭</span>
+            <span class="sic" aria-hidden="true"></span>
             <input id="q" type="search" placeholder="Où allez-vous ? Une adresse, une gare, un lieu…" aria-label="Destination" enterkeyhint="search" autocomplete="off" spellcheck="false">
-            <button type="button" class="sclr" id="qclr" aria-label="Effacer" hidden>✕</button>
+            <button type="button" class="sclr" id="qclr" aria-label="Effacer" hidden>×</button>
             <button class="sgo" type="submit">Itinéraires</button>
           </div>
           <ul class="sugg" id="sugg" role="listbox" hidden></ul>
         </form>
         <section class="route" id="route" hidden aria-live="polite"></section>
         <div id="live">
-        <div class="wx" id="wx" aria-live="polite"><div class="wxm"><span class="wxi">🌥️</span><span class="wxt">Météo…</span></div></div>
         <div class="hero">
           <div class="best" id="best">
             <div class="k">Prochain départ</div>
@@ -515,7 +571,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
       <section class="page" id="p-home" aria-label="Maison connectée">
         <div class="leave">
           <div>
-            <h2>Avant de partir 🚪</h2>
+            <h2>Avant de partir </h2>
             <p id="homeSummary">Chargement de la maison…</p>
           </div>
           <button class="go" id="goBtn" hidden>Je pars</button>
@@ -552,7 +608,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
       <legend>Position de la tablette</legend>
       <p class="help">Elle sert à la météo, au calcul des temps de marche jusqu'à vos arrêts et au point de départ des itinéraires. Elle reste sur cet appareil.</p>
       <p class="posst" id="posState"></p>
-      <div class="pick"><button class="btn pri" type="button" id="relocate">📍 Localiser la tablette</button></div>
+      <div class="pick"><button class="btn pri" type="button" id="relocate"> Localiser la tablette</button></div>
       <label><span>… ou une adresse, si la localisation est refusée</span><input id="c-home" autocomplete="off" spellcheck="false" placeholder="ex. 10 rue de Rivoli, Paris"></label>
       <div class="pick"><button class="btn" type="button" id="useAddr">Utiliser cette adresse</button></div>
     </fieldset>
@@ -573,7 +629,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
       <div class="pick">
         <input id="velQ" type="search" placeholder="Nom de la station" autocomplete="off" spellcheck="false" enterkeyhint="search">
         <button class="btn" type="button" id="velGo">Chercher</button>
-        <button class="btn" type="button" id="velNear">📍 Autour de moi</button>
+        <button class="btn" type="button" id="velNear"> Autour de moi</button>
       </div>
       <ul class="picklist" id="velRes" hidden></ul>
       <div class="mine" id="velList"></div>
@@ -619,8 +675,8 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
   <div class="tk">
     <div class="tkh"><div><div class="tkk" id="tkKind"></div><h2 id="tkTitle"></h2></div><button class="back" id="tkClose" type="button">Fermer</button></div>
     <div class="tkq">
-      <figure><div class="qr" id="qrA"></div><figcaption><b>🍎 iPhone</b><span>Plans</span></figcaption></figure>
-      <figure><div class="qr" id="qrG"></div><figcaption><b>🤖 Android</b><span>Google Maps</span></figcaption></figure>
+      <figure><div class="qr" id="qrA"></div><figcaption><b> iPhone</b><span>Plans</span></figcaption></figure>
+      <figure><div class="qr" id="qrG"></div><figcaption><b> Android</b><span>Google Maps</span></figcaption></figure>
     </div>
     <p class="tkn" id="tkNote"></p>
   </div>
@@ -3930,17 +3986,17 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   tick();
   setInterval(tick, 10000);
 
-  /* ---------- Mes arrêts et stations : choisis dans ⚙︎, enregistrés sur cet appareil seulement ---------- */
+  /* ---------- Mes arrêts et stations : choisis dans les Réglages, enregistrés sur cet appareil seulement ---------- */
   var myStops = store.get("stops", []); /* {id, mon, name, town, lines:[{k,code,color,tcolor,mode}], hideL:[], hideD:[], dests:[], walk} */
   var myVelib = store.get("velibs", []); /* {code, name, town, walk} */
   var saveStops = () => store.set("stops", myStops);
   var saveVelib = () => store.set("velibs", myVelib);
   var MODE_IC = {
-    rer: "🚆",
-    train: "🚆",
-    metro: "🚇",
-    tram: "🚊",
-    bus: "🚌"
+    rer: "",
+    train: "",
+    metro: "",
+    tram: "",
+    bus: ""
   };
   var MODE_FR = {
     rer: "RER",
@@ -4178,7 +4234,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
                     seen.add(k);
                     return true;
                   });
-                  state.transit[s.id] = vs.slice(0, 5);
+                  state.transit[s.id] = vs.slice(0, 9);
                   state.err[s.id] = null;
                   _context3.n = 3;
                   break;
@@ -4304,7 +4360,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* ---------- Rendu transports ---------- */
   function errText(e) {
     var m = String(e && e.message || e || "");
-    if (m === "nokey") return "clé PRIM à ajouter dans ⚙︎";
+    if (m === "nokey") return "clé PRIM à ajouter dans les Réglages";
     if (/introuvable/i.test(m)) return "introuvable";
     if (/HTTP 40[13]/.test(m)) return "clé refusée (" + m.replace("HTTP ", "code ") + ")";
     if (/HTTP 429/.test(m)) return "quota du jour atteint";
@@ -4320,7 +4376,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var vs = state.transit[s.id] || [],
       walk = walkOf(s);
     var ls = (s.lines || []).filter(l => !(s.hideL || []).includes(l.k));
-    var rows = vs.filter(v => minsTo(v.t) >= 0).slice(0, 4).map(v => {
+    var rows = vs.filter(v => minsTo(v.t) >= 0 && !(walk && minsTo(v.t) < walk && !/cancel|annul|noreport/.test(v.status))).slice(0, 8).map(v => {
       var mn = minsTo(v.t),
         late = v.aim ? Math.round((v.t - v.aim) / 60000) : 0;
       var cxl = /cancel|annul|noreport/.test(v.status);
@@ -4334,10 +4390,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     return '<div class="stop"><h3>' + ls.slice(0, 4).map(lbadge).join("") + ' ' + MODE_IC[stopMode(s)] + ' ' + esc(s.name) + '</h3><div class="dir">' + dir + (walk ? ' · ' + walk + ' min à pied' : '') + '</div><ul class="rows">' + rows + '</ul></div>';
   }
   function velibHTML(d, v) {
-    if (!d) return '<div class="stop"><h3><span class="badge velib">V</span> 🚲 ' + esc(v.name) + '</h3><div class="empty">' + (state.err.velib ? 'Données indisponibles · ' + esc(errText(state.err.velib)) : 'Station introuvable dans les données Vélib\'.') + '</div></div>';
+    if (!d) return '<div class="stop"><h3><span class="badge velib">V</span>  ' + esc(v.name) + '</h3><div class="empty">' + (state.err.velib ? 'Données indisponibles · ' + esc(errText(state.err.velib)) : 'Station introuvable dans les données Vélib\'.') + '</div></div>';
     var tot = d.mech + d.eb + d.docks || 1,
       walk = walkOfV(v);
-    return '<div class="stop"><h3><span class="badge velib">V</span> 🚲 ' + esc(d.name) + '</h3><div class="dir">' + esc(d.town || "") + (walk ? ' · ' + walk + ' min à pied' : '') + (d.ok ? '' : ' · station fermée') + '</div>' + '<div class="bikes">' + '<div class="bk"><span class="n' + (d.mech ? '' : ' zero') + '">' + d.mech + '</span><span class="lb">mécaniques</span></div>' + '<div class="bk"><span class="n' + (d.eb ? '' : ' zero') + '">' + d.eb + '</span><span class="lb">électriques ⚡</span></div>' + '<div class="bk"><span class="n' + (d.docks ? '' : ' zero') + '">' + d.docks + '</span><span class="lb">places libres</span></div>' + '</div><div class="bar" aria-hidden="true"><i class="me" style="width:' + d.mech / tot * 100 + '%"></i><i class="eb" style="width:' + d.eb / tot * 100 + '%"></i></div></div>';
+    return '<div class="stop"><h3><span class="badge velib">V</span>  ' + esc(d.name) + '</h3><div class="dir">' + esc(d.town || "") + (walk ? ' · ' + walk + ' min à pied' : '') + (d.ok ? '' : ' · station fermée') + '</div>' + '<div class="bikes">' + '<div class="bk"><span class="n' + (d.mech ? '' : ' zero') + '">' + d.mech + '</span><span class="lb">mécaniques</span></div>' + '<div class="bk"><span class="n' + (d.eb ? '' : ' zero') + '">' + d.eb + '</span><span class="lb">électriques </span></div>' + '<div class="bk"><span class="n' + (d.docks ? '' : ' zero') + '">' + d.docks + '</span><span class="lb">places libres</span></div>' + '</div><div class="bar" aria-hidden="true"><i class="me" style="width:' + d.mech / tot * 100 + '%"></i><i class="eb" style="width:' + d.eb / tot * 100 + '%"></i></div></div>';
   }
   function renderHero() {
     var opts = [];
@@ -4359,7 +4415,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var best = opts[0];
     var el = $("#best");
     if (!best) {
-      el.innerHTML = '<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">' + (myStops.length ? 'Aucun départ annoncé pour le moment.' : 'Ajoutez vos arrêts dans ⚙︎ Réglages.') + '</div>';
+      el.innerHTML = '<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">' + (myStops.length ? 'Aucun départ annoncé pour le moment.' : 'Ajoutez vos arrêts dans les Réglages.') + '</div>';
       $("#next3").innerHTML = "";
       return;
     }
@@ -4380,18 +4436,51 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   function renderTransit() {
     var g = $("#tgrid");
     if (!myStops.length && !myVelib.length) {
-      g.innerHTML = '<div class="onb"><h3>Bienvenue dans Genkan 👋</h3><p>Ajoutez votre clé PRIM (gratuite), puis vos arrêts de bus, métro, tram ou RER et vos stations Vélib\'. Tout reste enregistré sur cet appareil, rien n\'est envoyé ailleurs.</p><button class="go" type="button" data-open-set>Ouvrir les réglages</button></div>';
+      g.innerHTML = '<div class="onb"><h3>Bienvenue dans Genkan </h3><p>Ajoutez votre clé PRIM (gratuite), puis vos arrêts de bus, métro, tram ou RER et vos stations Vélib\'. Tout reste enregistré sur cet appareil, rien n\'est envoyé ailleurs.</p><button class="go" type="button" data-open-set>Ouvrir les réglages</button></div>';
     } else {
-      g.innerHTML = GROUPS.map(G => {
-        var ss = myStops.filter(s => G.m.includes(stopMode(s)));
-        if (!ss.length) return "";
-        return '<div class="col"><div class="eyebrow"><span class="jp">' + G.jp + '</span><span class="fr">' + G.fr + '</span></div>' + ss.map(stopHTML).join("") + '</div>';
-      }).join("") + (myVelib.length ? '<div class="col"><div class="eyebrow"><span class="jp">自転車</span><span class="fr">Vélib\' en direct</span></div>' + myVelib.map((v, i) => velibHTML(state.velib[i], v)).join("") + '</div>' : "");
+      var order = [];
+      GROUPS.forEach(G => myStops.forEach(s => {
+        if (G.m.includes(stopMode(s))) order.push(s);
+      }));
+      g.innerHTML = order.map(stopHTML).join("") + myVelib.map((v, i) => velibHTML(state.velib[i], v)).join("");
     }
     renderHero();
     renderStamp();
     renderWx();
+    fitTransit();
   }
+  /* Tout tient sur un écran : colonnes et hauteur des cartes selon le nombre d'arrêts, départs en trop masqués */
+  function fitTransit() {
+    var g = $("#tgrid"),
+      page = $("#p-transit"),
+      cards = [].slice.call(g.children);
+    g.style.gridTemplateColumns = "";
+    cards.forEach(c => {
+      c.style.height = "";
+    });
+    if (!cards.length || g.querySelector(".onb") || page.offsetHeight === 0) return;
+    var W = g.clientWidth,
+      GAP = 10,
+      n = cards.length;
+    var maxCols = Math.max(1, Math.floor((W + GAP) / (230 + GAP)));
+    var rows = Math.ceil(n / Math.min(n, maxCols)),
+      cols = Math.ceil(n / rows);
+    g.style.gridTemplateColumns = "repeat(" + cols + ",minmax(0,1fr))";
+    var top = g.getBoundingClientRect().top - page.getBoundingClientRect().top + page.scrollTop;
+    var avail = page.clientHeight - top - 26;
+    var h = Math.max(96, Math.floor((avail - GAP * (rows - 1)) / rows));
+    cards.forEach(c => {
+      c.style.height = h + "px";
+      var bottom = c.getBoundingClientRect().bottom - 4;
+      [].forEach.call(c.querySelectorAll(".rows li"), (li, i) => {
+        li.style.display = i > 0 && li.getBoundingClientRect().bottom > bottom ? "none" : "";
+      });
+    });
+  }
+  window.addEventListener("resize", () => {
+    clearTimeout(fitTransit.t);
+    fitTransit.t = setTimeout(fitTransit, 200);
+  });
   $("#tgrid").addEventListener("click", e => {
     if (e.target.closest("[data-open-set]")) $("#openSet").click();
   });
@@ -4399,7 +4488,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var el = $("#stamp");
     var ago = state.lastOk ? Math.floor((Date.now() - state.lastOk) / 60000) : null;
     var t = ago === null ? "Chargement…" : ago < 1 ? "Mis à jour à l'instant" : "Mis à jour il y a " + ago + " min";
-    if (myStops.length && !cfg.prim) t += '<br><span class="demo">Clé PRIM à ajouter dans ⚙︎</span>';else {
+    if (myStops.length && !cfg.prim) t += '<br><span class="demo">Clé PRIM à ajouter dans les Réglages</span>';else {
       var bad = myStops.filter(s => state.err[s.id]).map(s => s.name);
       if (state.err.velib && myVelib.length) bad.push("Vélib'");
       if (bad.length) t += "<br><span class=\"dot\">·</span>Sans réponse : " + esc(bad.join(", "));
@@ -4413,7 +4502,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     lon: 2.3522
   };
   var wx = store.get("wx2", null);
-  var WMO = c => c === 0 ? ["☀️", "Ciel dégagé"] : c === 1 ? ["🌤️", "Plutôt dégagé"] : c === 2 ? ["⛅", "Partiellement nuageux"] : c === 3 ? ["☁️", "Couvert"] : c === 45 || c === 48 ? ["🌫️", "Brouillard"] : c >= 51 && c <= 57 ? ["🌦️", "Bruine"] : c >= 61 && c <= 67 ? ["🌧️", "Pluie"] : c >= 71 && c <= 77 ? ["🌨️", "Neige"] : c >= 80 && c <= 82 ? ["🌦️", "Averses"] : c >= 85 && c <= 86 ? ["🌨️", "Averses de neige"] : c >= 95 ? ["⛈️", "Orage"] : ["🌥️", "—"];
+  var WMO = c => c === 0 ? ["", "Ciel dégagé"] : c === 1 ? ["", "Plutôt dégagé"] : c === 2 ? ["", "Partiellement nuageux"] : c === 3 ? ["", "Couvert"] : c === 45 || c === 48 ? ["", "Brouillard"] : c >= 51 && c <= 57 ? ["", "Bruine"] : c >= 61 && c <= 67 ? ["", "Pluie"] : c >= 71 && c <= 77 ? ["", "Neige"] : c >= 80 && c <= 82 ? ["", "Averses"] : c >= 85 && c <= 86 ? ["", "Averses de neige"] : c >= 95 ? ["", "Orage"] : ["", "—"];
   function loadWeather() {
     var g, url, j, H, D, days, rain, tmax, tmin, now, keep, c, _t6;
     return _regeneratorAsync(function (_context6) {
@@ -4481,7 +4570,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var el = $("#wx");
     if (!el) return;
     if (!wx || !wx.cur) {
-      el.innerHTML = '<div class="wxm"><span class="wxi">🌥️</span><span class="wxd"><b>Météo indisponible pour le moment</b><span>Nouvel essai à la prochaine actualisation.</span></span></div>';
+      el.innerHTML = '<div class="wxm"><span class="wxi"></span><span class="wxd"><b>Météo indisponible pour le moment</b><span>Nouvel essai à la prochaine actualisation.</span></span></div>';
       return;
     }
     var k = dkey(Date.now()),
@@ -4495,7 +4584,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var rainTxt = wet ? "Pluie probable vers " + +wet[0].slice(11, 13) + " h (" + wet[1] + " %)" : today.length ? "Pas de pluie prévue d'ici ce soir" : "Pluie : prévision indisponible";
     var sun = wx.days[k],
       fmt = x => x.toFixed(1).replace(".", ",").replace(/,0$/, "");
-    el.innerHTML = '<div class="wxm"><span class="wxi">' + (night ? "🌙" : w[0]) + '</span><span class="wxt">' + r1(c.t) + '°<small>ressenti ' + r1(c.app) + '°</small></span></div>' + '<div class="wxd"><b>' + esc(w[1]) + '</b><span>Min ' + r1(wx.tmin[k]) + '° · max ' + r1(wx.tmax[k]) + '°</span></div>' + '<div class="wxd"><b>' + (wet ? '☔ ' : '🌂 ') + esc(rainTxt) + '</b>' + (sun != null ? '<span>☀️ ' + fmt(sun) + ' h de soleil cet après-midi sur la façade</span>' : '') + '</div>';
+    el.innerHTML = '<div class="wxm"><span class="wxi">' + (night ? "" : w[0]) + '</span><span class="wxt">' + r1(c.t) + '°<small>ressenti ' + r1(c.app) + '°</small></span></div>' + '<div class="wxd"><b>' + esc(w[1]) + '</b><span>Min ' + r1(wx.tmin[k]) + '° · max ' + r1(wx.tmax[k]) + '°</span></div>' + '<div class="wxd"><b>' + (wet ? ' ' : ' ') + esc(rainTxt) + '</b>' + (sun != null ? '<span> ' + fmt(sun) + ' h de soleil cet après-midi sur la façade</span>' : '') + '</div>';
   }
 
   /* ---------- Cycle d'actualisation ---------- */
@@ -4548,35 +4637,35 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var DOMAINS = [{
     d: "light",
     title: "Lumières",
-    ic: "💡"
+    ic: ""
   }, {
     d: "switch",
     title: "Prises",
-    ic: "🔌"
+    ic: ""
   }, {
     d: "climate",
     title: "Chauffage",
-    ic: "🌡️"
+    ic: ""
   }, {
     d: "cover",
     title: "Volets",
-    ic: "🪟"
+    ic: ""
   }, {
     d: "lock",
     title: "Serrures",
-    ic: "🔒"
+    ic: ""
   }, {
     d: "fan",
     title: "Ventilation",
-    ic: "🌀"
+    ic: ""
   }, {
     d: "media_player",
     title: "Musique & TV",
-    ic: "🎵"
+    ic: ""
   }, {
     d: "scene",
     title: "Ambiances",
-    ic: "🍵"
+    ic: ""
   }];
   var home = {
     entities: [],
@@ -4668,27 +4757,27 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var GH_APP = "intent://#Intent;package=com.google.android.apps.chromecast.app;S.browser_fallback_url=" + encodeURIComponent(GH_WEB) + ";end";
   var CHECK = [{
     k: "light",
-    ic: "💡",
+    ic: "",
     t: "Lumières éteintes"
   }, {
     k: "heat",
-    ic: "🌡️",
+    ic: "",
     t: "Chauffage en éco"
   }, {
     k: "win",
-    ic: "🪟",
+    ic: "",
     t: "Fenêtres fermées"
   }, {
     k: "plug",
-    ic: "🔌",
+    ic: "",
     t: "Plaques et fer coupés"
   }, {
     k: "keys",
-    ic: "🔑",
+    ic: "",
     t: "Clés, carte Navigo, téléphone"
   }, {
     k: "door",
-    ic: "🚪",
+    ic: "",
     t: "Porte verrouillée"
   }];
   var today = () => new Date().toDateString();
@@ -4710,9 +4799,9 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     }
     var c = getChecks(),
       n = CHECK.filter(x => c.done[x.k]).length;
-    $("#homeSummary").innerHTML = n === CHECK.length ? "<b>Tout est prêt ✨</b> Bonne route." : "Lancez votre routine <b>« Je pars »</b> dans Google Home, puis cochez la liste. <b>" + n + " / " + CHECK.length + "</b>";
+    $("#homeSummary").innerHTML = n === CHECK.length ? "<b>Tout est prêt </b> Bonne route." : "Lancez votre routine <b>« Je pars »</b> dans Google Home, puis cochez la liste. <b>" + n + " / " + CHECK.length + "</b>";
     $("#sections").className = "gh";
-    $("#sections").innerHTML = '<div class="sec"><h4>🍃 Avant de fermer la porte</h4><div class="check">' + CHECK.map(x => '<button class="tile' + (c.done[x.k] ? ' on' : '') + '" data-chk="' + x.k + '" aria-pressed="' + !!c.done[x.k] + '"><span class="ic">' + x.ic + '</span><span class="nm">' + esc(x.t) + '</span><span class="st">' + (c.done[x.k] ? 'Fait' : 'À vérifier') + '</span></button>').join("") + '</div><button class="reset" data-chk="__reset">Tout décocher</button></div>' + '<div class="sec"><h4>🏠 Créer la routine « Je pars »</h4><div class="guide"><ol>' + '<li>Dans l\'app Google Home, ouvrez l\'onglet <b>Automatisations</b> et appuyez sur <b>+</b>.</li>' + '<li>Choisissez une routine du foyer et nommez-la « Je pars ».</li>' + '<li>Déclencheur : la phrase « Je pars », par exemple.</li>' + '<li>Actions : éteindre toutes les lumières, mettre le chauffage en éco, éteindre la TV.</li>' + '</ol><p>Elle se lance ensuite d\'un appui dans l\'onglet Automatisations, ou à la voix. La liste à cocher se remet à zéro chaque jour.</p></div></div>';
+    $("#sections").innerHTML = '<div class="sec"><h4> Avant de fermer la porte</h4><div class="check">' + CHECK.map(x => '<button class="tile' + (c.done[x.k] ? ' on' : '') + '" data-chk="' + x.k + '" aria-pressed="' + !!c.done[x.k] + '"><span class="ic">' + x.ic + '</span><span class="nm">' + esc(x.t) + '</span><span class="st">' + (c.done[x.k] ? 'Fait' : 'À vérifier') + '</span></button>').join("") + '</div><button class="reset" data-chk="__reset">Tout décocher</button></div>' + '<div class="sec"><h4> Créer la routine « Je pars »</h4><div class="guide"><ol>' + '<li>Dans l\'app Google Home, ouvrez l\'onglet <b>Automatisations</b> et appuyez sur <b>+</b>.</li>' + '<li>Choisissez une routine du foyer et nommez-la « Je pars ».</li>' + '<li>Déclencheur : la phrase « Je pars », par exemple.</li>' + '<li>Actions : éteindre toutes les lumières, mettre le chauffage en éco, éteindre la TV.</li>' + '</ol><p>Elle se lance ensuite d\'un appui dans l\'onglet Automatisations, ou à la voix. La liste à cocher se remet à zéro chaque jour.</p></div></div>';
     $("#hanote").innerHTML = '<span class="tag">Google Home · sans boîtier</span><a href="' + GH_WEB + '" target="_blank" rel="noopener">Ouvrir la version web</a>';
   }
   $("#sections").addEventListener("click", ev => {
@@ -4722,7 +4811,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     if (b.dataset.chk === "__reset") c.done = {};else c.done[b.dataset.chk] = !c.done[b.dataset.chk];
     store.set("checks", c);
     renderGoogle();
-    if (CHECK.every(x => c.done[x.k])) toast("Tout est prêt 🍃 Bonne route.");
+    if (CHECK.every(x => c.done[x.k])) toast("Tout est prêt  Bonne route.");
   });
   function loadHome() {
     var r, all, _t7;
@@ -4856,18 +4945,18 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var open = ents.filter(e => e.entity_id.startsWith("lock.") && e.state === "unlocked").length;
     var clim = ents.find(e => e.entity_id.startsWith("climate."));
     var bits = [];
-    bits.push(lights ? "<b>" + lights + " lumière" + (lights > 1 ? "s" : "") + " allumée" + (lights > 1 ? "s" : "") + "</b>" : "Toutes les lumières sont éteintes ✨");
+    bits.push(lights ? "<b>" + lights + " lumière" + (lights > 1 ? "s" : "") + " allumée" + (lights > 1 ? "s" : "") + "</b>" : "Toutes les lumières sont éteintes ");
     if (plugs) bits.push("<b>" + plugs + " prise" + (plugs > 1 ? "s" : "") + " active" + (plugs > 1 ? "s" : "") + "</b>");
     if (open) bits.push("<b>porte déverrouillée</b>");
     if (clim && clim.attributes.current_temperature != null) bits.push(clim.attributes.current_temperature + " °C à l'intérieur");
-    $("#homeSummary").innerHTML = home.err && !ents.length ? "Home Assistant ne répond pas. Vérifiez l'adresse et le jeton dans ⚙︎." : bits.join(" · ");
+    $("#homeSummary").innerHTML = home.err && !ents.length ? "Home Assistant ne répond pas. Vérifiez l'adresse et le jeton dans les Réglages." : bits.join(" · ");
     $("#sections").innerHTML = DOMAINS.map(D => {
       var list = ents.filter(e => e.entity_id.startsWith(D.d + "."));
       if (!list.length) return "";
       return '<div class="sec"><h4>' + D.ic + ' ' + D.title + '</h4><div class="tiles">' + list.map(e => tile(D, e)).join("") + '</div></div>';
     }).join("");
     var n = $("#hanote");
-    n.innerHTML = (home.demo ? '<span class="tag">Exemple · reliez Home Assistant dans ⚙︎</span>' : home.err ? '<span class="tag late">Connexion perdue, nouvel essai dans une minute</span>' : '<span class="tag">Home Assistant connecté</span>') + '<a href="intent://#Intent;package=com.google.android.apps.chromecast.app;end">Ouvrir l\'app Google Home</a>';
+    n.innerHTML = (home.demo ? '<span class="tag">Exemple · reliez Home Assistant dans les Réglages</span>' : home.err ? '<span class="tag late">Connexion perdue, nouvel essai dans une minute</span>' : '<span class="tag">Home Assistant connecté</span>') + '<a href="intent://#Intent;package=com.google.android.apps.chromecast.app;end">Ouvrir l\'app Google Home</a>';
   }
   function tile(D, e) {
     var id = esc(e.entity_id),
@@ -4883,7 +4972,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     if (D.d === "scene") {
       return '<button class="tile" data-act="scene" data-id="' + id + '"><span class="ic">' + D.ic + '</span><span class="nm">' + esc(nm(e)) + '</span><span class="st">Lancer</span></button>';
     }
-    var ic = D.d === "lock" ? e.state === "locked" ? "🔒" : "🔓" : D.ic;
+    var ic = D.d === "lock" ? e.state === "locked" ? "" : "" : D.ic;
     return '<button class="tile' + (on ? ' on' : '') + '" data-act="toggle" data-d="' + D.d + '" data-id="' + id + '" aria-pressed="' + on + '"><span class="ic">' + ic + '</span><span class="nm">' + esc(nm(e)) + '</span><span class="st">' + esc(st) + '</span></button>';
   }
   $("#sections").addEventListener("click", ev => {
@@ -5049,7 +5138,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             entity_id: "all"
           }));
         case 6:
-          toast("Bonne route 🍃 La maison se met en veille.");
+          toast("Bonne route  La maison se met en veille.");
           _context1.n = 8;
           break;
         case 7:
@@ -5093,10 +5182,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     administrative_region: "Ville"
   };
   var TYPE_IC = {
-    address: "📍",
-    stop_area: "🚉",
-    poi: "⭐",
-    administrative_region: "🏙️"
+    address: "",
+    stop_area: "",
+    poi: "",
+    administrative_region: ""
   };
   function coordOf(p) {
     var o = p[p.embedded_type] || {};
@@ -5130,7 +5219,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       sugg.innerHTML = "";
       return;
     }
-    sugg.innerHTML = suggList.map((p, i) => '<li role="option" data-i="' + i + '" aria-selected="' + (i === suggSel) + '"><span>' + (TYPE_IC[p.type] || "📍") + '</span><span>' + esc(p.name) + '</span><span class="ty">' + esc(TYPE_FR[p.type] || "") + '</span></li>').join("");
+    sugg.innerHTML = suggList.map((p, i) => '<li role="option" data-i="' + i + '" aria-selected="' + (i === suggSel) + '"><span>' + (TYPE_IC[p.type] || "") + '</span><span>' + esc(p.name) + '</span><span class="ty">' + esc(TYPE_FR[p.type] || "") + '</span></li>').join("");
     sugg.hidden = false;
   }
   qIn.addEventListener("input", () => {
@@ -5219,7 +5308,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     planRoute();
   });
 
-  /* Point de départ : la position de la tablette, réglée une fois dans ⚙︎. Repli : adresse des réglages. */
+  /* Point de départ : la position de la tablette, réglée une fois dans les Réglages. Repli : adresse des réglages. */
   var originSrc = "geo";
   function tabletPos() {
     return new Promise((res, rej) => {
@@ -5269,7 +5358,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             _context12.n = 3;
             break;
           }
-          throw new Error("Indiquez la position de la tablette dans ⚙︎ Réglages.");
+          throw new Error("Indiquez la position de la tablette dans les Réglages.");
         case 3:
           h = store.get("homePlace", null);
           if (!(h && h.q === q)) {
@@ -5286,7 +5375,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             _context12.n = 6;
             break;
           }
-          throw new Error("Votre adresse de départ est introuvable. Corrigez-la dans ⚙︎.");
+          throw new Error("Votre adresse de départ est introuvable. Corrigez-la dans les Réglages.");
         case 6:
           r.q = q;
           store.set("homePlace", r);
@@ -5501,7 +5590,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             t: new Date(t0),
             dur: w1,
             to: "Vélib' " + st.name,
-            note: st.mech + st.eb + " vélo" + (st.mech + st.eb > 1 ? "s" : "") + " dispo" + (st.eb ? ", dont " + st.eb + " ⚡" : "")
+            note: st.mech + st.eb + " vélo" + (st.mech + st.eb > 1 ? "s" : "") + " dispo" + (st.eb ? ", dont " + st.eb + " " : "")
           }, {
             k: "bike",
             t: new Date(tBike),
@@ -5525,7 +5614,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             walk: w1 + w2,
             transfers: 0,
             steps,
-            info: "Vélo à prendre à <b>" + esc(st.name) + "</b>" + (eb ? " · électrique ⚡ conseillé" : " · mécanique")
+            info: "Vélo à prendre à <b>" + esc(st.name) + "</b>" + (eb ? " · électrique  conseillé" : " · mécanique")
           });
       }
     }, null, null, null, Promise);
@@ -5536,12 +5625,12 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     return m < 60 ? m + "<small> min</small>" : Math.floor(m / 60) + "<small> h </small>" + String(m % 60).padStart(2, "0");
   };
   function stepIcon(s) {
-    if (s.k === "walk") return "🚶";
-    if (s.k === "bike") return "🚲";
-    if (s.k === "car") return "🚗";
-    if (s.k === "transfer") return "🔁";
-    if (s.k === "wait") return "⏳";
-    return RE_METRO.test(s.mode) ? "🚇" : /rer|train|transilien/.test(s.mode) ? "🚆" : /tram/.test(s.mode) ? "🚊" : "🚌";
+    if (s.k === "walk") return "";
+    if (s.k === "bike") return "";
+    if (s.k === "car") return "";
+    if (s.k === "transfer") return "";
+    if (s.k === "wait") return "";
+    return RE_METRO.test(s.mode) ? "" : /rer|train|transilien/.test(s.mode) ? "" : /tram/.test(s.mode) ? "" : "";
   }
   var badge2 = s => '<span class="lb2" style="background:' + (s.color || "var(--ai)") + ';color:' + (s.tcolor || "var(--card)") + '">' + esc(s.code) + '</span>';
   function legsHTML(j) {
@@ -5555,17 +5644,17 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
         main = stepIcon(s) + " " + badge2(s) + " vers " + esc(s.dir);
         sub = esc(s.from) + " → " + esc(s.to) + (s.stops ? " · " + s.stops + " arrêt" + (s.stops > 1 ? "s" : "") : "");
       } else if (s.k === "walk") {
-        main = "🚶 Marcher " + mins(s.dur);
+        main = "Marcher " + mins(s.dur);
         sub = s.to ? "jusqu'à " + esc(s.to) : "";
       } else if (s.k === "bike") {
-        main = "🚲 Vélib' " + mins(s.dur);
+        main = "Vélib' " + mins(s.dur);
         sub = s.to ? "jusqu'à " + esc(s.to) : "";
       } else if (s.k === "car") {
-        main = "🚗 Voiture " + mins(s.dur);
+        main = " Voiture " + mins(s.dur);
       } else if (s.k === "transfer") {
-        main = "🔁 Correspondance à pied, " + mins(s.dur);
+        main = " Correspondance à pied, " + mins(s.dur);
       } else {
-        main = "⏳ Attente " + mins(s.dur);
+        main = " Attente " + mins(s.dur);
       }
       if (s.note) sub += (sub ? " · " : "") + esc(s.note);
       return '<li><span class="st0">' + (s.t ? fmtT.format(s.t) : "") + '</span><span>' + main + (sub ? '<span class="sub">' + sub + '</span>' : '') + '</span></li>';
@@ -5610,7 +5699,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var url = uberLink(name, from, to),
       svg = qrSVG(url);
     var km = from && from.coord && to && to.coord ? hav(from.coord, to.coord) * 1.3 / 1000 : null;
-    return '<div class="rc vtc">' + (svg ? '<div class="qr" role="img" aria-label="QR code Uber vers ' + esc(name) + '">' + svg + '</div>' : '') + '<div class="vt"><div class="rk"><span>🚕 VTC · Uber</span></div><h3>Scannez avec votre téléphone</h3>' + '<p>Uber s\'ouvre <b>sur votre propre compte</b>, avec le départ d\'ici et l\'arrivée à <b>' + esc(name) + '</b> déjà remplis. Le prix et l\'attente s\'affichent dans l\'appli avant de commander.</p>' + (km ? '<p>Environ ' + km.toFixed(1).replace(".", ",") + ' km par la route.</p>' : '') + (svg ? '' : '<p>QR code indisponible hors connexion.</p>') + '</div></div>';
+    return '<div class="rc vtc">' + (svg ? '<div class="qr" role="img" aria-label="QR code Uber vers ' + esc(name) + '">' + svg + '</div>' : '') + '<div class="vt"><div class="rk"><span> VTC · Uber</span></div><h3>Scannez avec votre téléphone</h3>' + '<p>Uber s\'ouvre <b>sur votre propre compte</b>, avec le départ d\'ici et l\'arrivée à <b>' + esc(name) + '</b> déjà remplis. Le prix et l\'attente s\'affichent dans l\'appli avant de commander.</p>' + (km ? '<p>Environ ' + km.toFixed(1).replace(".", ",") + ' km par la route.</p>' : '') + (svg ? '' : '<p>QR code indisponible hors connexion.</p>') + '</div></div>';
   }
   function renderRoutes(name, R, from, to, demo) {
     lastRoute = {
@@ -5625,10 +5714,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       if (!j || j.none) return '<div class="rc"><div class="rk"><span>' + ic + ' ' + label + '</span></div><span class="none">' + esc(j && j.none ? j.none : "Aucun trajet trouvé pour le moment.") + '</span></div>';
       var lm = Math.round((j.dep - Date.now()) / 60000);
       var other = key === "metro" && !hasM(j, RE_METRO) ? '<span class="tag">sans métro</span>' : key === "rer" && !hasM(j, RE_RER) ? '<span class="tag">sans RER</span>' : "";
-      return '<div class="rc' + (fastest === key ? ' win' : '') + '" data-pick="' + key + '"><div class="rk"><span>' + ic + ' ' + label + '</span>' + (fastest === key ? '<span class="fast">Le plus rapide</span>' : other) + '</div>' + '<div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b></div>' + '<div class="legs">' + legsHTML(j) + '</div>' + (j.info ? '<div class="rt">' + j.info + '</div>' : '') + '<div class="rt">' + (j.bike ? '' : (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'Sans correspondance') + ' · ') + mins(j.walk) + ' à pied</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="' + key + '">📱 Emporter sur mon téléphone</button></div>';
+      return '<div class="rc' + (fastest === key ? ' win' : '') + '" data-pick="' + key + '"><div class="rk"><span>' + ic + ' ' + label + '</span>' + (fastest === key ? '<span class="fast">Le plus rapide</span>' : other) + '</div>' + '<div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b></div>' + '<div class="legs">' + legsHTML(j) + '</div>' + (j.info ? '<div class="rt">' + j.info + '</div>' : '') + '<div class="rt">' + (j.bike ? '' : (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'Sans correspondance') + ' · ') + mins(j.walk) + ' à pied</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="' + key + '"> Emporter sur mon téléphone</button></div>';
     };
-    var origin = demo ? "Depuis la position de la tablette" : originSrc === "geo" ? "📍 Depuis la position de la tablette" : "Depuis l'adresse des réglages";
-    routeEl.innerHTML = routeHead(name, (demo ? '<span class="tag">Exemple · ajoutez votre clé dans ⚙︎</span> ' : '') + esc(origin) + ' · départ maintenant') + '<div class="routes">' + card("metro", "Métro", "🚇", R.metro) + card("rer", "RER", "🚆", R.rer) + card("bike", "Vélib'", "🚲", R.bike) + vtcHTML(name, from, to) + '</div>';
+    var origin = demo ? "Depuis la position de la tablette" : originSrc === "geo" ? " Depuis la position de la tablette" : "Depuis l'adresse des réglages";
+    routeEl.innerHTML = routeHead(name, (demo ? '<span class="tag">Exemple · ajoutez votre clé dans les Réglages</span> ' : '') + esc(origin) + ' · départ maintenant') + '<div class="routes">' + card("metro", "Métro", "", R.metro) + card("rer", "RER", "", R.rer) + card("bike", "Vélib'", "", R.bike) + vtcHTML(name, from, to) + '</div>';
   }
   function demoRoutes() {
     var n = Date.now(),
@@ -5712,12 +5801,12 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
         dur: 40 * 60,
         walk: 7 * 60,
         transfers: 0,
-        info: "Vélo à prendre à <b>votre station</b> · électrique ⚡ conseillé",
+        info: "Vélo à prendre à <b>votre station</b> · électrique  conseillé",
         steps: [S("walk", {
           t: at(0),
           dur: 300,
           to: "Votre station Vélib'",
-          note: "7 vélos dispo, dont 3 ⚡"
+          note: "7 vélos dispo, dont 3 "
         }), S("bike", {
           t: at(6),
           dur: 1920,
@@ -5864,9 +5953,9 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var j = lastRoute.R[kind],
       L = mapsLinks(kind);
     var lab = {
-      metro: "🚇 Métro",
-      rer: "🚆 RER",
-      bike: "🚲 Vélib'"
+      metro: " Métro",
+      rer: " RER",
+      bike: " Vélib'"
     }[kind];
     $("#tkKind").textContent = lab + " · " + Math.max(1, Math.round(j.dur / 60)) + " min";
     $("#tkTitle").textContent = "Vers " + lastRoute.name;
@@ -5918,7 +6007,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* ---------- Plantes · guide d'entretien, exposition sud-ouest ---------- */
   var PLANTS = [{
     id: "pin",
-    ic: "🌲",
+    ic: "",
     name: "Pin noir du Japon",
     sub: "Pinus thunbergii",
     spot: "Semis : à 1–2 m de la fenêtre. Après la levée : juste devant, au soleil.",
@@ -5928,7 +6017,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 45
   }, {
     id: "amaryllis",
-    ic: "🌺",
+    ic: "",
     name: "Amaryllis",
     sub: "Hippeastrum",
     spot: "Devant la fenêtre, plein soleil.",
@@ -5938,7 +6027,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 30
   }, {
     id: "monstera",
-    ic: "🌿",
+    ic: "",
     name: "Monstera",
     sub: "Plante gruyère",
     spot: "À 1 m de la fenêtre, lumière vive indirecte.",
@@ -5948,7 +6037,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 25
   }, {
     id: "areca",
-    ic: "🌴",
+    ic: "",
     name: "Palmier Areca",
     sub: "Dypsis lutescens",
     spot: "À 1 m ou derrière un voilage, loin des radiateurs.",
@@ -5958,7 +6047,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 35
   }, {
     id: "anthurium",
-    ic: "❤️",
+    ic: "",
     name: "Anthurium",
     sub: "Langue de feu",
     spot: "À 1–1,5 m de la fenêtre, sans soleil direct.",
@@ -5968,7 +6057,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 30
   }, {
     id: "pilea",
-    ic: "🪙",
+    ic: "",
     name: "Pilea",
     sub: "Plante à monnaie chinoise",
     spot: "À 1–1,5 m de la fenêtre, sans soleil brûlant l'après-midi. Tourner le pot d'un quart chaque semaine.",
@@ -5978,7 +6067,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 25
   }, {
     id: "calathea",
-    ic: "🍃",
+    ic: "",
     name: "Calathea",
     sub: "Plante paon",
     spot: "En retrait, à 2 m, loin des radiateurs.",
@@ -5988,7 +6077,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 45
   }, {
     id: "fougere",
-    ic: "🌱",
+    ic: "",
     name: "Fougère de Boston",
     sub: "Nephrolepis",
     spot: "En retrait, à 2 m, loin des radiateurs.",
@@ -5998,7 +6087,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     min: 50
   }, {
     id: "spath",
-    ic: "🤍",
+    ic: "",
     name: "Fleur de lune",
     sub: "Spathiphyllum",
     spot: "Fond de pièce, coin ombragé.",
@@ -6061,25 +6150,25 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Saisons : multiplicateur du rythme d'hiver et conseils propres à chaque plante */
   var SE = {
     w: {
-      ic: "❄️",
+      ic: "",
       name: "Hiver",
       months: "déc.–fév.",
       adj: "d'hiver"
     },
     sp: {
-      ic: "🌷",
+      ic: "",
       name: "Printemps",
       months: "mars–mai",
       adj: "de printemps"
     },
     su: {
-      ic: "☀️",
+      ic: "",
       name: "Été",
       months: "juin–août",
       adj: "d'été"
     },
     au: {
-      ic: "🍂",
+      ic: "",
       name: "Automne",
       months: "sept.–nov.",
       adj: "d'automne"
@@ -6113,28 +6202,28 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       bloom: "Fleurit en hiver, 1 fois par an",
       ph: {
         pre: {
-          ic: "🌱",
+          ic: "",
           name: "Avant la tige",
           months: "novembre",
           every: 10,
           t: "Le bulbe se réveille. Arroser très peu, sur le bord du pot, jusqu'à l'apparition de la tige florale."
         },
         bloom: {
-          ic: "🌺",
+          ic: "",
           name: "Floraison",
           months: "déc.–mars",
           every: 6,
           t: "Terre légèrement humide, eau sur les bords, jamais sur le bulbe. Tourner le pot d'un quart de tour tous les 2–3 jours pour que la tige pousse droite. Couper chaque fleur fanée."
         },
         leaf: {
-          ic: "🍃",
+          ic: "",
           name: "Après floraison",
           months: "avr.–août",
           every: 5,
           t: "Couper la tige quand elle jaunit, garder les feuilles. Arroser régulièrement et donner de l'engrais toutes les 2 semaines jusqu'en août : c'est ce qui recharge le bulbe. Elle peut passer l'été au balcon."
         },
         rest: {
-          ic: "😴",
+          ic: "",
           name: "Repos",
           months: "sept.–oct.",
           every: 0,
@@ -6303,7 +6392,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     }) : ["w", "sp", "su", "au"].map(k => [SE[k].ic + ' ' + SE[k].name + ' · ' + SE[k].months, C[k].t, k === se]);
     var cur = items.find(i => i[2]);
     var sel = ph ? '<select data-pl="phase" data-id="' + p.id + '" aria-label="Phase de l\'amaryllis"><option value=""' + (ph.auto ? ' selected' : '') + '>Phase : automatique (selon le mois)</option>' + PH_ORDER.map(k => '<option value="' + k + '"' + (!ph.auto && ph.k === k ? ' selected' : '') + '>' + C.ph[k].ic + ' ' + esc(C.ph[k].name) + '</option>').join("") + '</select>' : '';
-    return '<div class="season"><div class="sh"><b>' + esc(cur[0]) + '</b><span class="tag">🌸 ' + esc(C.bloom) + '</span></div><p>' + esc(cur[1]) + '</p>' + sel + '<details data-id="' + p.id + '"' + (plOpen.has(p.id) ? ' open' : '') + '><summary>Le reste de l\'année</summary><ul>' + items.filter(i => !i[2]).map(i => '<li><b>' + esc(i[0]) + '</b> — ' + esc(i[1]) + '</li>').join("") + '</ul></details></div>';
+    return '<div class="season"><div class="sh"><b>' + esc(cur[0]) + '</b><span class="tag"> ' + esc(C.bloom) + '</span></div><p>' + esc(cur[1]) + '</p>' + sel + '<details data-id="' + p.id + '"' + (plOpen.has(p.id) ? ' open' : '') + '><summary>Le reste de l\'année</summary><ul>' + items.filter(i => !i[2]).map(i => '<li><b>' + esc(i[0]) + '</b> — ' + esc(i[1]) + '</li>').join("") + '</ul></details></div>';
   }
   var DAY = 86400000,
     sod = t => {
@@ -6379,21 +6468,32 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       mute: !!c.entity && !live && haReady()
     };
   }
-  function plCard(p, st) {
+  /* Urgence : en retard d'abord, puis le moins de jours restants ; « à suivre » après les urgentes ; repos en dernier */
+  function plUrg(p, st) {
+    if (st.lv === "rest") return 1e6;
+    if (st.live) return st.lv === "due" ? -50 : st.lv === "soon" ? 0.5 : 50;
+    if (st.u.lastWater) {
+      var sp = sunPlan(p, st.c, st.u.lastWater);
+      return sp.left;
+    }
+    return 1.5;
+  }
+  var plOpenRow = new Set();
+  function plInfo(p, st) {
     var c = st.c,
       u = st.u;
-    var mid;
-    if (c.rest) {
-      mid = '<div class="sub">Pas d\'arrosage pendant le repos : les rappels reprendront avec la phase suivante.</div>';
-    } else if (st.live) {
-      var v = Math.max(0, Math.min(100, st.s.v));
-      mid = '<div class="big">' + Math.round(st.s.v) + '<small>% d\'humidité</small></div><div class="gauge" aria-hidden="true"><i style="width:' + v + '%"></i><b style="left:' + c.min + '%"></b></div>' + '<div class="sub">Seuil ' + c.min + ' % · mesuré ' + sinceTxt(st.s.at) + (u.lastWater ? ' · arrosée ' + relDay(u.lastWater) : '') + '</div>';
-    } else if (u.lastWater) {
-      mid = '<div class="sub">Arrosée <b>' + relDay(u.lastWater) + '</b> · rythme ' + c.rlab + ' : tous les ' + c.every + ' j' + (st.adv ? ' · <span class="sunadj">☀️ avancé de ' + st.adv + ' j par le soleil</span>' : '') + (st.mute ? ' · <span class="warn">capteur muet</span>' : '') + '</div>';
-    } else mid = '<div class="sub">Indiquez le dernier arrosage ci-dessous pour lancer les rappels.' + (st.mute ? ' <span class="warn">Capteur muet.</span>' : '') + '</div>';
-    var today = u.lastWater && dAgo(u.lastWater) === 0,
-      mistToday = u.lastMist && dAgo(u.lastMist) === 0;
-    return '<article class="pl ' + st.lv + '"><div class="plh"><span class="plic" aria-hidden="true">' + p.ic + '</span><div><h3>' + esc(p.name) + '</h3><span class="lat">' + esc(p.sub) + '</span></div><span class="pls ' + st.lv + '">' + esc(st.lab) + '</span></div>' + mid + (st.mist ? '<div class="sub"><span class="tag">💨 À brumiser aujourd\'hui</span></div>' : '') + seasonHTML(p) + '<p class="plinfo"><span>💧 ' + esc(p.how) + '</span><span>📍 ' + esc(p.spot) + '</span></p>' + '<div class="placts"><button type="button" class="' + (today ? 'done' : st.lv === "due" ? 'pri' : '') + '" data-pl="water" data-id="' + p.id + '">' + (today ? '✓ Arrosée' : '💧 Arrosée') + '</button>' + (c.mist > 0 ? '<button type="button" class="' + (mistToday ? 'done' : st.mist ? 'pri' : '') + '" data-pl="mist" data-id="' + p.id + '">' + (mistToday ? '✓ Brumisée' : '💨 Brumisée') + '</button>' : '') + '<select data-pl="when" data-id="' + p.id + '" aria-label="Date du dernier arrosage"><option value="">Arrosée un autre jour…</option><option value="1">hier</option><option value="2">avant-hier</option><option value="3">il y a 3 jours</option><option value="5">il y a 5 jours</option><option value="7">il y a une semaine</option></select></div></article>';
+    var t;
+    if (c.rest) t = "En repos : pas d'arrosage, les rappels reprendront avec la phase suivante.";else if (st.live) t = "Humidité " + Math.round(st.s.v) + " % (seuil " + c.min + " %), mesurée " + sinceTxt(st.s.at) + ".";else if (u.lastWater) t = "Arrosée " + relDay(u.lastWater) + " · rythme " + c.rlab + " : tous les " + c.every + " j" + (st.adv ? " · avancé de " + st.adv + " j par le soleil" : "") + ".";else t = "Cochez le dernier arrosage pour lancer les rappels.";
+    if (c.mist > 0) t += " Brumiser tous les " + c.mist + " j" + (u.lastMist ? " (dernière fois " + relDay(u.lastMist) + ")" : "") + ".";
+    return '<tr class="pldet"><td colspan="6"><p class="sub">' + esc(t) + '</p>' + seasonHTML(p) + '<p class="plinfo"><span><b>Arrosage :</b> ' + esc(p.how) + '</span><span><b>Emplacement :</b> ' + esc(p.spot) + '</span></p></td></tr>';
+  }
+  function plRow(p, st) {
+    var u = st.u,
+      w = u.lastWater ? dAgo(u.lastWater) : null,
+      m = u.lastMist && dAgo(u.lastMist) === 0,
+      open = plOpenRow.has(p.id);
+    var box = (k, on, lab) => '<td class="ck"><label><input type="checkbox" data-pl="' + k + '" data-id="' + p.id + '"' + (on ? ' checked' : '') + '><span>' + lab + '</span></label></td>';
+    return '<tr class="plr ' + st.lv + (open ? ' open' : '') + '"><th scope="row"><button type="button" class="pln" data-pl="info" data-id="' + p.id + '" aria-expanded="' + open + '">' + '<span class="car">' + (open ? '▾' : '▸') + '</span>' + esc(p.name) + '</button></th>' + '<td><span class="pls ' + st.lv + '">' + esc(st.lab) + '</span>' + (st.mist ? ' <span class="tag">à brumiser</span>' : '') + '</td>' + box("w0", w === 0, "Arrosée") + box("w1", w === 1, "Hier") + box("w2", w === 2, "Avant-hier") + (st.c.mist > 0 ? box("mist", m, "Brumisée") : '<td class="ck"></td>') + '</tr>' + (open ? plInfo(p, st) : '');
   }
   var LV = {
     due: 0,
@@ -6417,26 +6517,26 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   function renderPlants() {
     var el = $("#p-plants");
     if (!el) return;
-    var list = PLANTS.map(p => ({
-      p,
-      st: plStatus(p)
-    })).sort((a, b) => LV[a.st.lv] - LV[b.st.lv]);
+    var list = PLANTS.map(p => {
+      var st = plStatus(p);
+      return {
+        p,
+        st,
+        k: plUrg(p, st)
+      };
+    }).sort((a, b) => a.k - b.k);
     var nDue = list.filter(x => x.st.lv === "due").length,
-      nMist = list.filter(x => x.st.mist).length,
-      nUnk = list.filter(x => x.st.lv === "unknown").length,
-      nLive = list.filter(x => x.st.live).length;
-    var bits = [nDue ? '<b>' + nDue + ' à arroser</b>' : 'Personne n\'a soif ✨'];
+      nMist = list.filter(x => x.st.mist).length;
+    var bits = [nDue ? '<b>' + nDue + ' à arroser</b>' : 'Personne n\'a soif'];
     if (nMist) bits.push(nMist + ' à brumiser');
-    if (nUnk) bits.push(nUnk + ' à suivre');
     var now = Date.now(),
       sc = plSaucers(),
       ready = sc.filter(x => x.at <= now),
       wait = sc.filter(x => x.at > now),
       names = a => esc([...new Set(a.map(x => x.n))].join(", "));
     var saucer = '';
-    if (ready.length) saucer = '<div class="saucer"><span>🫙 Videz la soucoupe : <b>' + names(ready) + '</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';else if (wait.length) saucer = '<div class="saucer"><span>🫙 Soucoupe à vider dans ' + Math.ceil((Math.min(...wait.map(x => x.at)) - now) / 60000) + ' min : ' + names(wait) + '</span></div>';
-    var mode = !haReady() ? '<span class="tag">☀️ Rythme ajusté au soleil du jour</span><span>Intérieur estimé : 19 °C minimum, air sec.</span>' : plErr ? '<span class="tag late">Home Assistant ne répond pas · rappels au calendrier en attendant</span>' : '<span class="tag">🔌 ' + nLive + ' capteur' + (nLive > 1 ? 's' : '') + ' en direct</span>';
-    el.innerHTML = '<div class="leave"><div><h2>Plantes 🪴</h2><p>' + bits.join(' · ') + '</p></div><button class="go" type="button" data-pl="settings">Réglages des rappels</button></div>' + saucer + '<div class="plgrid">' + list.map(x => plCard(x.p, x.st)).join("") + '</div>' + '<div class="hanote">' + mode + '<span>Eau à température ambiante, filtrée ou reposée 24 h.</span></div>';
+    if (ready.length) saucer = '<div class="saucer"><span>Videz la soucoupe : <b>' + names(ready) + '</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';else if (wait.length) saucer = '<div class="saucer"><span>Soucoupe à vider dans ' + Math.ceil((Math.min(...wait.map(x => x.at)) - now) / 60000) + ' min : ' + names(wait) + '</span></div>';
+    el.innerHTML = '<div class="plhead"><h2>Plantes</h2><p>' + bits.join(' · ') + '</p><button class="btn" type="button" data-pl="settings">Réglages des rappels</button></div>' + saucer + '<table class="pltab"><tbody>' + list.map(x => plRow(x.p, x.st)).join("") + '</tbody></table>' + '<p class="hanote">Touchez le nom d\'une plante pour ses conseils. Eau à température ambiante, filtrée ou reposée 24 h.</p>';
     plBadge();
   }
   var plBusy = () => {
@@ -6510,62 +6610,67 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   $("#p-plants").addEventListener("click", ev => {
     var b = ev.target.closest("button[data-pl]");
     if (!b) return;
-    var a = b.dataset.pl,
-      p = PLANTS.find(x => x.id === b.dataset.id);
+    var a = b.dataset.pl;
     if (a === "settings") return openPlSet();
     if (a === "saucer") {
       store.set("saucers", plSaucers().filter(x => x.at > Date.now()));
       renderPlants();
       return;
     }
-    if (!p) return;
-    var u = pu(p.id);
-    if (a === "water") {
-      u.lastWater = Date.now();
-      plSave();
-      var s = plSaucers();
-      s.push({
-        n: p.name,
-        at: Date.now() + 15 * 60000
-      });
-      store.set("saucers", s);
-      toast("💧 " + p.name + " arrosée · soucoupe à vider dans 15 min");
+    if (a === "info") {
+      var _id = b.dataset.id;
+      if (plOpenRow.has(_id)) plOpenRow.delete(_id);else plOpenRow.add(_id);
+      renderPlants();
     }
-    if (a === "mist") {
-      u.lastMist = Date.now();
-      plSave();
-      toast("💨 " + p.name + " brumisée");
-    }
-    renderPlants();
   });
   $("#p-plants").addEventListener("change", ev => {
-    var s = ev.target.closest('select[data-pl="when"]');
-    if (!s || !s.value) return;
-    var p = PLANTS.find(x => x.id === s.dataset.id),
-      u = pu(p.id);
-    u.lastWater = sod(Date.now()) - +s.value * DAY + 12 * 3600000;
-    plSave();
-    toast(p.name + " : arrosée " + relDay(u.lastWater));
-    s.blur();
-    renderPlants();
-  });
-  $("#p-plants").addEventListener("change", ev => {
-    var s = ev.target.closest('select[data-pl="phase"]');
-    if (!s) return;
-    var u = pu(s.dataset.id);
-    if (s.value) u.phase = s.value;else delete u.phase;
-    plSave();
-    var ph = plPhase(PLANTS.find(p => p.id === s.dataset.id));
-    toast("Amaryllis : phase « " + ph.name + " »" + (ph.auto ? " (automatique)" : ""));
-    s.blur();
-    renderPlants();
-  });
-  $("#p-plants").addEventListener("toggle", e => {
-    var d = e.target;
-    if (d && d.tagName === "DETAILS" && d.dataset.id) {
-      if (d.open) plOpen.add(d.dataset.id);else plOpen.delete(d.dataset.id);
+    var sel = ev.target.closest('select[data-pl="phase"]');
+    if (sel) {
+      var _u = pu(sel.dataset.id);
+      if (sel.value) _u.phase = sel.value;else delete _u.phase;
+      plSave();
+      var ph = plPhase(PLANTS.find(p => p.id === sel.dataset.id));
+      toast("Amaryllis : phase « " + ph.name + " »" + (ph.auto ? " (automatique)" : ""));
+      sel.blur();
+      renderPlants();
+      return;
     }
-  }, true);
+    var cb = ev.target.closest('input[type="checkbox"][data-pl]');
+    if (!cb) return;
+    var p = PLANTS.find(x => x.id === cb.dataset.id),
+      u = pu(p.id),
+      k = cb.dataset.pl;
+    if (k === "mist") {
+      if (cb.checked) {
+        u.prevMist = u.lastMist || null;
+        u.lastMist = Date.now();
+        toast(p.name + " brumisée");
+      } else {
+        if (u.prevMist) u.lastMist = u.prevMist;else delete u.lastMist;
+        delete u.prevMist;
+      }
+    } else {
+      var d = +k.slice(1);
+      if (cb.checked) {
+        if (!(u.lastWater && dAgo(u.lastWater) < d)) u.prevWater = u.lastWater || null;
+        u.lastWater = d === 0 ? Date.now() : sod(Date.now()) - d * DAY + 12 * 3600000;
+        if (d === 0) {
+          var s = plSaucers();
+          s.push({
+            n: p.name,
+            at: Date.now() + 15 * 60000
+          });
+          store.set("saucers", s);
+          toast(p.name + " arrosée · soucoupe à vider dans 15 min");
+        } else toast(p.name + " : arrosée " + relDay(u.lastWater));
+      } else {
+        if (u.prevWater) u.lastWater = u.prevWater;else delete u.lastWater;
+        delete u.prevWater;
+      }
+    }
+    plSave();
+    renderPlants();
+  });
   /* Réglages des plantes */
   var plDlg = $("#plDlg");
   function openPlSet() {
@@ -6602,7 +6707,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       };
     }).filter(r => /^sensor\.[a-z0-9_]+$/i.test(r.e));
     var svc = $("#plNotify").value.trim() || "notify.mobile_app_mon_telephone";
-    $("#plYaml").value = !rows.length ? "# Indiquez d'abord le capteur d'au moins une plante (champ « Capteur »)." : ['alias: "Plantes · alerte arrosage"', 'description: "Généré par Genkan"', 'mode: queued', 'triggers:'].concat(...rows.map(r => ['  - trigger: numeric_state', '    entity_id: ' + r.e, '    below: ' + r.min, '    for: "00:30:00"', '    id: "' + r.n.replace(/"/g, "") + '"'])).concat(['actions:', '  - action: ' + svc, '    data:', '      title: "🪴 {{ trigger.id }} a soif"', '      message: "Terre à {{ trigger.to_state.state }} % (seuil {{ trigger.below }} %). Videz la soucoupe 15 min après."']).join("\n");
+    $("#plYaml").value = !rows.length ? "# Indiquez d'abord le capteur d'au moins une plante (champ « Capteur »)." : ['alias: "Plantes · alerte arrosage"', 'description: "Généré par Genkan"', 'mode: queued', 'triggers:'].concat(...rows.map(r => ['  - trigger: numeric_state', '    entity_id: ' + r.e, '    below: ' + r.min, '    for: "00:30:00"', '    id: "' + r.n.replace(/"/g, "") + '"'])).concat(['actions:', '  - action: ' + svc, '    data:', '      title: " {{ trigger.id }} a soif"', '      message: "Terre à {{ trigger.to_state.state }} % (seuil {{ trigger.below }} %). Videz la soucoupe 15 min après."']).join("\n");
   }
   $("#plRows").addEventListener("input", plYamlRefresh);
   $("#plNotify").addEventListener("input", plYamlRefresh);
@@ -6663,12 +6768,16 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* ---------- Pages & gestes ---------- */
   var page = Math.min(2, Math.max(0, store.get("page", 0) | 0));
   function goPage(p) {
+    var was = page;
     page = p;
     $("#track").style.transform = "translateX(" + -100 / 3 * p + "%)";
     [0, 1, 2].forEach(i => $("#t" + i).setAttribute("aria-selected", p === i));
     store.set("page", p);
     if (p === 1) loadHome();
-    if (p === 2) loadPlants();
+    if (p === 2) {
+      if (was !== 2) plOpenRow.clear();
+      loadPlants();
+    }
   }
   $("#t0").onclick = () => goPage(0);
   $("#t1").onclick = () => goPage(1);
@@ -6762,7 +6871,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       lon: +p.coords.longitude.toFixed(5),
       at: Date.now(),
       src: "gps"
-    }, "📍 Position de la tablette enregistrée"), () => {
+    }, " Position de la tablette enregistrée"), () => {
       renderPos();
       toast("Localisation refusée : indiquez plutôt une adresse.");
     }, {
@@ -6811,7 +6920,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             lon: +(+c.lon).toFixed(5),
             at: Date.now(),
             src: "addr"
-          }, "📍 Position enregistrée à partir de l'adresse");
+          }, " Position enregistrée à partir de l'adresse");
           _context22.n = 6;
           break;
         case 5:
@@ -6867,7 +6976,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
               } : null
             };
           });
-          ul.innerHTML = stopCands.length ? stopCands.map((c, i) => '<li data-i="' + i + '"><span>🚏 ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + '</span></li>').join("") : '<li class="ty">Aucun arrêt trouvé.</li>';
+          ul.innerHTML = stopCands.length ? stopCands.map((c, i) => '<li data-i="' + i + '"><span> ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + '</span></li>').join("") : '<li class="ty">Aucun arrêt trouvé.</li>';
           _context23.n = 6;
           break;
         case 5:
@@ -6964,7 +7073,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       var auto = autoWalk(s.coord, ACCESS[stopMode(s)]),
         hl = s.hideL || [],
         hd = s.hideD || [];
-      return '<div class="mi" data-i="' + i + '"><div class="mih"><b>' + MODE_IC[stopMode(s)] + ' ' + esc(s.name) + '</b><span class="mt">' + esc(s.town || "") + '</span><button class="rm" type="button" data-a="rm">Retirer</button></div>' + (s.lines.length ? '<div class="chips"><span class="cl">Lignes</span>' + s.lines.map(l => '<button type="button" class="chipb' + (hl.includes(l.k) ? '' : ' on') + '" data-a="line" data-k="' + esc(l.k) + '" aria-pressed="' + !hl.includes(l.k) + '">' + lbadge(l) + '</button>').join("") + '</div>' : '') + '<div class="chips"><span class="cl">Directions</span>' + ((s.dests || []).length ? s.dests.map(d => '<button type="button" class="chipb' + (hd.includes(normD(d)) ? '' : ' on') + '" data-a="dir" data-d="' + esc(d) + '" aria-pressed="' + !hd.includes(normD(d)) + '">' + esc(d) + '</button>').join("") : '<span class="cl">aucune vue pour l\'instant (service terminé ?)</span>') + '<button type="button" class="chipb on" data-a="dirs" aria-label="Rechercher de nouvelles directions">↻</button></div>' + '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="' + (s.walkMan != null ? s.walkMan : "") + '" placeholder="' + (auto != null ? auto : "–") + '"><span class="cl">' + (s.walkMan != null ? 'saisi à la main · videz pour le calcul auto' : auto != null ? 'calculé depuis la tablette : ' + auto + ' min' : 'réglez la position de la tablette') + '</span></label></div>';
+      return '<div class="mi" data-i="' + i + '"><div class="mih"><b>' + MODE_IC[stopMode(s)] + ' ' + esc(s.name) + '</b><span class="mt">' + esc(s.town || "") + '</span><button class="rm" type="button" data-a="rm">Retirer</button></div>' + (s.lines.length ? '<div class="chips"><span class="cl">Lignes</span>' + s.lines.map(l => '<button type="button" class="chipb' + (hl.includes(l.k) ? '' : ' on') + '" data-a="line" data-k="' + esc(l.k) + '" aria-pressed="' + !hl.includes(l.k) + '">' + lbadge(l) + '</button>').join("") + '</div>' : '') + '<div class="chips"><span class="cl">Directions</span>' + ((s.dests || []).length ? s.dests.map(d => '<button type="button" class="chipb' + (hd.includes(normD(d)) ? '' : ' on') + '" data-a="dir" data-d="' + esc(d) + '" aria-pressed="' + !hd.includes(normD(d)) + '">' + esc(d) + '</button>').join("") : '<span class="cl">aucune vue pour l\'instant (service terminé ?)</span>') + '<button type="button" class="chipb on" data-a="dirs" aria-label="Rechercher de nouvelles directions">Actualiser</button></div>' + '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="' + (s.walkMan != null ? s.walkMan : "") + '" placeholder="' + (auto != null ? auto : "–") + '"><span class="cl">' + (s.walkMan != null ? 'saisi à la main · videz pour le calcul auto' : auto != null ? 'calculé depuis la tablette : ' + auto + ' min' : 'réglez la position de la tablette') + '</span></label></div>';
     }).join("") : '<p class="help">Aucun arrêt pour l\'instant.</p>';
   }
   $("#stopList").addEventListener("click", e => {
@@ -7111,7 +7220,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           });
           ul.innerHTML = velCands.length ? velCands.map((c, i) => {
             var w = autoWalk(c.coord, 0);
-            return '<li data-i="' + i + '"><span>🚲 ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + (w != null ? ' · ' + w + ' min à pied' : '') + '</span></li>';
+            return '<li data-i="' + i + '"><span> ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + (w != null ? ' · ' + w + ' min à pied' : '') + '</span></li>';
           }).join("") : '<li class="ty">Aucune station trouvée.</li>';
           _context26.n = 8;
           break;
@@ -7145,7 +7254,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   function renderVelList() {
     $("#velList").innerHTML = myVelib.length ? myVelib.map((v, i) => {
       var auto = autoWalk(v.coord, 0);
-      return '<div class="mi" data-i="' + i + '"><div class="mih"><b>🚲 ' + esc(v.name) + '</b><span class="mt">' + esc(v.town || "") + '</span><button class="rm" type="button" data-a="rm">Retirer</button></div>' + '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="' + (v.walkMan != null ? v.walkMan : "") + '" placeholder="' + (auto != null ? auto : "–") + '"><span class="cl">' + (v.walkMan != null ? 'saisi à la main' : auto != null ? 'calculé : ' + auto + ' min' : 'réglez la position de la tablette') + '</span></label></div>';
+      return '<div class="mi" data-i="' + i + '"><div class="mih"><b> ' + esc(v.name) + '</b><span class="mt">' + esc(v.town || "") + '</span><button class="rm" type="button" data-a="rm">Retirer</button></div>' + '<label class="walk"><span>Marche (min)</span><input type="number" min="0" max="60" inputmode="numeric" data-a="walk" value="' + (v.walkMan != null ? v.walkMan : "") + '" placeholder="' + (auto != null ? auto : "–") + '"><span class="cl">' + (v.walkMan != null ? 'saisi à la main' : auto != null ? 'calculé : ' + auto + ' min' : 'réglez la position de la tablette') + '</span></label></div>';
     }).join("") : '<p class="help">Aucune station pour l\'instant.</p>';
   }
   $("#velList").addEventListener("click", e => {

@@ -1,0 +1,1 @@
+{"presets":[["@babel/preset-env",{"targets":{"firefox":"52"}}]],"compact":false}
