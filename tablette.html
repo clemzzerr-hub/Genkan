@@ -2957,6 +2957,25 @@ var qrcode = function() {
 
 </script>
 <script>
+
+/* Firefox 52 pour Android n'a pas l'API Intl : version minimale en français */
+(function(){
+  if(typeof Intl!=="undefined"&&Intl.DateTimeFormat) return;
+  var J=["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"], M=["janvier","février","mars","avril","mai","juin","juillet","août","septembre","octobre","novembre","décembre"];
+  function p2(n){ return (n<10?"0":"")+n; }
+  function DTF(loc,o){ o=o||{}; this.format=function(d){ d=d instanceof Date?d:new Date(d);
+    if(o.hour) return p2(d.getHours())+":"+p2(d.getMinutes());
+    if(o.weekday) return J[d.getDay()]+" "+d.getDate()+" "+M[d.getMonth()];
+    return d.getDate()+"/"+p2(d.getMonth()+1)+"/"+d.getFullYear(); }; }
+  window.Intl={DateTimeFormat:DTF};
+})();
+/* Toute erreur s'affiche en bas de l'écran, pour pouvoir la signaler */
+window.addEventListener("error",function(e){
+  var b=document.getElementById("jserr");
+  if(!b){ b=document.createElement("div"); b.id="jserr"; b.style.cssText="position:fixed;left:0;right:0;bottom:0;z-index:99;background:#B4513A;color:#fff;padding:8px 14px;font:13px sans-serif";
+    (document.body||document.documentElement).appendChild(b); }
+  b.textContent="Erreur Genkan : "+(e.message||"inconnue")+(e.lineno?" (ligne "+e.lineno+")":"");
+});
 (function (global, factory) {
   typeof exports === 'object' && typeof module !== 'undefined' ? module.exports = factory() :
   typeof define === 'function' && define.amd ? define(factory) :
