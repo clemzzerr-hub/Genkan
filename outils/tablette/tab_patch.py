@@ -67,7 +67,7 @@ function plInfo(p,st){
   else t="Cochez le dernier arrosage pour lancer les rappels.";
   if(c.mist>0) t+=" Brumiser tous les "+c.mist+" j"+(u.lastMist?" (dernière fois "+relDay(u.lastMist)+")":"")+".";
   return '<tr class="pldet"><td colspan="6"><p class="sub">'+esc(t)+'</p>'+seasonHTML(p)+
-    '<p class="plinfo"><span><b>Arrosage :</b> '+esc(p.how)+'</span><span><b>Emplacement :</b> '+esc(p.spot)+'</span></p></td></tr>';
+    '<p class="plinfo"><span><b>Arrosage :</b> '+esc(p.how)+' Eau à température ambiante, filtrée ou reposée 24 h.</span><span><b>Emplacement :</b> '+esc(p.spot)+'</span></p></td></tr>';
 }
 function plRow(p,st){
   const u=st.u, w=u.lastWater?dAgo(u.lastWater):null, m=u.lastMist&&dAgo(u.lastMist)===0, open=plOpenRow.has(p.id);
@@ -90,9 +90,8 @@ function renderPlants(){
   let saucer='';
   if(ready.length) saucer='<div class="saucer"><span>Videz la soucoupe : <b>'+names(ready)+'</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';
   else if(wait.length) saucer='<div class="saucer"><span>Soucoupe à vider dans '+Math.ceil((Math.min(...wait.map(x=>x.at))-now)/60000)+' min : '+names(wait)+'</span></div>';
-  el.innerHTML='<div class="plhead"><h2>Plantes</h2><p>'+bits.join(' · ')+'</p><button class="btn" type="button" data-pl="settings">Réglages des rappels</button></div>'+saucer+
-    '<table class="pltab"><colgroup><col class="c-n"><col class="c-s"><col class="c-k"><col class="c-k"><col class="c-k"><col class="c-k"></colgroup><tbody>'+list.map(x=>plRow(x.p,x.st)).join("")+'</tbody></table>'+
-    '<p class="hanote">Touchez le nom d\'une plante pour ses conseils. Eau à température ambiante, filtrée ou reposée 24 h.</p>';
+  el.innerHTML='<div class="plhead"><h2>Plantes</h2><p>'+bits.join(' · ')+' <span class="hint">· touchez un nom pour ses conseils</span></p><button class="btn" type="button" data-pl="settings">Réglages des rappels</button></div>'+saucer+
+    '<table class="pltab"><colgroup><col class="c-n"><col class="c-s"><col class="c-k"><col class="c-k"><col class="c-k"><col class="c-k"></colgroup><tbody>'+list.map(x=>plRow(x.p,x.st)).join("")+'</tbody></table>';
   plBadge();
 }
 ''' + s[end:]
@@ -177,6 +176,8 @@ css = '''
 .plhead{display:flex;align-items:center;gap:16px;margin-bottom:10px}
 .plhead h2{margin:0;font-family:var(--f-disp);font-size:24px;font-weight:600}
 .plhead p{margin:0;color:var(--mute);flex:1}
+.plhead .hint{font-size:12.5px}
+.plinfo span+span{margin-top:2px}
 .pltab{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .pltab th,.pltab td{padding:0 10px;border-top:1px solid var(--line);text-align:left;vertical-align:middle;height:46px}
 .pltab tr:first-child th,.pltab tr:first-child td{border-top:0}
