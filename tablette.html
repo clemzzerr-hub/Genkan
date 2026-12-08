@@ -591,6 +591,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
       <legend>Connexion de la tablette</legend>
       <p class="help">Vérifie que chaque service répond. Si tout échoue, contrôlez d'abord la date et l'heure de la tablette (Paramètres › Date et heure).</p>
       <p class="posst" id="clockState"></p>
+      <p class="help" id="relayState" style="word-break:break-all"></p>
       <ul class="diag" id="diagList"></ul>
       <div class="pick"><button class="btn" type="button" id="diagGo">Tester la connexion</button></div>
     </fieldset>
@@ -3987,8 +3988,11 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var GBFS = "https://velib-metropole-opendata.smovengo.cloud/opendata/Velib_Metropole/";
   var PARIS_OD = "https://opendata.paris.fr/api/explore/v2.1/catalog/datasets/velib-disponibilite-en-temps-reel/records";
   function viaProxy(url) {
-    if (!cfg.proxy) return url;
-    return cfg.proxy.includes("{url}") ? cfg.proxy.replace("{url}", encodeURIComponent(url)) : cfg.proxy + url;
+    var p = String(cfg.proxy || "").replace(/\s+/g, "");
+    if (!p) return url;
+    if (/\{url\}/i.test(p)) return p.replace(/\{url\}/i, encodeURIComponent(url));
+    if (/[?=&]$/.test(p)) return p + encodeURIComponent(url);
+    return p.replace(/\/+$/, "") + "/?url=" + encodeURIComponent(url);
   }
   function getJSON(url, headers = {}, direct = false) {
     var to, timeout, r;
@@ -7276,12 +7280,17 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   clockWarn();
   setInterval(clockWarn, 60000);
   function runDiag() {
-    var ul, k, tests;
+    var ul, k, tests, relay;
     return _regeneratorAsync(function (_context29) {
       while (1) switch (_context29.n) {
         case 0:
           ul = $("#diagList"), k = keyNow();
           tests = [["Météo (Open-Meteo)", () => getJSON("https://api.open-meteo.com/v1/forecast?latitude=48.86&longitude=2.35&current=temperature_2m", {}, true)], ["Vélib' (Paris Open Data)", () => getJSON(PARIS_OD + "?limit=1", {}, true)], ["Transports (PRIM)", () => k ? primGet(NAV + "/places?q=Chatelet&count=1", k) : Promise.reject(new Error("nokey"))]];
+          if (String(cfg.proxy || "").trim()) tests.unshift(["Relais Cloudflare", () => fetch(viaProxy(PRIM + NAV + "/places?q=test")).then(r => {
+            if (r.status >= 500) return r.text().then(t => {
+              throw new Error("HTTP " + r.status + " " + t.slice(0, 60));
+            });
+          })]);
           if (haReady()) tests.push(["Home Assistant", () => fetch(haBase() + "/api/", {
             headers: {
               Authorization: "Bearer " + cfg.hatok
@@ -7289,6 +7298,8 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           }).then(r => {
             if (!r.ok) throw new Error("HTTP " + r.status);
           })]);
+          relay = $("#relayState");
+          if (relay) relay.textContent = String(cfg.proxy || "").trim() ? "Relais enregistré : " + cfg.proxy : "Aucun relais enregistré (champ « Relais CORS » vide).";
           ul.innerHTML = tests.map(t => '<li><span>' + esc(t[0]) + '</span><span>…</span></li>').join("");
           clockWarn();
           _context29.n = 1;

@@ -38,7 +38,12 @@ export default {
     const key = request.headers.get("apikey");
     if (key) headers.set("apikey", key);
 
-    const upstream = await fetch(target.toString(), { headers });
+    let upstream;
+    try {
+      upstream = await fetch(target.toString(), { headers });
+    } catch (e) {
+      return new Response("Le relais n'a pas pu joindre " + target.hostname + " : " + e, { status: 502, headers: CORS });
+    }
     const response = new Response(upstream.body, upstream);
     for (const [k, v] of Object.entries(CORS)) response.headers.set(k, v);
     response.headers.set("Cache-Control", "no-store");
