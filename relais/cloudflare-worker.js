@@ -3,6 +3,10 @@
 // Ce relais, hébergé gratuitement chez Cloudflare, parle « ancien » avec la tablette et « récent » avec PRIM.
 // À coller dans un Worker Cloudflare, puis indiquer dans Genkan › Réglages › Relais CORS :
 //   https://NOM-DU-WORKER.VOTRE-COMPTE.workers.dev/?url={url}
+//
+// Clé PRIM (facultatif mais conseillé) : dans Cloudflare, Worker › Settings › Variables and Secrets,
+// ajoutez un secret nommé PRIM_KEY. Le relais l'utilise à la place de la clé tapée sur la tablette,
+// et il ne sert alors qu'aux pages Genkan (adresses listées dans ORIGINS).
 
 // Seuls ces sites peuvent passer par le relais (pour qu'il ne serve à rien d'autre).
 const ALLOWED = [
@@ -12,6 +16,9 @@ const ALLOWED = [
   "opendata.paris.fr",
 ];
 
+// Pages autorisées à utiliser la clé PRIM du relais.
+const ORIGINS = ["https://clemzzerr-hub.github.io", "null"];
+
 const CORS = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Methods": "GET, OPTIONS",
@@ -20,7 +27,7 @@ const CORS = {
 };
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     if (request.method === "OPTIONS") return new Response(null, { headers: CORS });
     if (request.method !== "GET") return new Response("Méthode refusée", { status: 405, headers: CORS });
 
@@ -35,8 +42,14 @@ export default {
     }
 
     const headers = new Headers({ Accept: request.headers.get("accept") || "application/json" });
-    const key = request.headers.get("apikey");
-    if (key) headers.set("apikey", key);
+    let key = request.headers.get("apikey");
+    if (env && env.PRIM_KEY && target.hostname === "prim.iledefrance-mobilites.fr") {
+      if (!ORIGINS.includes(request.headers.get("Origin") || "")) {
+        return new Response("Page non autorisée à utiliser la clé du relais", { status: 403, headers: CORS });
+      }
+      key = env.PRIM_KEY;
+    }
+    if (key) headers.set("apikey", key.trim());
 
     let upstream;
     try {
