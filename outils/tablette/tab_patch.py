@@ -91,7 +91,7 @@ function renderPlants(){
   if(ready.length) saucer='<div class="saucer"><span>Videz la soucoupe : <b>'+names(ready)+'</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';
   else if(wait.length) saucer='<div class="saucer"><span>Soucoupe à vider dans '+Math.ceil((Math.min(...wait.map(x=>x.at))-now)/60000)+' min : '+names(wait)+'</span></div>';
   el.innerHTML='<div class="plhead"><h2>Plantes</h2><p>'+bits.join(' · ')+'</p><button class="btn" type="button" data-pl="settings">Réglages des rappels</button></div>'+saucer+
-    '<table class="pltab"><tbody>'+list.map(x=>plRow(x.p,x.st)).join("")+'</tbody></table>'+
+    '<table class="pltab"><colgroup><col class="c-n"><col class="c-s"><col class="c-k"><col class="c-k"><col class="c-k"><col class="c-k"></colgroup><tbody>'+list.map(x=>plRow(x.p,x.st)).join("")+'</tbody></table>'+
     '<p class="hanote">Touchez le nom d\'une plante pour ses conseils. Eau à température ambiante, filtrée ou reposée 24 h.</p>';
   plBadge();
 }
@@ -141,9 +141,10 @@ css = '''
 .top{align-items:center;padding-top:6px;padding-bottom:6px}
 .clock{font-size:40px;line-height:1}
 .date{margin-top:2px;font-size:13px}
-.top .wx{-webkit-box-flex:1;flex:1;min-width:0;margin:0 0 0 28px;padding:0;background:none;border:0;flex-wrap:nowrap;gap:22px}
+.top .wx{-webkit-box-flex:1;flex:1;min-width:0;margin:0 0 0 28px;padding:0;background:none;border:0;flex-wrap:nowrap;gap:20px}
 .top .wxt{font-size:28px}
-.top .wxd{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .wxd{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:1px solid var(--line);padding-left:18px}
+.top .wxt small{margin-left:10px}
 .wxi:empty{display:none}
 .iconbtn{width:38px;height:38px}
 .ring svg.prog{width:40px;height:40px}
@@ -176,21 +177,22 @@ css = '''
 .plhead{display:flex;align-items:center;gap:16px;margin-bottom:10px}
 .plhead h2{margin:0;font-family:var(--f-disp);font-size:24px;font-weight:600}
 .plhead p{margin:0;color:var(--mute);flex:1}
-.pltab{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pltab{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
 .pltab th,.pltab td{padding:0 10px;border-top:1px solid var(--line);text-align:left;vertical-align:middle;height:46px}
 .pltab tr:first-child th,.pltab tr:first-child td{border-top:0}
-.pln{font-family:var(--f-disp);font-size:18px;font-weight:600;padding:8px 0;text-align:left;display:block;width:100%}
+.pln{font-family:var(--f-disp);font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;padding:8px 0;text-align:left;display:block;width:100%}
 .pln .car{display:inline-block;width:18px;color:var(--mute);font-size:13px}
 .plr.due .pln{color:var(--beni)}
-.ck{width:1%;white-space:nowrap}
-.ck label{display:inline-block;padding:8px 10px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer}
-.ck input{width:20px;height:20px;margin:0 6px 0 0;vertical-align:middle}
+.pltab .c-n{width:27%}.pltab .c-s{width:21%}.pltab .c-k{width:13%}
+.ck{white-space:nowrap;padding:0 4px!important;text-align:center!important}
+.ck label{display:block;box-sizing:border-box;width:100%;overflow:hidden;text-overflow:ellipsis;padding:7px 6px;border-radius:99px;border:1px solid var(--line);background:var(--paper);font-size:14px;cursor:pointer}
+.ck input{width:20px;height:20px;margin:0 5px 0 0;vertical-align:middle}
 .ck span{vertical-align:middle}
 .pldet td{height:auto;padding:4px 12px 12px 38px;border-top:0;background:var(--paper)}
 .pldet .sub{margin:6px 0 8px;font-size:13.5px}
 .pldet .season{margin-bottom:8px}
 .hanote{font-size:12.5px}
-@supports not (gap:1px){ .top .wx>*+*{margin-left:22px} .plhead>*+*{margin-left:16px} }
+@supports not (gap:1px){ .top .wx>*+*{margin-left:20px} .plhead>*+*{margin-left:16px} }
 '''
 rep("</style>\n\n<div class=\"app\">", css + "</style>\n\n<div class=\"app\">")
 
