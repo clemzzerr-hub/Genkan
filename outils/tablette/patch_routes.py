@@ -75,3 +75,13 @@ rep(".best .where b{font-weight:600}", """.best .where b{font-weight:600}
 .plalert b{font-weight:700}
 .plalert .go2{float:right;font-size:13px;font-weight:600}
 .plalert[hidden]{display:none}""")
+
+# Plantes à arroser : ligne sur fond noir
+rep(".plalert[hidden]{display:none}", """.plalert[hidden]{display:none}
+.plr.due th,.plr.due td{background:var(--ink);color:var(--paper);border-top-color:var(--ink)}
+.pltab .plr.due .pln{color:var(--paper)}
+.plr.due .pln .car{border-left-color:var(--paper)}
+.plr.due.open .pln .car{border-left-color:transparent;border-top-color:var(--paper)}
+.plr.due .pls.due{background:var(--beni);color:#fff}
+.plr.due .tag{background:rgba(255,255,255,.15);color:var(--paper)}
+.plr.due .ck label{background:var(--paper);color:var(--ink);border-color:var(--paper)}""")
