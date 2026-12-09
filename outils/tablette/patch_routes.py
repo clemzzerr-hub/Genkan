@@ -1,0 +1,48 @@
+# Exécuté par tab_patch.py (variables s et rep déjà définies).
+# Étapes d'itinéraire avec les stations de montée et de descente ; détail du bloc « Partez dans ».
+
+rep('steps.push({k:"pt",t,dur:d,', 'steps.push({k:"pt",t,ta:ndt(s.arrival_date_time),dur:d,')
+rep('if(d>=60) steps.push({k:"transfer",t,dur:d}); }', 'if(d>=60) steps.push({k:"transfer",t,dur:d,to:(s.to||{}).name}); }')
+
+rep("""if(s.k==="pt"){ main=stepIcon(s)+" "+badge2(s)+" vers "+esc(s.dir); sub=esc(s.from)+" → "+esc(s.to)+(s.stops?" · "+s.stops+" arrêt"+(s.stops>1?"s":""):""); }""",
+    """if(s.k==="pt"){ main='Monter à <b>'+esc(s.from)+'</b><span class="ln">'+badge2(s)+' direction '+esc(s.dir)+'</span>'; sub='Descendre à <b>'+esc(s.to)+'</b>'+(s.ta?' à '+fmtT.format(s.ta):'')+(s.stops?' · '+s.stops+' arrêt'+(s.stops>1?'s':''):''); }""")
+rep("""else if(s.k==="walk"){ main="🚶 Marcher "+mins(s.dur); sub=s.to?"jusqu'à "+esc(s.to):""; }""",
+    """else if(s.k==="walk"){ main="Marcher "+mins(s.dur)+(s.to?" jusqu'à <b>"+esc(s.to)+"</b>":""); sub=""; }""")
+rep("""else if(s.k==="bike"){ main="🚲 Vélib' "+mins(s.dur); sub=s.to?"jusqu'à "+esc(s.to):""; }""",
+    """else if(s.k==="bike"){ main="Vélib' "+mins(s.dur)+(s.to?" jusqu'à <b>"+esc(s.to)+"</b>":""); sub=""; }""")
+rep("""else if(s.k==="transfer"){ main="🔁 Correspondance à pied, "+mins(s.dur); }""",
+    """else if(s.k==="transfer"){ main="Correspondance à pied, "+mins(s.dur)+(s.to?" jusqu'à <b>"+esc(s.to)+"</b>":""); }""")
+rep("""const lab={metro:"🚇 Métro",rer:"🚆 RER",bike:"🚲 Vélib'"}[kind];""",
+    """const lab={metro:"🚇 Métro",rer:"🚆 RER",bike:"🚲 Vélib'",hub:"Vers Châtelet-Les Halles"}[kind];""")
+
+rep("function renderHero(){\n  if(hubHero()) return;", """let hubShown=[];
+function openHub(i){
+  const j=hubShown[i]; if(!j) return;
+  const g=store.get("geo",null);
+  lastRoute={name:"Châtelet-Les Halles",R:{hub:j},from:g?{coord:{lat:g.lat,lon:g.lon}}:null,to:null};
+  const lm=Math.round((j.dep-Date.now())/60000);
+  live.hidden=true; routeEl.hidden=false;
+  routeEl.innerHTML=routeHead("Châtelet-Les Halles",(i===0?"Itinéraire le plus rapide":"Autre itinéraire")+" · depuis la tablette, temps réel")+
+    '<div class="routes one"><div class="rc win"><div class="rd">'+dtxt(j.dur)+'</div>'+
+    '<div class="rt">Départ <b>'+fmtT.format(j.dep)+'</b>'+(lm>0?' (dans '+lm+' min)':'')+' · arrivée <b>'+fmtT.format(j.arr)+'</b> · '+(j.transfers?j.transfers+' correspondance'+(j.transfers>1?'s':''):'sans correspondance')+'</div>'+
+    stepsHTML(j)+'<button class="take-btn" type="button" data-take="hub">Emporter sur mon téléphone</button></div></div>';
+  armRouteIdle();
+}
+$("#best").addEventListener("click",()=>{ if(hubShown.length) openHub(0); });
+$("#next3").addEventListener("click",e=>{ const c=e.target.closest("[data-hj]"); if(c) openHub(+c.dataset.hj); });
+function renderHero(){
+  hubShown=[];
+  if(hubHero()) return;""")
+
+rep("  const b=js[0], f=pt(b), nb=b.transfers;", "  hubShown=js.slice(0,4);\n  const b=js[0], f=pt(b), nb=b.transfers;")
+rep("""+')</div>';\n  $("#next3")""", """+') · <u>Voir le détail</u></div>';\n  $("#next3")""")
+rep("""$("#next3").innerHTML=js.slice(1,4).map(j=>{ const x=pt(j);""", """$("#next3").innerHTML=js.slice(1,4).map((j,k)=>{ const x=pt(j), i=k+1;""")
+rep("""return '<div class="chip"><span class="t">'+lm(j)""", """return '<div class="chip" data-hj="'+i+'"><span class="t">'+lm(j)""")
+
+rep(".best .where b{font-weight:600}", """.best .where b{font-weight:600}
+#best,#next3 .chip{cursor:pointer}
+.routes.one{grid-template-columns:minmax(0,680px)}
+.steps b{color:var(--ink);font-weight:600}
+.steps .ln{display:block;margin:4px 0 2px}
+.steps .sub{font-size:13px;margin-top:2px}
+.steps li{grid-template-columns:48px minmax(0,1fr)}""")

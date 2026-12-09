@@ -241,6 +241,8 @@ css = '''
 '''
 rep("</style>\n\n<div class=\"app\">", css + "</style>\n\n<div class=\"app\">")
 
+exec(open(pathlib.Path(__file__).resolve().parent / 'patch_routes.py', encoding='utf-8').read())
+
 # ---------- 5. Plus d'emoji (Android 4.0 les affiche en carrés noirs) ----------
 for a, b in [("dans ⚙︎ Réglages", "dans les Réglages"), ("⚙︎", "les Réglages"), ("✕", "×"), ("↻", "Actualiser"),
              ('"dont "+st.eb+" ⚡"', '"dont "+st.eb+" électriques"'), ("🚶 Marcher", "Marcher"), ("🚲 Vélib' ", "Vélib' ")]:

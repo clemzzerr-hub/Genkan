@@ -405,6 +405,12 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .best .min{font-size:38px}
 .best .what{font-size:15px}
 .best .where b{font-weight:600}
+#best,#next3 .chip{cursor:pointer}
+.routes.one{grid-template-columns:minmax(0,680px)}
+.steps b{color:var(--ink);font-weight:600}
+.steps .ln{display:block;margin:4px 0 2px}
+.steps .sub{font-size:13px;margin-top:2px}
+.steps li{grid-template-columns:48px minmax(0,1fr)}
 .chip .l .lb2{margin-right:2px}
 .chip .l{white-space:nowrap;line-height:1.6}
 .next3{grid-gap:10px;gap:10px}
@@ -4490,17 +4496,51 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     if (!js.length) return false;
     var pt = j => j.steps.find(x => x.k === "pt"),
       lm = j => Math.max(0, Math.round((j.dep - now) / 60000));
+    hubShown = js.slice(0, 4);
     var b = js[0],
       f = pt(b),
       nb = b.transfers;
-    $("#best").innerHTML = '<div class="k">Vers Châtelet-Les Halles · partez dans</div>' + '<div class="main"><span class="min">' + lm(b) + '<small>min</small></span><span class="what">' + badge2(f) + ' ' + esc(f.dir ? "vers " + f.dir : "") + '</span></div>' + '<div class="where">' + esc(f.from || "") + (f.t ? ' · passage ' + fmtT.format(f.t) : '') + ' · arrivée <b>' + fmtT.format(b.arr) + '</b> (' + Math.round(b.dur / 60) + ' min' + (nb ? ', ' + nb + ' corresp.' : ', direct') + ')</div>';
-    $("#next3").innerHTML = js.slice(1, 4).map(j => {
-      var x = pt(j);
-      return '<div class="chip"><span class="t">' + lm(j) + '<small>min</small></span><span class="l">Arrivée <b>' + fmtT.format(j.arr) + '</b><br>' + badge2(x) + ' ' + esc(x.from || "") + '</span></div>';
+    $("#best").innerHTML = '<div class="k">Vers Châtelet-Les Halles · partez dans</div>' + '<div class="main"><span class="min">' + lm(b) + '<small>min</small></span><span class="what">' + badge2(f) + ' ' + esc(f.dir ? "vers " + f.dir : "") + '</span></div>' + '<div class="where">' + esc(f.from || "") + (f.t ? ' · passage ' + fmtT.format(f.t) : '') + ' · arrivée <b>' + fmtT.format(b.arr) + '</b> (' + Math.round(b.dur / 60) + ' min' + (nb ? ', ' + nb + ' corresp.' : ', direct') + ') · <u>Voir le détail</u></div>';
+    $("#next3").innerHTML = js.slice(1, 4).map((j, k) => {
+      var x = pt(j),
+        i = k + 1;
+      return '<div class="chip" data-hj="' + i + '"><span class="t">' + lm(j) + '<small>min</small></span><span class="l">Arrivée <b>' + fmtT.format(j.arr) + '</b><br>' + badge2(x) + ' ' + esc(x.from || "") + '</span></div>';
     }).join("");
     return true;
   }
+  var hubShown = [];
+  function openHub(i) {
+    var j = hubShown[i];
+    if (!j) return;
+    var g = store.get("geo", null);
+    lastRoute = {
+      name: "Châtelet-Les Halles",
+      R: {
+        hub: j
+      },
+      from: g ? {
+        coord: {
+          lat: g.lat,
+          lon: g.lon
+        }
+      } : null,
+      to: null
+    };
+    var lm = Math.round((j.dep - Date.now()) / 60000);
+    live.hidden = true;
+    routeEl.hidden = false;
+    routeEl.innerHTML = routeHead("Châtelet-Les Halles", (i === 0 ? "Itinéraire le plus rapide" : "Autre itinéraire") + " · depuis la tablette, temps réel") + '<div class="routes one"><div class="rc win"><div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b> · ' + (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'sans correspondance') + '</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="hub">Emporter sur mon téléphone</button></div></div>';
+    armRouteIdle();
+  }
+  $("#best").addEventListener("click", () => {
+    if (hubShown.length) openHub(0);
+  });
+  $("#next3").addEventListener("click", e => {
+    var c = e.target.closest("[data-hj]");
+    if (c) openHub(+c.dataset.hj);
+  });
   function renderHero() {
+    hubShown = [];
     if (hubHero()) return;
     var opts = [];
     myStops.forEach(s => (state.transit[s.id] || []).forEach(v => {
@@ -5501,6 +5541,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
         steps.push({
           k: "pt",
           t,
+          ta: ndt(s.arrival_date_time),
           dur: d,
           mode: ((di.commercial_mode || "") + " " + (di.physical_mode || "")).toLowerCase(),
           code: di.code || di.label || "",
@@ -5524,7 +5565,8 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
         if (d >= 60) steps.push({
           k: "transfer",
           t,
-          dur: d
+          dur: d,
+          to: (s.to || {}).name
         });
       } else if (s.type === "waiting") {
         if (d >= 120) steps.push({
@@ -5747,18 +5789,18 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       var main,
         sub = "";
       if (s.k === "pt") {
-        main = stepIcon(s) + " " + badge2(s) + " vers " + esc(s.dir);
-        sub = esc(s.from) + " → " + esc(s.to) + (s.stops ? " · " + s.stops + " arrêt" + (s.stops > 1 ? "s" : "") : "");
+        main = 'Monter à <b>' + esc(s.from) + '</b><span class="ln">' + badge2(s) + ' direction ' + esc(s.dir) + '</span>';
+        sub = 'Descendre à <b>' + esc(s.to) + '</b>' + (s.ta ? ' à ' + fmtT.format(s.ta) : '') + (s.stops ? ' · ' + s.stops + ' arrêt' + (s.stops > 1 ? 's' : '') : '');
       } else if (s.k === "walk") {
-        main = "Marcher " + mins(s.dur);
-        sub = s.to ? "jusqu'à " + esc(s.to) : "";
+        main = "Marcher " + mins(s.dur) + (s.to ? " jusqu'à <b>" + esc(s.to) + "</b>" : "");
+        sub = "";
       } else if (s.k === "bike") {
-        main = "Vélib' " + mins(s.dur);
-        sub = s.to ? "jusqu'à " + esc(s.to) : "";
+        main = "Vélib' " + mins(s.dur) + (s.to ? " jusqu'à <b>" + esc(s.to) + "</b>" : "");
+        sub = "";
       } else if (s.k === "car") {
         main = " Voiture " + mins(s.dur);
       } else if (s.k === "transfer") {
-        main = " Correspondance à pied, " + mins(s.dur);
+        main = "Correspondance à pied, " + mins(s.dur) + (s.to ? " jusqu'à <b>" + esc(s.to) + "</b>" : "");
       } else {
         main = " Attente " + mins(s.dur);
       }
@@ -6061,7 +6103,8 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var lab = {
       metro: " Métro",
       rer: " RER",
-      bike: " Vélib'"
+      bike: " Vélib'",
+      hub: "Vers Châtelet-Les Halles"
     }[kind];
     $("#tkKind").textContent = lab + " · " + Math.max(1, Math.round(j.dur / 60)) + " min";
     $("#tkTitle").textContent = "Vers " + lastRoute.name;
