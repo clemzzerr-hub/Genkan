@@ -53,3 +53,25 @@ rep("""const st=(state.velib||[]).filter(v=>v&&v.coord&&v.ok!==false&&(v.mech+v.
     """const st=(state.velib||[]).filter(v=>v&&v.coord&&v.ok!==false&&v.eb>0).sort((a,b)=>b.eb-a.eb)[0];
   if(!st) return null;""")
 rep("""+card("bike","Vélib'","🚲",R.bike)+""", """+(R.bike&&R.bike.arr?card("bike","Vélib' électrique","🚲",R.bike):"")+""")
+
+# Alerte rouge sur l'écran Transports : plantes à arroser aujourd'hui
+rep('''        <div class="hero">''', '''        <button type="button" class="plalert" id="plAlert" hidden></button>
+        <div class="hero">''')
+rep("  renderHero(); renderStamp(); renderWx(); fitTransit();", "  renderHero(); renderStamp(); renderWx(); renderPlAlert(); fitTransit();")
+rep("function fitTransit(){", """function renderPlAlert(){
+  const el=$("#plAlert"); if(!el) return;
+  const due=PLANTS.filter(p=>plStatus(p).lv==="due").map(p=>p.name);
+  const was=el.hidden;
+  el.hidden=!due.length;
+  el.innerHTML=due.length?'<b>À arroser aujourd\\'hui :</b> '+esc(due.join(", "))+'<span class="go2">Ouvrir Plantes ›</span>':"";
+  if(was!==el.hidden&&page===0) fitTransit();
+}
+$("#plAlert").addEventListener("click",()=>goPage(2));
+function fitTransit(){""")
+rep("  plSave(); renderPlants();\n});", "  plSave(); renderPlants(); renderPlAlert();\n});")
+rep("function goPage(p){ const was=page; page=p;", "function goPage(p){ const was=page; page=p; if(p===0) setTimeout(()=>{ renderPlAlert(); fitTransit(); },0);")
+rep(".best .where b{font-weight:600}", """.best .where b{font-weight:600}
+.plalert{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:9px 16px;border:2px solid var(--beni);border-radius:var(--r);background:#FBEDE8;color:var(--beni);font-size:15px}
+.plalert b{font-weight:700}
+.plalert .go2{float:right;font-size:13px;font-weight:600}
+.plalert[hidden]{display:none}""")

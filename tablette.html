@@ -405,6 +405,10 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .best .min{font-size:38px}
 .best .what{font-size:15px}
 .best .where b{font-weight:600}
+.plalert{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:9px 16px;border:2px solid var(--beni);border-radius:var(--r);background:#FBEDE8;color:var(--beni);font-size:15px}
+.plalert b{font-weight:700}
+.plalert .go2{float:right;font-size:13px;font-weight:600}
+.plalert[hidden]{display:none}
 #best,#next3 .chip{cursor:pointer}
 .routes.one{grid-template-columns:minmax(0,680px)}
 .steps b{color:var(--ink);font-weight:600}
@@ -575,6 +579,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
         </form>
         <section class="route" id="route" hidden aria-live="polite"></section>
         <div id="live">
+        <button type="button" class="plalert" id="plAlert" hidden></button>
         <div class="hero">
           <div class="best" id="best">
             <div class="k">Prochain départ</div>
@@ -4593,9 +4598,20 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     renderHero();
     renderStamp();
     renderWx();
+    renderPlAlert();
     fitTransit();
   }
   /* Tout tient sur un écran : colonnes et hauteur des cartes selon le nombre d'arrêts, départs en trop masqués */
+  function renderPlAlert() {
+    var el = $("#plAlert");
+    if (!el) return;
+    var due = PLANTS.filter(p => plStatus(p).lv === "due").map(p => p.name);
+    var was = el.hidden;
+    el.hidden = !due.length;
+    el.innerHTML = due.length ? '<b>À arroser aujourd\'hui :</b> ' + esc(due.join(", ")) + '<span class="go2">Ouvrir Plantes ›</span>' : "";
+    if (was !== el.hidden && page === 0) fitTransit();
+  }
+  $("#plAlert").addEventListener("click", () => goPage(2));
   function fitTransit() {
     var g = $("#tgrid"),
       page = $("#p-transit"),
@@ -6817,6 +6833,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     }
     plSave();
     renderPlants();
+    renderPlAlert();
   });
   /* Réglages des plantes */
   var plDlg = $("#plDlg");
@@ -6917,6 +6934,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   function goPage(p) {
     var was = page;
     page = p;
+    if (p === 0) setTimeout(() => {
+      renderPlAlert();
+      fitTransit();
+    }, 0);
     $("#track").style.transform = "translateX(" + -100 / 3 * p + "%)";
     [0, 1, 2].forEach(i => $("#t" + i).setAttribute("aria-selected", p === i));
     store.set("page", p);
