@@ -46,3 +46,10 @@ rep(".best .where b{font-weight:600}", """.best .where b{font-weight:600}
 .steps .ln{display:block;margin:4px 0 2px}
 .steps .sub{font-size:13px;margin-top:2px}
 .steps li{grid-template-columns:48px minmax(0,1fr)}""")
+
+# Vélib' proposé seulement s'il reste un vélo électrique dans une des stations suivies
+rep("""const st=(state.velib||[]).filter(v=>v&&v.coord&&v.ok!==false&&(v.mech+v.eb)>0).sort((a,b)=>(b.mech+b.eb)-(a.mech+a.eb))[0];
+  if(!st) return {none:"Aucun vélo disponible dans vos stations Vélib' pour le moment."};""",
+    """const st=(state.velib||[]).filter(v=>v&&v.coord&&v.ok!==false&&v.eb>0).sort((a,b)=>b.eb-a.eb)[0];
+  if(!st) return null;""")
+rep("""+card("bike","Vélib'","🚲",R.bike)+""", """+(R.bike&&R.bike.arr?card("bike","Vélib' électrique","🚲",R.bike):"")+""")

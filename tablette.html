@@ -5706,14 +5706,12 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     return _regeneratorAsync(function (_context20) {
       while (1) switch (_context20.n) {
         case 0:
-          st = (state.velib || []).filter(v => v && v.coord && v.ok !== false && v.mech + v.eb > 0).sort((a, b) => b.mech + b.eb - (a.mech + a.eb))[0];
+          st = (state.velib || []).filter(v => v && v.coord && v.ok !== false && v.eb > 0).sort((a, b) => b.eb - a.eb)[0];
           if (st) {
             _context20.n = 1;
             break;
           }
-          return _context20.a(2, {
-            none: "Aucun vélo disponible dans vos stations Vélib' pour le moment."
-          });
+          return _context20.a(2, null);
         case 1:
           if (!(!from.coord || !to.coord)) {
             _context20.n = 2;
@@ -5865,7 +5863,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       return '<div class="rc' + (fastest === key ? ' win' : '') + '" data-pick="' + key + '"><div class="rk"><span>' + ic + ' ' + label + '</span>' + (fastest === key ? '<span class="fast">Le plus rapide</span>' : other) + '</div>' + '<div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b></div>' + '<div class="legs">' + legsHTML(j) + '</div>' + (j.info ? '<div class="rt">' + j.info + '</div>' : '') + '<div class="rt">' + (j.bike ? '' : (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'Sans correspondance') + ' · ') + mins(j.walk) + ' à pied</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="' + key + '"> Emporter sur mon téléphone</button></div>';
     };
     var origin = demo ? "Depuis la position de la tablette" : originSrc === "geo" ? " Depuis la position de la tablette" : "Depuis l'adresse des réglages";
-    routeEl.innerHTML = routeHead(name, (demo ? '<span class="tag">Exemple · ajoutez votre clé dans les Réglages</span> ' : '') + esc(origin) + ' · départ maintenant') + '<div class="routes">' + card("metro", "Métro", "", R.metro) + card("rer", "RER", "", R.rer) + card("bike", "Vélib'", "", R.bike) + vtcHTML(name, from, to) + '</div>';
+    routeEl.innerHTML = routeHead(name, (demo ? '<span class="tag">Exemple · ajoutez votre clé dans les Réglages</span> ' : '') + esc(origin) + ' · départ maintenant') + '<div class="routes">' + card("metro", "Métro", "", R.metro) + card("rer", "RER", "", R.rer) + (R.bike && R.bike.arr ? card("bike", "Vélib' électrique", "", R.bike) : "") + vtcHTML(name, from, to) + '</div>';
   }
   function demoRoutes() {
     var n = Date.now(),
