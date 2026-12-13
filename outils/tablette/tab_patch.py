@@ -93,6 +93,51 @@ function plUrg(p,st){
   return 1.5;
 }
 let plOpenRow=new Set();
+/* Photos : celle prise avec la tablette (gardée sur l'appareil), sinon une photo d'exemple de Wikipédia */
+const WIKI={pin:"Pinus_thunbergii",amaryllis:"Hippeastrum",monstera:"Monstera_deliciosa",areca:"Dypsis_lutescens",anthurium:"Anthurium_andraeanum",
+  pilea:"Pilea_peperomioides",calathea:"Goeppertia_makoyana",fougere:"Nephrolepis_exaltata",spath:"Spathiphyllum"};
+const PHK=id=>"genkan.plPhoto."+id;
+function plPhotoGet(id){ try{ return localStorage.getItem(PHK(id))||""; }catch(e){ return ""; } }
+let plWiki=store.get("plWiki",{}), plWikiBusy={};
+async function plWikiLoad(id){
+  if(plWikiBusy[id]||!WIKI[id]) return; plWikiBusy[id]=1;
+  try{
+    const j=await getJSON("https://en.wikipedia.org/api/rest_v1/page/summary/"+WIKI[id],{},true), t=j.thumbnail||j.originalimage;
+    if(!t||!t.source) throw new Error("sans image");
+    plWiki[id]={src:String(t.source).replace(/\/\d+px-/,"/400px-"), src0:String(t.source), page:"https://en.wikipedia.org/wiki/"+WIKI[id], at:Date.now()};
+  }catch(e){ plWiki[id]={src:"",at:Date.now()}; }
+  plWikiBusy[id]=0; store.set("plWiki",plWiki); renderPlants();
+}
+function plPhotoHTML(p){
+  const own=plPhotoGet(p.id), w=plWiki[p.id];
+  let img, cap;
+  if(own){ img='<img src="'+own+'" alt="Photo de '+esc(p.name)+'">'; cap='Votre photo'; }
+  else if(w&&w.src){
+    img='<img src="'+esc(w.src)+'" data-fb="'+esc(w.src0||"")+'" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=\'\';}" alt="Exemple de '+esc(p.name)+'">';
+    cap='Exemple de l\'espèce (<a href="'+esc(w.page)+'" target="_blank" rel="noopener">Wikipédia</a>). Prenez la vôtre pour reconnaître votre plante.';
+  } else {
+    if(!w||Date.now()-w.at>86400000) setTimeout(()=>plWikiLoad(p.id),0);
+    img='<div class="plnoimg">'+(w?'Pas de photo':'Chargement de la photo…')+'</div>'; cap='Prenez une photo pour reconnaître votre plante.';
+  }
+  return '<figure class="plfig">'+img+'<figcaption>'+cap+'</figcaption><div class="plfa">'+
+    '<label class="btn"><input type="file" accept="image/*" capture="environment" data-pl="photo" data-id="'+p.id+'">'+(own?'Changer la photo':'Prendre ma photo')+'</label>'+
+    (own?'<button class="btn" type="button" data-pl="rotate" data-id="'+p.id+'">Pivoter</button><button class="btn" type="button" data-pl="unphoto" data-id="'+p.id+'">Retirer</button>':'')+'</div></figure>';
+}
+/* Réduit la photo (480 px, JPEG) avant de la garder sur la tablette ; deg : rotation en degrés */
+function plPhotoStore(id,src,deg){
+  const im=new Image();
+  im.onload=()=>{
+    const M=480, r=Math.min(1,M/Math.max(im.width,im.height)), w=Math.round(im.width*r), h=Math.round(im.height*r), q=deg%180!==0;
+    const cv=document.createElement("canvas"); cv.width=q?h:w; cv.height=q?w:h;
+    const cx=cv.getContext("2d"); cx.translate(cv.width/2,cv.height/2); cx.rotate(deg*Math.PI/180); cx.drawImage(im,-w/2,-h/2,w,h);
+    try{ localStorage.setItem(PHK(id),cv.toDataURL("image/jpeg",0.72)); if(!deg) toast("Photo enregistrée sur la tablette"); }
+    catch(e){ toast("Mémoire de la tablette pleine : photo non enregistrée"); }
+    renderPlants();
+  };
+  im.onerror=()=>toast("Photo illisible, réessayez");
+  im.src=src;
+}
+function plPhotoFile(id,f){ const rd=new FileReader(); rd.onload=()=>plPhotoStore(id,rd.result,0); rd.onerror=()=>toast("Photo illisible, réessayez"); rd.readAsDataURL(f); }
 function plInfo(p,st){
   const c=st.c,u=st.u; let t;
   if(c.rest) t="En repos : pas d'arrosage, les rappels reprendront avec la phase suivante.";
@@ -100,14 +145,14 @@ function plInfo(p,st){
   else if(u.lastWater) t="Arrosée "+relDay(u.lastWater)+" · rythme "+c.rlab+" : tous les "+c.every+" j"+(st.adv?" · avancé de "+st.adv+" j par le soleil":"")+".";
   else t="Cochez le dernier arrosage pour lancer les rappels.";
   if(c.mist>0) t+=" Brumiser tous les "+c.mist+" j"+(u.lastMist?" (dernière fois "+relDay(u.lastMist)+")":"")+".";
-  return '<tr class="pldet"><td colspan="6"><p class="sub">'+esc(t)+'</p>'+seasonHTML(p)+
-    '<p class="plinfo"><span><b>Arrosage :</b> '+esc(p.how)+' Eau à température ambiante, filtrée ou reposée 24 h.</span><span><b>Emplacement :</b> '+esc(p.spot)+'</span></p></td></tr>';
+  return '<tr class="pldet"><td colspan="6"><div class="plwrap">'+plPhotoHTML(p)+'<div class="pltxt"><p class="sub">'+esc(t)+'</p>'+seasonHTML(p)+
+    '<p class="plinfo"><span><b>Arrosage :</b> '+esc(p.how)+' Eau à température ambiante, filtrée ou reposée 24 h.</span><span><b>Emplacement :</b> '+esc(p.spot)+'</span></p></div></div></td></tr>';
 }
 function plRow(p,st){
   const u=st.u, w=u.lastWater?dAgo(u.lastWater):null, m=u.lastMist&&dAgo(u.lastMist)===0, open=plOpenRow.has(p.id);
   const box=(k,on,lab)=>'<td class="ck"><label><input type="checkbox" data-pl="'+k+'" data-id="'+p.id+'"'+(on?' checked':'')+'><span>'+lab+'</span></label></td>';
   return '<tr class="plr '+st.lv+(open?' open':'')+'"><th scope="row"><button type="button" class="pln" data-pl="info" data-id="'+p.id+'" aria-expanded="'+open+'">'+
-      '<span class="car"></span>'+esc(p.name)+'</button></th>'+
+      '<span class="car"></span>'+(plPhotoGet(p.id)?'<img class="plth" src="'+plPhotoGet(p.id)+'" alt="">':'')+esc(p.name)+'</button></th>'+
     '<td><span class="pls '+st.lv+'">'+esc(st.lab)+'</span>'+(st.mist?' <span class="tag">à brumiser</span>':'')+'</td>'+
     box("w0",w===0,"Arrosée")+box("w1",w===1,"Hier")+box("w2",w===2,"Avant-hier")+
     (st.c.mist>0?box("mist",m,"Brumisée"):'<td class="ck"></td>')+'</tr>'+(open?plInfo(p,st):'');
@@ -124,7 +169,7 @@ function renderPlants(){
   let saucer='';
   if(ready.length) saucer='<div class="saucer"><span>Videz la soucoupe : <b>'+names(ready)+'</b></span><button class="btn" type="button" data-pl="saucer">C\'est fait</button></div>';
   else if(wait.length) saucer='<div class="saucer"><span>Soucoupe à vider dans '+Math.ceil((Math.min(...wait.map(x=>x.at))-now)/60000)+' min : '+names(wait)+'</span></div>';
-  el.innerHTML='<div class="plhead"><h2>Plantes</h2><p>'+bits.join(' · ')+' <span class="hint">· touchez un nom pour ses conseils</span></p><button class="btn" type="button" data-pl="settings">Réglages des rappels</button></div>'+saucer+
+  el.innerHTML='<div class="plhead"><h2>Plantes</h2><p>'+bits.join(' · ')+' <span class="hint">· touchez un nom pour sa fiche et sa photo</span></p><button class="btn" type="button" data-pl="settings">Réglages des rappels</button></div>'+saucer+
     '<table class="pltab"><colgroup><col class="c-n"><col class="c-s"><col class="c-k"><col class="c-k"><col class="c-k"><col class="c-k"></colgroup><tbody>'+list.map(x=>plRow(x.p,x.st)).join("")+'</tbody></table>';
   plBadge();
 }
@@ -139,8 +184,12 @@ s = s[:start] + r'''$("#p-plants").addEventListener("click",ev=>{
   if(a==="settings") return openPlSet();
   if(a==="saucer"){ store.set("saucers",plSaucers().filter(x=>x.at>Date.now())); renderPlants(); return; }
   if(a==="info"){ const id=b.dataset.id; if(plOpenRow.has(id)) plOpenRow.delete(id); else plOpenRow.add(id); renderPlants(); }
+  if(a==="unphoto"){ try{ localStorage.removeItem(PHK(b.dataset.id)); }catch(e){} toast("Photo retirée"); renderPlants(); }
+  if(a==="rotate"){ const u=plPhotoGet(b.dataset.id); if(u) plPhotoStore(b.dataset.id,u,90); }
 });
 $("#p-plants").addEventListener("change",ev=>{
+  const fi=ev.target.closest('input[type="file"][data-pl="photo"]');
+  if(fi){ const f=fi.files&&fi.files[0]; if(f) plPhotoFile(fi.dataset.id,f); return; }
   const sel=ev.target.closest('select[data-pl="phase"]');
   if(sel){
     const u=pu(sel.dataset.id); if(sel.value) u.phase=sel.value; else delete u.phase; plSave();
@@ -236,6 +285,16 @@ css = '''
 .pldet td{height:auto;padding:4px 12px 12px 38px;border-top:0;background:var(--paper)}
 .pldet .sub{margin:6px 0 8px;font-size:13.5px}
 .pldet .season{margin-bottom:8px}
+.plwrap{display:flex;align-items:flex-start}
+.pltxt{flex:1 1 auto;min-width:0}
+.plfig{flex:0 0 200px;width:200px;margin:8px 18px 0 0}
+.plfig img,.plnoimg{display:block;width:200px;height:200px;object-fit:cover;border-radius:12px;background:var(--soft)}
+.plnoimg{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--mute);font-size:13px;padding:10px;box-sizing:border-box}
+.plfig figcaption{font-size:12px;color:var(--mute);margin:6px 0;line-height:1.35}
+.plfig figcaption a{color:var(--ink)}
+.plfa .btn{display:inline-block;position:relative;overflow:hidden;font-size:13px;padding:7px 12px;margin:0 6px 6px 0;cursor:pointer}
+.plfa input{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0}
+.plth{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;margin:0 10px 2px 0}
 .hanote{font-size:12.5px}
 @supports not (gap:1px){ .top .wx>*+*{margin-left:20px} .plhead>*+*{margin-left:16px} }
 '''
