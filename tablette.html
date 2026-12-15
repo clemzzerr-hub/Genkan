@@ -6679,6 +6679,19 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       return "";
     }
   }
+  /* Photos de vos plantes, rangées dans le dossier photos/ du dépôt */
+  var PL_REPO = {
+    monstera: 1,
+    amaryllis: 1,
+    spath: 1,
+    anthurium: 1,
+    fougere: 1,
+    areca: 1,
+    pilea: 1,
+    calathea: 1
+  };
+  var plRepoSrc = id => PL_REPO[id] ? "photos/" + id + ".jpg" : "";
+  var plThumb = id => plPhotoGet(id) || plRepoSrc(id);
   var plWiki = store.get("plWiki", {}),
     plWikiBusy = {};
   function plWikiLoad(id) {
@@ -6731,11 +6744,15 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   }
   function plPhotoHTML(p) {
     var own = plPhotoGet(p.id),
+      repo = plRepoSrc(p.id),
       w = plWiki[p.id];
     var img, cap;
     if (own) {
       img = '<img src="' + own + '" alt="Photo de ' + esc(p.name) + '">';
-      cap = 'Votre photo';
+      cap = 'Votre photo (choisie sur la tablette)';
+    } else if (repo) {
+      img = '<img src="' + repo + '" alt="Photo de votre ' + esc(p.name) + '">';
+      cap = 'Votre plante';
     } else if (w && w.src) {
       img = '<img src="' + esc(w.src) + '" data-fb="' + esc(w.src0 || "") + '" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=\'\';}" alt="Exemple de ' + esc(p.name) + '">';
       cap = 'Exemple de l\'espèce (<a href="' + esc(w.page) + '" target="_blank" rel="noopener">Wikipédia</a>). Prenez la vôtre pour reconnaître votre plante.';
@@ -6744,7 +6761,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       img = '<div class="plnoimg">' + (w ? 'Pas de photo' : 'Chargement de la photo…') + '</div>';
       cap = 'Prenez une photo pour reconnaître votre plante.';
     }
-    return '<figure class="plfig">' + img + '<figcaption>' + cap + '</figcaption><div class="plfa">' + '<label class="btn"><input type="file" accept="image/*" capture="environment" data-pl="photo" data-id="' + p.id + '">' + (own ? 'Changer la photo' : 'Prendre ma photo') + '</label>' + (own ? '<button class="btn" type="button" data-pl="rotate" data-id="' + p.id + '">Pivoter</button><button class="btn" type="button" data-pl="unphoto" data-id="' + p.id + '">Retirer</button>' : '') + '</div></figure>';
+    return '<figure class="plfig">' + img + '<figcaption>' + cap + '</figcaption><div class="plfa">' + (repo && !own ? '' : '<label class="btn"><input type="file" accept="image/*" data-pl="photo" data-id="' + p.id + '">' + (own ? 'Changer la photo' : 'Choisir une photo') + '</label>') + (own ? '<button class="btn" type="button" data-pl="rotate" data-id="' + p.id + '">Pivoter</button><button class="btn" type="button" data-pl="unphoto" data-id="' + p.id + '">Retirer</button>' : '') + '</div></figure>';
   }
   /* Réduit la photo (480 px, JPEG) avant de la garder sur la tablette ; deg : rotation en degrés */
   function plPhotoStore(id, src, deg) {
@@ -6793,7 +6810,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       m = u.lastMist && dAgo(u.lastMist) === 0,
       open = plOpenRow.has(p.id);
     var box = (k, on, lab) => '<td class="ck"><label><input type="checkbox" data-pl="' + k + '" data-id="' + p.id + '"' + (on ? ' checked' : '') + '><span>' + lab + '</span></label></td>';
-    return '<tr class="plr ' + st.lv + (open ? ' open' : '') + '"><th scope="row"><button type="button" class="pln" data-pl="info" data-id="' + p.id + '" aria-expanded="' + open + '">' + '<span class="car"></span>' + (plPhotoGet(p.id) ? '<img class="plth" src="' + plPhotoGet(p.id) + '" alt="">' : '') + esc(p.name) + '</button></th>' + '<td><span class="pls ' + st.lv + '">' + esc(st.lab) + '</span>' + (st.mist ? ' <span class="tag">à brumiser</span>' : '') + '</td>' + box("w0", w === 0, "Arrosée") + box("w1", w === 1, "Hier") + box("w2", w === 2, "Avant-hier") + (st.c.mist > 0 ? box("mist", m, "Brumisée") : '<td class="ck"></td>') + '</tr>' + (open ? plInfo(p, st) : '');
+    return '<tr class="plr ' + st.lv + (open ? ' open' : '') + '"><th scope="row"><button type="button" class="pln" data-pl="info" data-id="' + p.id + '" aria-expanded="' + open + '">' + '<span class="car"></span>' + (plThumb(p.id) ? '<img class="plth" src="' + plThumb(p.id) + '" alt="">' : '') + esc(p.name) + '</button></th>' + '<td><span class="pls ' + st.lv + '">' + esc(st.lab) + '</span>' + (st.mist ? ' <span class="tag">à brumiser</span>' : '') + '</td>' + box("w0", w === 0, "Arrosée") + box("w1", w === 1, "Hier") + box("w2", w === 2, "Avant-hier") + (st.c.mist > 0 ? box("mist", m, "Brumisée") : '<td class="ck"></td>') + '</tr>' + (open ? plInfo(p, st) : '');
   }
   var LV = {
     due: 0,

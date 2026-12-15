@@ -98,6 +98,10 @@ const WIKI={pin:"Pinus_thunbergii",amaryllis:"Hippeastrum",monstera:"Monstera_de
   pilea:"Pilea_peperomioides",calathea:"Goeppertia_makoyana",fougere:"Nephrolepis_exaltata",spath:"Spathiphyllum"};
 const PHK=id=>"genkan.plPhoto."+id;
 function plPhotoGet(id){ try{ return localStorage.getItem(PHK(id))||""; }catch(e){ return ""; } }
+/* Photos de vos plantes, rangées dans le dossier photos/ du dépôt */
+const PL_REPO={monstera:1,amaryllis:1,spath:1,anthurium:1,fougere:1,areca:1,pilea:1,calathea:1};
+const plRepoSrc=id=>PL_REPO[id]?"photos/"+id+".jpg":"";
+const plThumb=id=>plPhotoGet(id)||plRepoSrc(id);
 let plWiki=store.get("plWiki",{}), plWikiBusy={};
 async function plWikiLoad(id){
   if(plWikiBusy[id]||!WIKI[id]) return; plWikiBusy[id]=1;
@@ -109,9 +113,10 @@ async function plWikiLoad(id){
   plWikiBusy[id]=0; store.set("plWiki",plWiki); renderPlants();
 }
 function plPhotoHTML(p){
-  const own=plPhotoGet(p.id), w=plWiki[p.id];
+  const own=plPhotoGet(p.id), repo=plRepoSrc(p.id), w=plWiki[p.id];
   let img, cap;
-  if(own){ img='<img src="'+own+'" alt="Photo de '+esc(p.name)+'">'; cap='Votre photo'; }
+  if(own){ img='<img src="'+own+'" alt="Photo de '+esc(p.name)+'">'; cap='Votre photo (choisie sur la tablette)'; }
+  else if(repo){ img='<img src="'+repo+'" alt="Photo de votre '+esc(p.name)+'">'; cap='Votre plante'; }
   else if(w&&w.src){
     img='<img src="'+esc(w.src)+'" data-fb="'+esc(w.src0||"")+'" onerror="if(this.dataset.fb){this.src=this.dataset.fb;this.dataset.fb=\'\';}" alt="Exemple de '+esc(p.name)+'">';
     cap='Exemple de l\'espèce (<a href="'+esc(w.page)+'" target="_blank" rel="noopener">Wikipédia</a>). Prenez la vôtre pour reconnaître votre plante.';
@@ -120,7 +125,7 @@ function plPhotoHTML(p){
     img='<div class="plnoimg">'+(w?'Pas de photo':'Chargement de la photo…')+'</div>'; cap='Prenez une photo pour reconnaître votre plante.';
   }
   return '<figure class="plfig">'+img+'<figcaption>'+cap+'</figcaption><div class="plfa">'+
-    '<label class="btn"><input type="file" accept="image/*" capture="environment" data-pl="photo" data-id="'+p.id+'">'+(own?'Changer la photo':'Prendre ma photo')+'</label>'+
+    (repo&&!own?'':'<label class="btn"><input type="file" accept="image/*" data-pl="photo" data-id="'+p.id+'">'+(own?'Changer la photo':'Choisir une photo')+'</label>')+
     (own?'<button class="btn" type="button" data-pl="rotate" data-id="'+p.id+'">Pivoter</button><button class="btn" type="button" data-pl="unphoto" data-id="'+p.id+'">Retirer</button>':'')+'</div></figure>';
 }
 /* Réduit la photo (480 px, JPEG) avant de la garder sur la tablette ; deg : rotation en degrés */
@@ -152,7 +157,7 @@ function plRow(p,st){
   const u=st.u, w=u.lastWater?dAgo(u.lastWater):null, m=u.lastMist&&dAgo(u.lastMist)===0, open=plOpenRow.has(p.id);
   const box=(k,on,lab)=>'<td class="ck"><label><input type="checkbox" data-pl="'+k+'" data-id="'+p.id+'"'+(on?' checked':'')+'><span>'+lab+'</span></label></td>';
   return '<tr class="plr '+st.lv+(open?' open':'')+'"><th scope="row"><button type="button" class="pln" data-pl="info" data-id="'+p.id+'" aria-expanded="'+open+'">'+
-      '<span class="car"></span>'+(plPhotoGet(p.id)?'<img class="plth" src="'+plPhotoGet(p.id)+'" alt="">':'')+esc(p.name)+'</button></th>'+
+      '<span class="car"></span>'+(plThumb(p.id)?'<img class="plth" src="'+plThumb(p.id)+'" alt="">':'')+esc(p.name)+'</button></th>'+
     '<td><span class="pls '+st.lv+'">'+esc(st.lab)+'</span>'+(st.mist?' <span class="tag">à brumiser</span>':'')+'</td>'+
     box("w0",w===0,"Arrosée")+box("w1",w===1,"Hier")+box("w2",w===2,"Avant-hier")+
     (st.c.mist>0?box("mist",m,"Brumisée"):'<td class="ck"></td>')+'</tr>'+(open?plInfo(p,st):'');
