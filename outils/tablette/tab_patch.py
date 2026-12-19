@@ -151,7 +151,7 @@ function plInfo(p,st){
   else t="Cochez le dernier arrosage pour lancer les rappels.";
   if(c.mist>0) t+=" Brumiser tous les "+c.mist+" j"+(u.lastMist?" (dernière fois "+relDay(u.lastMist)+")":"")+".";
   return '<tr class="pldet"><td colspan="6"><div class="plwrap">'+plPhotoHTML(p)+'<div class="pltxt"><p class="sub">'+esc(t)+'</p>'+seasonHTML(p)+
-    '<p class="plinfo"><span><b>Arrosage :</b> '+esc(p.how)+' Eau à température ambiante, filtrée ou reposée 24 h.</span><span><b>Emplacement :</b> '+esc(p.spot)+'</span></p></div></div></td></tr>';
+    '<p class="plinfo"><span><b>Arrosage :</b> '+esc(p.how)+' Eau à température ambiante, filtrée ou reposée 24 h.</span><span><b>Emplacement :</b> '+esc(p.spot)+'</span></p>'+(p.care?'<p class="plcare"><b>Soin en cours :</b> '+esc(p.care)+'</p>':'')+'</div></div></td></tr>';
 }
 function plRow(p,st){
   const u=st.u, w=u.lastWater?dAgo(u.lastWater):null, m=u.lastMist&&dAgo(u.lastMist)===0, open=plOpenRow.has(p.id);

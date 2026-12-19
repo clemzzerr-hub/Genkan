@@ -351,6 +351,8 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .pl .sub{font-size:12.5px;color:var(--mute)}
 .pl .sub b{color:var(--ink);font-weight:500}
 .warn{color:var(--beni)}
+.plcare{margin:0;font-size:13px;line-height:1.45;padding:8px 10px;border-radius:10px;border:1px solid var(--beni);background:var(--card)}
+.plcare b{color:var(--beni)}
 .sunb{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;margin-bottom:14px;font-size:14px}
 .sunb b{font-weight:600}
 .sunic{font-size:26px;line-height:1}
@@ -1331,7 +1333,8 @@ const PLANTS=[
   {id:"areca",ic:"🌴",name:"Palmier Areca",sub:"Dypsis lutescens",spot:"À 1 m ou derrière un voilage, loin des radiateurs.",how:"Arroser dès que les 2–3 premiers cm sont secs. Brumiser tant que le chauffage tourne.",every:5,mist:2,min:35},
   {id:"anthurium",ic:"❤️",name:"Anthurium",sub:"Langue de feu",spot:"À 1–1,5 m de la fenêtre, sans soleil direct.",how:"Laisser sécher 2–3 cm en surface. Aime l'air humide.",every:7,mist:3,min:30},
   {id:"pilea",ic:"🪙",name:"Pilea",sub:"Plante à monnaie chinoise",spot:"À 1–1,5 m de la fenêtre, sans soleil brûlant l'après-midi. Tourner le pot d'un quart chaque semaine.",how:"Laisser sécher la moitié supérieure du terreau. Craint l'excès d'eau (feuilles du bas qui jaunissent).",every:8,mist:0,min:25},
-  {id:"calathea",ic:"🍃",name:"Calathea",sub:"Plante paon",spot:"En retrait, à 2 m, loin des radiateurs.",how:"Terreau toujours frais, jamais détrempé. Eau filtrée ou reposée, brumiser souvent.",every:4,mist:1,min:45},
+  {id:"calathea",ic:"🍃",name:"Calathea",sub:"Plante paon",spot:"En retrait, à 2 m de la fenêtre, sans soleil direct, loin des radiateurs et de la plaque de cuisson.",how:"Terreau toujours frais, jamais détrempé : toucher la terre à 2–3 cm avant d'arroser. Si la motte est sèche, bain de 15–20 min puis bien égoutter.",every:3,mist:1,min:45,
+   care:"Feuilles enroulées et feuilles sèches à la base (décembre) : manque d'eau ou air trop sec. Toucher la terre avant chaque arrosage (sèche : bain de 15–20 min ; détrempée : attendre). Vérifier que le pot a un trou au fond, couper les feuilles sèches à la base, poser le pot sur des billes d'argile mouillées. Ni engrais ni rempotage avant l'arrivée de nouvelles feuilles saines (2 à 4 semaines)."},
   {id:"fougere",ic:"🌱",name:"Fougère de Boston",sub:"Nephrolepis",spot:"En retrait, à 2 m, loin des radiateurs.",how:"Ne jamais laisser la motte sécher. Vaporiser très régulièrement.",every:3,mist:1,min:50},
   {id:"spath",ic:"🤍",name:"Fleur de lune",sub:"Spathiphyllum",spot:"Fond de pièce, coin ombragé.",how:"Terreau frais. Arroser dès que les feuilles s'abaissent légèrement.",every:5,mist:0,min:40}
 ];
@@ -1386,7 +1389,7 @@ const CARE={
     su:{m:.7,t:"Arrosages plus fréquents, mais jamais d'eau qui stagne dans la soucoupe. Pas de soleil direct l'après-midi : il brûle et décolore les feuilles."},
     au:{m:.9,t:"Espacer peu à peu les arrosages et arrêter l'engrais en octobre."}},
   calathea:{bloom:"Fleurit très rarement en intérieur",
-    w:{m:1,t:"Saison la plus délicate : l'air sec grille le bord des feuilles. Brumiser chaque jour, la regrouper avec la fougère et surveiller les araignées rouges sous les feuilles."},
+    w:{m:1,t:"Saison la plus délicate : l'air sec du chauffage fait enrouler et griller les feuilles. Brumiser chaque jour, poser le pot sur des billes d'argile mouillées, la regrouper avec la fougère et surveiller les araignées rouges sous les feuilles."},
     sp:{m:.85,t:"Engrais à demi-dose une fois par mois d'avril à septembre. Rempoter au printemps, tous les 2 ans."},
     su:{m:.7,t:"Arrosages plus fréquents, toujours avec une eau non calcaire. Jamais de soleil direct."},
     au:{m:.9,t:"Réduire un peu l'arrosage. Elle replie ses feuilles le soir : c'est normal."}},
@@ -1453,7 +1456,7 @@ function plCard(p,st){
   const today=u.lastWater&&dAgo(u.lastWater)===0, mistToday=u.lastMist&&dAgo(u.lastMist)===0;
   return '<article class="pl '+st.lv+'"><div class="plh"><span class="plic" aria-hidden="true">'+p.ic+'</span><div><h3>'+esc(p.name)+'</h3><span class="lat">'+esc(p.sub)+'</span></div><span class="pls '+st.lv+'">'+esc(st.lab)+'</span></div>'+
     mid+(st.mist?'<div class="sub"><span class="tag">💨 À brumiser aujourd\'hui</span></div>':'')+
-    seasonHTML(p)+'<p class="plinfo"><span>💧 '+esc(p.how)+'</span><span>📍 '+esc(p.spot)+'</span></p>'+
+    seasonHTML(p)+'<p class="plinfo"><span>💧 '+esc(p.how)+'</span><span>📍 '+esc(p.spot)+'</span></p>'+(p.care?'<p class="plcare"><b>Soin en cours :</b> '+esc(p.care)+'</p>':'')+
     '<div class="placts"><button type="button" class="'+(today?'done':st.lv==="due"?'pri':'')+'" data-pl="water" data-id="'+p.id+'">'+(today?'✓ Arrosée':'💧 Arrosée')+'</button>'+
     (c.mist>0?'<button type="button" class="'+(mistToday?'done':st.mist?'pri':'')+'" data-pl="mist" data-id="'+p.id+'">'+(mistToday?'✓ Brumisée':'💨 Brumisée')+'</button>':'')+
     '<select data-pl="when" data-id="'+p.id+'" aria-label="Date du dernier arrosage"><option value="">Arrosée un autre jour…</option><option value="1">hier</option><option value="2">avant-hier</option><option value="3">il y a 3 jours</option><option value="5">il y a 5 jours</option><option value="7">il y a une semaine</option></select></div></article>';
