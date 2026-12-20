@@ -1331,7 +1331,8 @@ const PLANTS=[
   {id:"amaryllis",ic:"🌺",name:"Amaryllis",sub:"Hippeastrum",spot:"Devant la fenêtre, plein soleil.",how:"Terreau légèrement humide pendant la floraison. Arroser sur les bords, jamais sur le bulbe.",every:6,mist:0,min:30},
   {id:"monstera",ic:"🌿",name:"Monstera",sub:"Plante gruyère",spot:"À 1 m de la fenêtre, lumière vive indirecte.",how:"Laisser sécher la moitié supérieure du terreau. Dépoussiérer et brumiser les feuilles.",every:9,mist:7,min:25},
   {id:"areca",ic:"🌴",name:"Palmier Areca",sub:"Dypsis lutescens",spot:"À 1 m ou derrière un voilage, loin des radiateurs.",how:"Arroser dès que les 2–3 premiers cm sont secs. Brumiser tant que le chauffage tourne.",every:5,mist:2,min:35},
-  {id:"anthurium",ic:"❤️",name:"Anthurium",sub:"Langue de feu",spot:"À 1–1,5 m de la fenêtre, sans soleil direct.",how:"Laisser sécher 2–3 cm en surface. Aime l'air humide.",every:7,mist:3,min:30},
+  {id:"anthurium",ic:"❤️",name:"Anthurium",sub:"Langue de feu",spot:"À 1–1,5 m de la fenêtre, sans soleil direct ni contact avec la vitre froide.",how:"Laisser sécher 2–3 cm en surface. Vider l'assiette 15 min après l'arrosage. Humidité par des billes d'argile mouillées plutôt que par la brumisation.",every:7,mist:3,min:30,
+   care:"Fleurs brunies et une feuille tachée de brun avec un halo jaune (décembre). Couper à la base les fleurs fanées et la feuille tachée, avec des ciseaux propres. Ne plus brumiser pour l'instant : l'eau qui reste sur les feuilles et les fleurs favorise les taches. Surveiller les autres feuilles pendant deux semaines ; si de nouvelles taches apparaissent, l'isoler des autres plantes. Engrais riche en phosphore à partir du printemps pour relancer les fleurs."},
   {id:"pilea",ic:"🪙",name:"Pilea",sub:"Plante à monnaie chinoise",spot:"À 1–1,5 m de la fenêtre, sans soleil brûlant l'après-midi. Tourner le pot d'un quart chaque semaine.",how:"Laisser sécher la moitié supérieure du terreau. Craint l'excès d'eau (feuilles du bas qui jaunissent).",every:8,mist:0,min:25},
   {id:"calathea",ic:"🍃",name:"Calathea",sub:"Plante paon",spot:"En retrait, à 2 m de la fenêtre, sans soleil direct, loin des radiateurs et de la plaque de cuisson.",how:"Terreau toujours frais, jamais détrempé : toucher la terre à 2–3 cm avant d'arroser. Si la motte est sèche, bain de 15–20 min puis bien égoutter.",every:3,mist:1,min:45,
    care:"Feuilles enroulées et feuilles sèches à la base (décembre) : manque d'eau ou air trop sec. Toucher la terre avant chaque arrosage (sèche : bain de 15–20 min ; détrempée : attendre). Vérifier que le pot a un trou au fond, couper les feuilles sèches à la base, poser le pot sur des billes d'argile mouillées. Ni engrais ni rempotage avant l'arrivée de nouvelles feuilles saines (2 à 4 semaines)."},
@@ -1340,7 +1341,7 @@ const PLANTS=[
 ];
 /* Sans capteur : intérieur ≥ 19 °C, air sec (DPE B). Sensibilité au soleil de l'après-midi selon la distance à la fenêtre sud-ouest. */
 const SUN={pin:.3,amaryllis:.6,monstera:.3,areca:.3,anthurium:.25,pilea:.25,calathea:.1,fougere:.1,spath:0};
-PLANTS.forEach(p=>{ p.sun=SUN[p.id]||0; if(p.id==="areca") p.mist=1; if(p.id==="anthurium") p.mist=2; });
+PLANTS.forEach(p=>{ p.sun=SUN[p.id]||0; if(p.id==="areca") p.mist=1; if(p.id==="anthurium") p.mist=0; /* brumisation suspendue (soin en cours) */ });
 const pad2=n=>String(n).padStart(2,"0");
 const dkey=t=>{ const d=new Date(t); return d.getFullYear()+"-"+pad2(d.getMonth()+1)+"-"+pad2(d.getDate()); };
 /* Chaque jour consomme 1/intervalle de la réserve d'eau, davantage si le soleil de l'après-midi (13 h – 20 h) tape sur la façade. */
@@ -1379,7 +1380,7 @@ const CARE={
     su:{m:.7,t:"Arroser plus souvent et garder le voilage : le soleil direct brûle les palmes. Une douche tiède de temps en temps enlève la poussière."},
     au:{m:.9,t:"Réduire l'arrosage à mesure que les jours raccourcissent. Reprendre la brumisation dès que le chauffage se rallume."}},
   anthurium:{bloom:"Fleurs presque toute l'année",
-    w:{m:1,t:"Moins de fleurs, c'est normal. Garder une bonne lumière sans soleil direct et brumiser le feuillage, pas les fleurs."},
+    w:{m:1,t:"Moins de fleurs, c'est normal. Garder une bonne lumière sans soleil direct, loin de la vitre froide. Pour l'humidité, billes d'argile mouillées sous le pot plutôt que brumisation : l'eau sur les fleurs y laisse des taches brunes."},
     sp:{m:.85,t:"Engrais riche en phosphore toutes les 2 semaines jusqu'en septembre pour relancer les fleurs. Rempoter tous les 2–3 ans dans un mélange aéré (type orchidée)."},
     su:{m:.7,t:"Pleine floraison : chaque fleur dure 6 à 8 semaines. Couper sa tige à la base quand elle verdit ou brunit."},
     au:{m:.9,t:"Espacer les arrosages et arrêter l'engrais en octobre. Reprendre la brumisation avec le chauffage."}},

@@ -6232,11 +6232,12 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     ic: "",
     name: "Anthurium",
     sub: "Langue de feu",
-    spot: "À 1–1,5 m de la fenêtre, sans soleil direct.",
-    how: "Laisser sécher 2–3 cm en surface. Aime l'air humide.",
+    spot: "À 1–1,5 m de la fenêtre, sans soleil direct ni contact avec la vitre froide.",
+    how: "Laisser sécher 2–3 cm en surface. Vider l'assiette 15 min après l'arrosage. Humidité par des billes d'argile mouillées plutôt que par la brumisation.",
     every: 7,
     mist: 3,
-    min: 30
+    min: 30,
+    care: "Fleurs brunies et une feuille tachée de brun avec un halo jaune (décembre). Couper à la base les fleurs fanées et la feuille tachée, avec des ciseaux propres. Ne plus brumiser pour l'instant : l'eau qui reste sur les feuilles et les fleurs favorise les taches. Surveiller les autres feuilles pendant deux semaines ; si de nouvelles taches apparaissent, l'isoler des autres plantes. Engrais riche en phosphore à partir du printemps pour relancer les fleurs."
   }, {
     id: "pilea",
     ic: "",
@@ -6294,7 +6295,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   PLANTS.forEach(p => {
     p.sun = SUN[p.id] || 0;
     if (p.id === "areca") p.mist = 1;
-    if (p.id === "anthurium") p.mist = 2;
+    if (p.id === "anthurium") p.mist = 0; /* brumisation suspendue (soin en cours) */
   });
   var pad2 = n => String(n).padStart(2, "0");
   var dkey = t => {
@@ -6457,7 +6458,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       bloom: "Fleurs presque toute l'année",
       w: {
         m: 1,
-        t: "Moins de fleurs, c'est normal. Garder une bonne lumière sans soleil direct et brumiser le feuillage, pas les fleurs."
+        t: "Moins de fleurs, c'est normal. Garder une bonne lumière sans soleil direct, loin de la vitre froide. Pour l'humidité, billes d'argile mouillées sous le pot plutôt que brumisation : l'eau sur les fleurs y laisse des taches brunes."
       },
       sp: {
         m: .85,
