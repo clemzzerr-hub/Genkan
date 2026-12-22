@@ -1336,7 +1336,8 @@ const PLANTS=[
   {id:"pilea",ic:"🪙",name:"Pilea",sub:"Plante à monnaie chinoise",spot:"À 1–1,5 m de la fenêtre, sans soleil brûlant l'après-midi. Tourner le pot d'un quart chaque semaine.",how:"Laisser sécher la moitié supérieure du terreau. Craint l'excès d'eau (feuilles du bas qui jaunissent).",every:8,mist:0,min:25},
   {id:"calathea",ic:"🍃",name:"Calathea",sub:"Plante paon",spot:"En retrait, à 2 m de la fenêtre, sans soleil direct, loin des radiateurs et de la plaque de cuisson.",how:"Terreau toujours frais, jamais détrempé : toucher la terre à 2–3 cm avant d'arroser. Si la motte est sèche, bain de 15–20 min puis bien égoutter.",every:3,mist:1,min:45,
    care:"Feuilles enroulées et feuilles sèches à la base (décembre) : manque d'eau ou air trop sec. Toucher la terre avant chaque arrosage (sèche : bain de 15–20 min ; détrempée : attendre). Vérifier que le pot a un trou au fond, couper les feuilles sèches à la base, poser le pot sur des billes d'argile mouillées. Ni engrais ni rempotage avant l'arrivée de nouvelles feuilles saines (2 à 4 semaines)."},
-  {id:"fougere",ic:"🌱",name:"Fougère de Boston",sub:"Nephrolepis",spot:"En retrait, à 2 m, loin des radiateurs.",how:"Ne jamais laisser la motte sécher. Vaporiser très régulièrement.",every:3,mist:1,min:50},
+  {id:"fougere",ic:"🌱",name:"Fougère de Boston",sub:"Nephrolepis",spot:"Au salon, en retrait à 2 m de la fenêtre, loin des radiateurs. Pas en salle de bain sans fenêtre : sans lumière naturelle, elle dépérit.",how:"Terre toujours fraîche mais jamais détrempée : toucher avant d'arroser. Arroser dans l'évier, égoutter 10–15 min, puis remettre dans le cache-pot. Jamais d'eau qui stagne au fond. Vaporiser très régulièrement.",every:3,mist:1,min:50,
+   care:"De l'eau restait au fond du pot pendant son séjour en salle de bain sans fenêtre (décembre). La remettre au salon. Vider l'eau du cache-pot, vérifier que le pot a un trou au fond et poser quelques billes d'argile au fond du cache-pot. Avant le prochain arrosage, attendre que la surface ne soit plus mouillée. Si la terre sent mauvais ou si des frondes deviennent molles et brunes à la base : sortir la motte, couper les racines brunes et molles, rempoter dans un terreau neuf. Couper les frondes sèches à la base."},
   {id:"spath",ic:"🤍",name:"Fleur de lune",sub:"Spathiphyllum",spot:"Fond de pièce, coin ombragé.",how:"Terreau frais. Arroser dès que les feuilles s'abaissent légèrement.",every:5,mist:0,min:40}
 ];
 /* Sans capteur : intérieur ≥ 19 °C, air sec (DPE B). Sensibilité au soleil de l'après-midi selon la distance à la fenêtre sud-ouest. */
@@ -1395,7 +1396,7 @@ const CARE={
     su:{m:.7,t:"Arrosages plus fréquents, toujours avec une eau non calcaire. Jamais de soleil direct."},
     au:{m:.9,t:"Réduire un peu l'arrosage. Elle replie ses feuilles le soir : c'est normal."}},
   fougere:{bloom:"Pas de fleurs (spores)",
-    w:{m:1,t:"Air sec : brumiser chaque jour. Une salle de bain lumineuse lui va très bien en hiver. Couper les frondes sèches à la base."},
+    w:{m:1,t:"Air sec : brumiser chaque jour. Une salle de bain lui convient seulement si elle a une fenêtre ; sinon, un passage de temps en temps sous la vapeur de la douche suffit. Couper les frondes sèches à la base."},
     sp:{m:.85,t:"Rempoter ou diviser la touffe si elle déborde. Engrais une fois par mois d'avril à septembre."},
     su:{m:.65,t:"Grosse soif : la motte ne doit jamais sécher. Elle peut passer l'été dehors, à l'ombre."},
     au:{m:.9,t:"La rentrer avant les nuits sous 12 °C si elle était dehors. Réduire un peu l'arrosage."}},
