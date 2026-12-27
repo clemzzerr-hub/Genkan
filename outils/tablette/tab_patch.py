@@ -94,12 +94,12 @@ function plUrg(p,st){
 }
 let plOpenRow=new Set();
 /* Photos : celle prise avec la tablette (gardée sur l'appareil), sinon une photo d'exemple de Wikipédia */
-const WIKI={pin:"Pinus_thunbergii",amaryllis:"Hippeastrum",monstera:"Monstera_deliciosa",areca:"Dypsis_lutescens",anthurium:"Anthurium_andraeanum",
+const WIKI={pin:"Pinus_thunbergii",amaryllis:"Hippeastrum",monstera:"Monstera_deliciosa",anthurium:"Anthurium_andraeanum",
   pilea:"Pilea_peperomioides",calathea:"Goeppertia_makoyana",fougere:"Nephrolepis_exaltata",spath:"Spathiphyllum"};
 const PHK=id=>"genkan.plPhoto."+id;
 function plPhotoGet(id){ try{ return localStorage.getItem(PHK(id))||""; }catch(e){ return ""; } }
 /* Photos de vos plantes, rangées dans le dossier photos/ du dépôt */
-const PL_REPO={monstera:1,amaryllis:1,spath:1,anthurium:1,fougere:1,areca:1,pilea:1,calathea:1};
+const PL_REPO={monstera:1,amaryllis:1,spath:1,anthurium:1,fougere:1,pilea:1,calathea:1};
 const plRepoSrc=id=>PL_REPO[id]?"photos/"+id+".jpg":"";
 const plThumb=id=>plPhotoGet(id)||plRepoSrc(id);
 let plWiki=store.get("plWiki",{}), plWikiBusy={};

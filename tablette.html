@@ -6218,16 +6218,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     mist: 7,
     min: 25
   }, {
-    id: "areca",
-    ic: "",
-    name: "Palmier Areca",
-    sub: "Dypsis lutescens",
-    spot: "À 1 m ou derrière un voilage, loin des radiateurs.",
-    how: "Arroser dès que les 2–3 premiers cm sont secs. Brumiser tant que le chauffage tourne.",
-    every: 5,
-    mist: 2,
-    min: 35
-  }, {
     id: "anthurium",
     ic: "",
     name: "Anthurium",
@@ -6286,7 +6276,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     pin: .3,
     amaryllis: .6,
     monstera: .3,
-    areca: .3,
     anthurium: .25,
     pilea: .25,
     calathea: .1,
@@ -6295,7 +6284,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   };
   PLANTS.forEach(p => {
     p.sun = SUN[p.id] || 0;
-    if (p.id === "areca") p.mist = 1;
     if (p.id === "anthurium") p.mist = 0; /* brumisation suspendue (soin en cours) */
   });
   var pad2 = n => String(n).padStart(2, "0");
@@ -6434,25 +6422,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       au: {
         m: .9,
         t: "Espacer peu à peu les arrosages et arrêter l'engrais en octobre."
-      }
-    },
-    areca: {
-      bloom: "Pas de floraison en intérieur",
-      w: {
-        m: 1,
-        t: "Air sec du chauffage : brumiser chaque jour, loin des radiateurs. Des pointes brunes signalent un air trop sec ou une eau calcaire."
-      },
-      sp: {
-        m: .85,
-        t: "Engrais pour plantes vertes une fois par mois d'avril à septembre. Rempoter tous les 2–3 ans, sans enterrer le pied des tiges."
-      },
-      su: {
-        m: .7,
-        t: "Arroser plus souvent et garder le voilage : le soleil direct brûle les palmes. Une douche tiède de temps en temps enlève la poussière."
-      },
-      au: {
-        m: .9,
-        t: "Réduire l'arrosage à mesure que les jours raccourcissent. Reprendre la brumisation dès que le chauffage se rallume."
       }
     },
     anthurium: {
@@ -6669,7 +6638,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     pin: "Pinus_thunbergii",
     amaryllis: "Hippeastrum",
     monstera: "Monstera_deliciosa",
-    areca: "Dypsis_lutescens",
     anthurium: "Anthurium_andraeanum",
     pilea: "Pilea_peperomioides",
     calathea: "Goeppertia_makoyana",
@@ -6691,7 +6659,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     spath: 1,
     anthurium: 1,
     fougere: 1,
-    areca: 1,
     pilea: 1,
     calathea: 1
   };
