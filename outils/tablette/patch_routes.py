@@ -25,7 +25,9 @@ function openHub(i){
   routeEl.innerHTML=routeHead("Châtelet-Les Halles",(i===0?"Itinéraire le plus rapide":"Autre itinéraire")+" · depuis la tablette, temps réel")+
     '<div class="routes one"><div class="rc win"><div class="rd">'+dtxt(j.dur)+'</div>'+
     '<div class="rt">Départ <b>'+fmtT.format(j.dep)+'</b>'+(lm>0?' (dans '+lm+' min)':'')+' · arrivée <b>'+fmtT.format(j.arr)+'</b> · '+(j.transfers?j.transfers+' correspondance'+(j.transfers>1?'s':''):'sans correspondance')+'</div>'+
+    '<div class="follow inl" data-fslot="hub" hidden></div>'+
     stepsHTML(j)+'<button class="take-btn" type="button" data-take="hub">Emporter sur mon téléphone</button></div></div>';
+  followFromRoute("hub",j);
   armRouteIdle();
 }
 $("#best").addEventListener("click",()=>{ if(hubShown.length) openHub(0); });
