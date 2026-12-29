@@ -911,9 +911,19 @@ function renderWx(){
     '<div class="wxd"><b>'+(wet?'☔ ':'🌂 ')+esc(rainTxt)+'</b>'+(sun!=null?'<span>☀️ '+fmt(sun)+' h de soleil cet après-midi sur la façade</span>':'')+'</div>';
   if(!wxEvening()){ el.classList.remove("eve"); return; }
   /* À partir de 21 h : le bilan du jour et la météo de demain */
-  el.classList.add("eve");
   const k2=dkey(now+86400000), dc=wx.dcode&&wx.dcode[k]!=null?WMO(+wx.dcode[k]):null, tw=wx.dcode&&wx.dcode[k2]!=null?WMO(+wx.dcode[k2]):null;
   const mm=wx.morn&&wx.morn[k2], mt=mm&&mm.t.length?mm.t.reduce((a,b)=>a+b,0)/mm.t.length:null;
+  if(el.closest(".top")){
+    /* Météo placée dans l'en-tête (tablette) : version compacte, sur la hauteur habituelle */
+    el.classList.remove("eve");
+    const wd=new Intl.DateTimeFormat("fr-FR",{weekday:"long"}).format(new Date(now+86400000)).split(" ")[0];
+    el.innerHTML='<div class="wxm"><span class="wxi">'+(night?"🌙":w[0])+'</span><span class="wxt">'+r1(c.t)+'°</span></div>'+
+      '<div class="wxd"><b>Ce soir · '+esc(w[1])+'</b><span>Aujourd\'hui '+r1(wx.tmin[k])+'° / '+r1(wx.tmax[k])+'°</span></div>'+
+      '<div class="wxd"><b>Demain '+esc(wd)+(tw?' · '+esc(tw[1]):'')+'</b><span>'+r1(wx.tmin[k2])+'° / '+r1(wx.tmax[k2])+'°'+(wx.pmax&&wx.pmax[k2]!=null?' · pluie '+wx.pmax[k2]+' %':'')+'</span>'+
+      (mt!=null?'<span>8 h – 10 h : '+r1(mt)+'°'+(mm.p>=40?', parapluie':'')+'</span>':'')+'</div>';
+    return;
+  }
+  el.classList.add("eve");
   const mm1=v=>v==null?"–":fmt(+v);
   const todayHTML='<div class="wxcol"><span class="wxk">Aujourd\'hui</span><div class="wxl"><span class="wxs">'+(dc?dc[0]:w[0])+'</span><b>'+esc(dc?dc[1]:w[1])+'</b></div>'+
     '<span>Min '+r1(wx.tmin[k])+'° · max '+r1(wx.tmax[k])+'°</span>'+

@@ -440,6 +440,7 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 /* ---- Tablette 1280×800 : compact ---- */
 .app{padding-left:24px;padding-right:24px}
 .top{align-items:center;padding-top:6px;padding-bottom:6px}
+.top{flex-wrap:nowrap}.top .wx{flex:1 1 auto;min-width:0;overflow:hidden;max-height:76px}.top .wx .wxd{min-width:0}.top .wx .wxd span,.top .wx .wxd b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clock{font-size:40px;line-height:1}
 .date{margin-top:2px;font-size:13px}
 .top .wx{-webkit-box-flex:1;flex:1;min-width:0;margin:0 0 0 28px;padding:0;background:none;border:0;flex-wrap:nowrap;grid-gap:20px;gap:20px}
@@ -4858,12 +4859,21 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       return;
     }
     /* À partir de 21 h : le bilan du jour et la météo de demain */
-    el.classList.add("eve");
     var k2 = dkey(now + 86400000),
       dc = wx.dcode && wx.dcode[k] != null ? WMO(+wx.dcode[k]) : null,
       tw = wx.dcode && wx.dcode[k2] != null ? WMO(+wx.dcode[k2]) : null;
     var mm = wx.morn && wx.morn[k2],
       mt = mm && mm.t.length ? mm.t.reduce((a, b) => a + b, 0) / mm.t.length : null;
+    if (el.closest(".top")) {
+      /* Météo placée dans l'en-tête (tablette) : version compacte, sur la hauteur habituelle */
+      el.classList.remove("eve");
+      var wd = new Intl.DateTimeFormat("fr-FR", {
+        weekday: "long"
+      }).format(new Date(now + 86400000)).split(" ")[0];
+      el.innerHTML = '<div class="wxm"><span class="wxi">' + (night ? "" : w[0]) + '</span><span class="wxt">' + r1(c.t) + '°</span></div>' + '<div class="wxd"><b>Ce soir · ' + esc(w[1]) + '</b><span>Aujourd\'hui ' + r1(wx.tmin[k]) + '° / ' + r1(wx.tmax[k]) + '°</span></div>' + '<div class="wxd"><b>Demain ' + esc(wd) + (tw ? ' · ' + esc(tw[1]) : '') + '</b><span>' + r1(wx.tmin[k2]) + '° / ' + r1(wx.tmax[k2]) + '°' + (wx.pmax && wx.pmax[k2] != null ? ' · pluie ' + wx.pmax[k2] + ' %' : '') + '</span>' + (mt != null ? '<span>8 h – 10 h : ' + r1(mt) + '°' + (mm.p >= 40 ? ', parapluie' : '') + '</span>' : '') + '</div>';
+      return;
+    }
+    el.classList.add("eve");
     var mm1 = v => v == null ? "–" : fmt(+v);
     var todayHTML = '<div class="wxcol"><span class="wxk">Aujourd\'hui</span><div class="wxl"><span class="wxs">' + (dc ? dc[0] : w[0]) + '</span><b>' + esc(dc ? dc[1] : w[1]) + '</b></div>' + '<span>Min ' + r1(wx.tmin[k]) + '° · max ' + r1(wx.tmax[k]) + '°</span>' + '<span>' + (wx.psum && wx.psum[k] > 0.2 ? ' ' + mm1(wx.psum[k]) + ' mm de pluie' : ' Journée sèche') + '</span>' + '<span>Maintenant ' + r1(c.t) + '°, ressenti ' + r1(c.app) + '°</span></div>';
     var tomHTML = tw ? '<div class="wxcol wxtom"><span class="wxk">Demain · ' + esc(new Intl.DateTimeFormat("fr-FR", {

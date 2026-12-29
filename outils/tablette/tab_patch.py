@@ -226,6 +226,7 @@ css = '''
 /* ---- Tablette 1280×800 : compact ---- */
 .app{padding-left:24px;padding-right:24px}
 .top{align-items:center;padding-top:6px;padding-bottom:6px}
+.top{flex-wrap:nowrap}.top .wx{flex:1 1 auto;min-width:0;overflow:hidden;max-height:76px}.top .wx .wxd{min-width:0}.top .wx .wxd span,.top .wx .wxd b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clock{font-size:40px;line-height:1}
 .date{margin-top:2px;font-size:13px}
 .top .wx{-webkit-box-flex:1;flex:1;min-width:0;margin:0 0 0 28px;padding:0;background:none;border:0;flex-wrap:nowrap;gap:20px}
