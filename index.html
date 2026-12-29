@@ -309,58 +309,6 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .wxt small{font-family:var(--f-ui);font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
 .wxd{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--mute);min-width:0}
 .wxd b{color:var(--ink);font-weight:500}
-/* Frise de suivi du premier transport */
-.best.can{cursor:pointer}
-.best .hint{font-size:12.5px;opacity:.6;margin-top:2px}
-.follow{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 10px;margin-bottom:16px;display:grid;gap:8px}
-.follow.inl{margin:2px 0 0;padding:10px 12px 6px;background:var(--paper);gap:6px}
-.fh{display:flex;align-items:center;gap:10px;font-size:14px;min-width:0}
-.fh .fdir{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.follow.inl .fh{font-size:12.5px}
-.fh .fx{margin-left:auto;width:36px;height:36px;border-radius:50%;color:var(--mute);border:1px solid var(--line);background:var(--paper);flex:none}
-.fm{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;flex-wrap:wrap}
-.fbig{font-family:var(--f-disp);font-size:26px;font-weight:600;line-height:1.15}
-.fbig b{font-size:34px}
-.follow.inl .fbig{font-size:18px}.follow.inl .fbig b{font-size:24px}
-.fgo{padding:8px 16px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;white-space:nowrap}
-.follow.inl .fgo{padding:6px 12px;font-size:13.5px}
-.fgo.now{background:var(--beni);color:var(--card)}
-.fsub{font-size:13px;color:var(--mute)}
-.follow.inl .fsub{font-size:12px}
-.frise{position:relative;height:74px;margin-top:6px}
-.frise .ft{position:absolute;top:22px;bottom:0;left:30px;right:30px}
-.frise.veh-train .ft{left:44px;right:44px}
-.frise .ln,.frise .dn{position:absolute;left:0;top:15px;height:4px;border-radius:99px}
-.frise .ln{right:0;background:var(--lc,var(--ai));opacity:.22}
-.frise .dn{background:var(--lc,var(--ai));transition:width 5s linear}
-.frise .dot{position:absolute;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:3px solid var(--lc,var(--ai));box-sizing:border-box}
-.frise .dot.past{background:var(--lc,var(--ai))}
-.frise .dot.me{top:5px;width:24px;height:24px;margin-left:-12px;border-width:5px;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
-.frise .lbl{position:absolute;top:32px;transform:translateX(-50%);font-size:11.5px;color:var(--mute);max-width:96px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frise .lbl.first{transform:none;text-align:left}
-.frise .lbl.last{transform:translateX(-100%);text-align:right;color:var(--ink);font-weight:600;max-width:150px}
-.frise .lbl.gone{display:none}
-.follow.inl .frise .lbl:not(.first):not(.last){display:none}
-.frise .more{position:absolute;left:-14px;top:9px;font-size:12px;color:var(--mute)}
-.frise .bus{position:absolute;top:-22px;transform:translateX(-50%);transition:left 5s linear;z-index:2;line-height:0}
-.frise .bus svg{display:block}
-.veh-body{fill:var(--lc,var(--ai));stroke:var(--card);stroke-width:1.2}
-.veh-win{fill:var(--card)}
-.veh-door{fill:var(--card);opacity:.55}
-.veh-wh{fill:var(--ink);stroke:var(--card);stroke-width:1.5}
-@container (max-width:620px){.lbl:not(.first):not(.last):not(.near){display:none}}
-.frise{container-type:inline-size}
-@media (max-width:600px){.fbig{font-size:22px}.fbig b{font-size:28px}.frise .lbl:not(.first):not(.last):not(.near){display:none}}
-@media (prefers-reduced-motion:reduce){.frise .bus,.frise .dn{transition:none}}
-.wx.eve{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:0;align-items:stretch}
-.wxcol{display:flex;flex-direction:column;gap:5px;padding:14px 18px;font-size:13.5px;color:var(--mute);min-width:0}
-.wxcol b{color:var(--ink);font-weight:500}
-.wxtom{border-left:1px solid var(--line);background:var(--soft);border-radius:0 var(--r) var(--r) 0}
-.wxk{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.wxl{display:flex;align-items:center;gap:10px;margin-block:2px}
-.wxl b{font-family:var(--f-disp);font-size:20px;font-weight:600;line-height:1.15}
-.wxs{font-size:30px;line-height:1}
-@media (max-width:600px){.wx.eve {grid-template-columns:minmax(0,1fr)}.wxtom{border-left:0;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}}
 .stop h3 .lb2{margin-right:2px}
 .onb{grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;gap:10px;justify-items:start}
 .onb h3{margin:0;font-family:var(--f-disp);font-size:24px}
@@ -460,7 +408,6 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
     <div class="track" id="track">
       <!-- PAGE 1 : TRANSPORTS -->
       <section class="page" id="p-transit" aria-label="Transports">
-        <section class="follow" id="follow" hidden aria-live="polite"></section>
         <form class="search" id="sform" autocomplete="off" role="search">
           <div class="sbar">
             <span class="sic" aria-hidden="true">🧭</span>
@@ -474,7 +421,7 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
         <div id="live">
         <div class="wx" id="wx" aria-live="polite"><div class="wxm"><span class="wxi">🌥️</span><span class="wxt">Météo…</span></div></div>
         <div class="hero">
-          <div class="best" id="best" role="button" tabindex="0" aria-label="Suivre ce départ">
+          <div class="best" id="best">
             <div class="k">Prochain départ</div>
             <div class="main"><span class="min">—</span></div>
             <div class="where">Recherche des horaires…</div>
@@ -822,13 +769,11 @@ function renderHero(){
   }));
   opts.sort((a,b)=>a.leave-b.leave);
   const best=opts[0]; const el=$("#best");
-  if(!best){ lastBest=null; el.classList.remove("can"); el.innerHTML='<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">'+(myStops.length?'Aucun départ annoncé pour le moment.':'Ajoutez vos arrêts dans ⚙︎ Réglages.')+'</div>'; $("#next3").innerHTML=""; return; }
-  lastBest=best; el.classList.add("can");
+  if(!best){ el.innerHTML='<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">'+(myStops.length?'Aucun départ annoncé pour le moment.':'Ajoutez vos arrêts dans ⚙︎ Réglages.')+'</div>'; $("#next3").innerHTML=""; return; }
   const walking=walkOf(best.s)>0, ic=o=>MODE_IC[o.l?o.l.mode:stopMode(o.s)];
   el.innerHTML='<div class="k">'+(walking?'Partez dans':'Prochain départ')+'</div>'+
     '<div class="main"><span class="min">'+(walking?best.leave:Math.max(best.mn,0))+'<small>min</small></span><span class="what">'+ic(best)+' '+esc(lineName(best.l))+'</span></div>'+
-    '<div class="where">'+esc(best.s.name)+' · départ '+fmtT.format(new Date(best.v.t))+' · vers '+esc(best.v.dest)+'</div>'+
-    '<div class="hint">Touchez pour suivre '+(best.l&&best.l.mode==="bus"?"ce bus":"ce départ")+' ›</div>';
+    '<div class="where">'+esc(best.s.name)+' · départ '+fmtT.format(new Date(best.v.t))+' · vers '+esc(best.v.dest)+'</div>';
   const others=[]; const used=new Set([best.s.id+best.v.t]);
   for(const o of opts){ if(others.length>=3) break; if(used.has(o.s.id+o.v.t)) continue; used.add(o.s.id+o.v.t); others.push(o); }
   $("#next3").innerHTML=others.map(o=>'<div class="chip"><span class="t">'+o.mn+'<small>min</small></span><span class="l">'+ic(o)+' <b>'+esc(lineName(o.l))+'</b> · '+esc(o.s.name)+'</span></div>').join("");
@@ -863,7 +808,7 @@ function renderStamp(){
 
 /* ---------- Météo du jour (Open-Meteo) : page Transports + rythme d'arrosage des plantes ---------- */
 const PARIS_LL={lat:48.8566,lon:2.3522};
-let wx=store.get("wx4",null);
+let wx=store.get("wx2",null);
 const WMO=c=>c===0?["☀️","Ciel dégagé"]:c===1?["🌤️","Plutôt dégagé"]:c===2?["⛅","Partiellement nuageux"]:c===3?["☁️","Couvert"]:
   (c===45||c===48)?["🌫️","Brouillard"]:(c>=51&&c<=57)?["🌦️","Bruine"]:(c>=61&&c<=67)?["🌧️","Pluie"]:(c>=71&&c<=77)?["🌨️","Neige"]:
   (c>=80&&c<=82)?["🌦️","Averses"]:(c>=85&&c<=86)?["🌨️","Averses de neige"]:c>=95?["⛈️","Orage"]:["🌥️","—"];
@@ -871,9 +816,8 @@ async function loadWeather(){
   if(wx&&wx.days&&Date.now()-wx.at<30*60000) return;
   const g=store.get("geo",null)||PARIS_LL;
   const url="https://api.open-meteo.com/v1/forecast?latitude="+g.lat+"&longitude="+g.lon+
-    "&hourly=sunshine_duration,precipitation_probability,temperature_2m&current=temperature_2m,apparent_temperature,weather_code,is_day"+
-    "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunrise"+
-    "&past_days=14&forecast_days=7&timezone=Europe%2FParis";
+    "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day"+
+    "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
   try{
     const j=await getJSON(url,{},true), H=j.hourly||{}, D=j.daily||{}, days={}, rain=[];
     (H.time||[]).forEach((t,i)=>{
@@ -882,18 +826,11 @@ async function loadWeather(){
       if(h>=13&&h<=20) days[d]+=(+H.sunshine_duration[i]||0)/3600;
       if(H.precipitation_probability&&H.precipitation_probability[i]!=null) rain.push([t,+H.precipitation_probability[i]]);
     });
-    const tmax={}, tmin={}, dcode={}, pmax={}, psum={}, wind={}, rise={}, morn={};
-    const A=(k,i)=>D[k]&&D[k][i]!=null?D[k][i]:null;
-    (D.time||[]).forEach((d,i)=>{ tmax[d]=A("temperature_2m_max",i); tmin[d]=A("temperature_2m_min",i); dcode[d]=A("weather_code",i);
-      pmax[d]=A("precipitation_probability_max",i); psum[d]=A("precipitation_sum",i); wind[d]=A("wind_speed_10m_max",i); const r=A("sunrise",i); rise[d]=r?r.slice(11,16):null; });
-    /* Le matin, entre 8 h et 10 h : l'heure où l'on part */
-    (H.time||[]).forEach((t,i)=>{ const h=+t.slice(11,13), d=t.slice(0,10); if(h<8||h>10) return;
-      const m=morn[d]||(morn[d]={t:[],p:0}); if(H.temperature_2m&&H.temperature_2m[i]!=null) m.t.push(+H.temperature_2m[i]);
-      if(H.precipitation_probability&&H.precipitation_probability[i]!=null) m.p=Math.max(m.p,+H.precipitation_probability[i]); });
+    const tmax={}, tmin={}; (D.time||[]).forEach((d,i)=>{ tmax[d]=D.temperature_2m_max[i]; tmin[d]=D.temperature_2m_min[i]; });
     const now=Date.now(), keep=rain.filter(r=>{ const x=new Date(r[0]).getTime(); return x>now-3600000&&x<now+36*3600000; });
     const c=j.current||{};
-    wx={at:now, days, tmax, tmin, dcode, pmax, psum, wind, rise, morn, rain:keep, cur:{t:c.temperature_2m, app:c.apparent_temperature, code:c.weather_code, day:c.is_day}};
-    store.set("wx4",wx);
+    wx={at:now, days, tmax, tmin, rain:keep, cur:{t:c.temperature_2m, app:c.apparent_temperature, code:c.weather_code, day:c.is_day}};
+    store.set("wx2",wx);
   }catch(e){ /* on garde la dernière météo connue */ }
 }
 function renderWx(){
@@ -909,38 +846,7 @@ function renderWx(){
   el.innerHTML='<div class="wxm"><span class="wxi">'+(night?"🌙":w[0])+'</span><span class="wxt">'+r1(c.t)+'°<small>ressenti '+r1(c.app)+'°</small></span></div>'+
     '<div class="wxd"><b>'+esc(w[1])+'</b><span>Min '+r1(wx.tmin[k])+'° · max '+r1(wx.tmax[k])+'°</span></div>'+
     '<div class="wxd"><b>'+(wet?'☔ ':'🌂 ')+esc(rainTxt)+'</b>'+(sun!=null?'<span>☀️ '+fmt(sun)+' h de soleil cet après-midi sur la façade</span>':'')+'</div>';
-  if(!wxEvening()){ el.classList.remove("eve"); return; }
-  /* À partir de 21 h : le bilan du jour et la météo de demain */
-  const k2=dkey(now+86400000), dc=wx.dcode&&wx.dcode[k]!=null?WMO(+wx.dcode[k]):null, tw=wx.dcode&&wx.dcode[k2]!=null?WMO(+wx.dcode[k2]):null;
-  const mm=wx.morn&&wx.morn[k2], mt=mm&&mm.t.length?mm.t.reduce((a,b)=>a+b,0)/mm.t.length:null;
-  if(el.closest(".top")){
-    /* Météo placée dans l'en-tête (tablette) : version compacte, sur la hauteur habituelle */
-    el.classList.remove("eve");
-    const wd=new Intl.DateTimeFormat("fr-FR",{weekday:"long"}).format(new Date(now+86400000)).split(" ")[0];
-    el.innerHTML='<div class="wxm"><span class="wxi">'+(night?"🌙":w[0])+'</span><span class="wxt">'+r1(c.t)+'°</span></div>'+
-      '<div class="wxd"><b>Ce soir · '+esc(w[1])+'</b><span>Aujourd\'hui '+r1(wx.tmin[k])+'° / '+r1(wx.tmax[k])+'°</span></div>'+
-      '<div class="wxd"><b>Demain '+esc(wd)+(tw?' · '+esc(tw[1]):'')+'</b><span>'+r1(wx.tmin[k2])+'° / '+r1(wx.tmax[k2])+'°'+(wx.pmax&&wx.pmax[k2]!=null?' · pluie '+wx.pmax[k2]+' %':'')+'</span>'+
-      (mt!=null?'<span>8 h – 10 h : '+r1(mt)+'°'+(mm.p>=40?', parapluie':'')+'</span>':'')+'</div>';
-    return;
-  }
-  el.classList.add("eve");
-  const mm1=v=>v==null?"–":fmt(+v);
-  const todayHTML='<div class="wxcol"><span class="wxk">Aujourd\'hui</span><div class="wxl"><span class="wxs">'+(dc?dc[0]:w[0])+'</span><b>'+esc(dc?dc[1]:w[1])+'</b></div>'+
-    '<span>Min '+r1(wx.tmin[k])+'° · max '+r1(wx.tmax[k])+'°</span>'+
-    '<span>'+(wx.psum&&wx.psum[k]>0.2?'☔ '+mm1(wx.psum[k])+' mm de pluie':'🌂 Journée sèche')+'</span>'+
-    '<span>Maintenant '+r1(c.t)+'°, ressenti '+r1(c.app)+'°</span></div>';
-  const tomHTML = tw ? '<div class="wxcol wxtom"><span class="wxk">Demain · '+esc(new Intl.DateTimeFormat("fr-FR",{weekday:"long"}).format(new Date(now+86400000)))+'</span>'+
-    '<div class="wxl"><span class="wxs">'+tw[0]+'</span><b>'+esc(tw[1])+'</b></div>'+
-    '<span><b>'+r1(wx.tmin[k2])+'°</b> au plus frais · <b>'+r1(wx.tmax[k2])+'°</b> au plus chaud</span>'+
-    '<span>'+(wx.pmax[k2]!=null?(wx.pmax[k2]>=50?'☔ ':'🌂 ')+'Pluie '+wx.pmax[k2]+' %'+(wx.psum[k2]>0.2?' · '+mm1(wx.psum[k2])+' mm':''):'')+(wx.wind[k2]!=null?' · 💨 '+r1(wx.wind[k2])+' km/h':'')+'</span>'+
-    (mt!=null?'<span>🚪 Entre 8 h et 10 h : <b>'+r1(mt)+'°</b>'+(mm.p>=40?', pluie '+mm.p+' %, prenez un parapluie':', '+(mt<=3?'couvrez-vous bien':'pas de pluie prévue'))+'</span>':'')+
-    (wx.rise[k2]?'<span>🌅 Lever du soleil à '+esc(wx.rise[k2].replace(":"," h "))+'</span>':'')+'</div>'
-    : '<div class="wxcol wxtom"><span class="wxk">Demain</span><span>Prévisions indisponibles pour le moment.</span></div>';
-  el.innerHTML=todayHTML+tomHTML;
 }
-/* Soirée : de 21 h à minuit. Pour tester à toute heure, ajoutez #soir à l'adresse de la page. */
-function wxEvening(){ return new Date().getHours()>=21 || location.hash==="#soir"; }
-window.addEventListener("hashchange",()=>renderWx());
 
 /* ---------- Cycle d'actualisation ---------- */
 let nextAt=0, busy=false;
@@ -1207,10 +1113,7 @@ function normJ(j){
     if(s.type==="public_transport"){
       const di=s.display_informations||{};
       steps.push({k:"pt",t,dur:d,mode:((di.commercial_mode||"")+" "+(di.physical_mode||"")).toLowerCase(),code:di.code||di.label||"",color:hex(di.color),tcolor:hex(di.text_color),
-        dir:di.direction||di.headsign||"",from:(s.from||{}).name,to:(s.to||{}).name,stops:Math.max(0,(s.stop_date_times||[]).length-1),
-        fromSA:(((s.from||{}).stop_point||{}).stop_area||{}).id||null,
-        lineId:((s.links||[]).find(x=>x.type==="line")||{}).id||null,
-        vj:((s.links||[]).find(x=>x.type==="vehicle_journey")||{}).id||null});
+        dir:di.direction||di.headsign||"",from:(s.from||{}).name,to:(s.to||{}).name,stops:Math.max(0,(s.stop_date_times||[]).length-1)});
     } else if(s.type==="street_network"||s.type==="crow_fly"){
       const m=s.mode||"walking"; if(d<60&&m==="walking") return;
       steps.push({k:m==="car"?"car":/bike/.test(m)?"bike":"walk",t,dur:d,to:(s.to||{}).name});
@@ -1326,7 +1229,6 @@ function renderRoutes(name,R,from,to,demo){
       '<div class="rd">'+dtxt(j.dur)+'</div>'+
       '<div class="rt">Départ <b>'+fmtT.format(j.dep)+'</b>'+(lm>0?' (dans '+lm+' min)':'')+' · arrivée <b>'+fmtT.format(j.arr)+'</b></div>'+
       '<div class="legs">'+legsHTML(j)+'</div>'+
-      (key==="metro"||key==="rer"?'<div class="follow inl" data-fslot="'+key+'" hidden></div>':'')+
       (j.info?'<div class="rt">'+j.info+'</div>':'')+
       '<div class="rt">'+(j.bike?'':(j.transfers?j.transfers+' correspondance'+(j.transfers>1?'s':''):'Sans correspondance')+' · ')+mins(j.walk)+' à pied</div>'+
       stepsHTML(j)+'<button class="take-btn" type="button" data-take="'+key+'">📱 Emporter sur mon téléphone</button></div>';
@@ -1334,8 +1236,6 @@ function renderRoutes(name,R,from,to,demo){
   const origin=demo?"Depuis la position de la tablette":originSrc==="geo"?"📍 Depuis la position de la tablette":"Depuis l'adresse des réglages";
   routeEl.innerHTML=routeHead(name,(demo?'<span class="tag">Exemple · ajoutez votre clé dans ⚙︎</span> ':'')+esc(origin)+' · départ maintenant')+
     '<div class="routes">'+card("metro","Métro","🚇",R.metro)+card("rer","RER","🚆",R.rer)+card("bike","Vélib'","🚲",R.bike)+vtcHTML(name,from,to)+'</div>';
-  stopFollow("metro"); stopFollow("rer");
-  followFromRoute("metro",R.metro); followFromRoute("rer",R.rer);
 }
 function demoRoutes(){
   const n=Date.now(), at=m=>new Date(n+m*60000);
@@ -1424,154 +1324,6 @@ $("#take").addEventListener("click",e=>{ if(e.target.id==="take") closeTake(); }
 function armRouteIdle(){ clearTimeout(routeIdle); routeIdle=setTimeout(()=>{ if(!routeEl.hidden||qIn.value) closeRoute(); },180000); }
 ["touchstart","click","keydown"].forEach(t=>document.addEventListener(t,()=>{ if(!routeEl.hidden||qIn.value) armRouteIdle(); },{passive:true}));
 document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden"&&(!routeEl.hidden||qIn.value)) closeRoute(); });
-
-/* ---------- Frise de suivi : le premier transport, depuis un arrêt enregistré ----------
-   Elle s'affiche dans les cartes Métro et RER d'un itinéraire, et quand on touche « Partez dans ».
-   La position est estimée d'après les horaires en direct (pas de GPS public en Île-de-France)
-   et recalée toutes les 30 s. Plusieurs frises peuvent tourner en même temps (une par emplacement). */
-let lastBest=null, FW={}, fTick=null, fPoll=null;
-const hms=x=>{ const s=String(x||""); return s.length>=4?(+s.slice(0,2))*3600+(+s.slice(2,4))*60+(+s.slice(4,6)||0):null; };
-const fBox=slot=>slot==="best"?$("#follow"):document.querySelector('[data-fslot="'+slot+'"]');
-function stopFollow(slot){
-  (slot?[slot]:Object.keys(FW)).forEach(k=>{ delete FW[k]; const e=fBox(k); if(e){ e.hidden=true; e.innerHTML=""; } });
-  if(!Object.keys(FW).length){ clearInterval(fTick); clearInterval(fPoll); fTick=fPoll=null; }
-}
-async function tripStops(vj,s){
-  const j=await primGet(NAV+"/vehicle_journeys/"+encodeURIComponent(vj)+"?depth=2");
-  const st=(((j.vehicle_journeys||[])[0]||{}).stop_times||[]).map(x=>({name:((x.stop_point||{}).name)||"", sa:(((x.stop_point||{}).stop_area)||{}).id||"", sec:hms(x.departure_time||x.arrival_time)})).filter(x=>x.sec!=null);
-  let idx=st.findIndex(x=>x.sa===s.id);
-  if(idx<0) idx=st.findIndex(x=>normD(x.name)===normD(s.name));
-  if(idx<0) throw new Error("introuvable");
-  return {stops:st.slice(0,idx+1), idx};
-}
-async function startFollow(slot,o){
-  stopFollow(slot);
-  const me=FW[slot]=Object.assign({slot, at:Date.now(), stops:null, idx:-1, err:null}, o);
-  renderFollow(me);
-  if(slot==="best"){ const pg=$("#p-transit"); if(pg) pg.scrollTop=0; }
-  if(!fTick) fTick=setInterval(()=>Object.keys(FW).forEach(k=>renderFollow(FW[k])),5000);
-  if(!fPoll&&cfg.prim) fPoll=setInterval(pollFollow,30000);
-  if(o.demo){
-    const names=["Terminus","Arrêt 2","Arrêt 3","Arrêt 4","Arrêt 5","Arrêt 6",o.s.name];
-    me.stops=names.map((n,i)=>({name:n,sec:i*90})); me.idx=names.length-1;
-  } else {
-    try{
-      let vj=o.vj;
-      if(!vj){
-        if(!/^C\d{5}$/.test(o.k)) throw new Error("introuvable");
-        const j=await primGet(NAV+"/stop_areas/"+encodeURIComponent(o.s.id)+"/lines/"+encodeURIComponent("line:IDFM:"+o.k)+"/departures?count=12&data_freshness=realtime&depth=1");
-        let bestD=null, gap=1e12;
-        (j.departures||[]).forEach(d=>{ const t=ndt((d.stop_date_time||{}).departure_date_time); if(!t) return; const g=Math.abs(t.getTime()-o.t); if(g<gap){ gap=g; bestD=d; } });
-        if(!bestD||gap>5*60000) throw new Error("introuvable");
-        vj=((bestD.links||[]).find(x=>x.type==="vehicle_journey")||{}).id;
-        if(!vj) throw new Error("introuvable");
-      }
-      const r=await tripStops(vj,o.s); if(FW[slot]!==me) return;
-      me.stops=r.stops; me.idx=r.idx;
-    }catch(e){ if(FW[slot]!==me) return; me.err=e; }
-  }
-  renderFollow(me);
-}
-/* Recale l'heure de passage à chaque arrêt suivi (un seul appel par arrêt) */
-async function pollFollow(){
-  const by={};
-  Object.keys(FW).forEach(k=>{ const f=FW[k]; if(!f.demo&&f.s.mon) (by[f.s.mon]=by[f.s.mon]||[]).push(f); });
-  await Promise.all(Object.keys(by).map(async mon=>{
-    try{
-      const vs=await stopVisits(mon);
-      by[mon].forEach(f=>{
-        let bestV=null, gap=1e12;
-        vs.filter(v=>lineKey(v.lineRef)===f.k).forEach(v=>{ const g=Math.abs(v.t-f.t); if(g<gap){ gap=g; bestV=v; } });
-        if(bestV&&gap<6*60000){ f.t=bestV.t; f.atStop=bestV.atStop; }
-        if(FW[f.slot]===f) renderFollow(f);
-      });
-    }catch(e){}
-  }));
-}
-/* Premier transport d'un itinéraire : suivi seulement s'il part d'un de vos arrêts enregistrés */
-function followFromRoute(slot,j){
-  if(!j||!j.steps) return;
-  const p=j.steps.find(x=>x.k==="pt"); if(!p||!p.t) return;
-  const s=p.fromSA?myStops.find(x=>x.id===p.fromSA):null;
-  if(!s&&cfg.prim) return;
-  const lk=p.lineId?lineKey(p.lineId):"", saved=s&&lineOf(s,lk);
-  const nh=c=>String(c||"").replace("#","");
-  const l={code:p.code||(saved&&saved.code)||"?", color:nh(p.color)||(saved&&saved.color)||"", tcolor:nh(p.tcolor)||(saved&&saved.tcolor)||"",
-    mode:(saved&&saved.mode)||(/m[ée]tro/.test(p.mode)?"metro":/rer|rapid/.test(p.mode)?"rer":/train|transilien/.test(p.mode)?"train":/tram/.test(p.mode)?"tram":"bus")};
-  startFollow(slot,{s:s||{id:"demo",name:p.from||"Votre arrêt",mon:""}, k:lk, l, dest:p.dir, t:p.t.getTime(), vj:p.vj, demo:!cfg.prim});
-}
-function followModel(f){
-  const now=Date.now(), st=f.stops, idx=f.idx;
-  const T=i=>f.t+(st[i].sec-st[idx].sec)*1000;
-  if(now>=f.t+45000) return {passed:true};
-  if(now<T(0)) return {seg:-1, frac:0, left:idx};
-  if(T(idx)<=now) return {seg:idx, frac:0, left:0, here:true};
-  let i=0; for(let x=0;x<idx;x++) if(T(x)<=now) i=x;
-  const a=T(i), b=T(i+1), frac=b>a?Math.min(1,Math.max(0,(now-a)/(b-a))):0;
-  return {seg:i, frac, left:idx-i-1};
-}
-/* Dessins du véhicule, vu de profil, l'avant tourné vers votre arrêt (à droite) */
-function vehSVG(mode){
-  if(mode==="bus") return '<svg viewBox="0 0 52 28" width="56" height="30" aria-hidden="true"><rect class="veh-body" x="1" y="3" width="49" height="19" rx="5"/>'+
-    '<rect class="veh-win" x="5" y="7" width="7" height="7" rx="1.5"/><rect class="veh-win" x="14" y="7" width="7" height="7" rx="1.5"/><rect class="veh-win" x="23" y="7" width="7" height="7" rx="1.5"/>'+
-    '<rect class="veh-win" x="40" y="6" width="8" height="10" rx="2"/><rect class="veh-door" x="32" y="7" width="5" height="13" rx="1"/>'+
-    '<circle class="veh-wh" cx="12" cy="23" r="4"/><circle class="veh-wh" cx="40" cy="23" r="4"/></svg>';
-  return '<svg viewBox="0 0 78 28" width="84" height="30" aria-hidden="true"><path class="veh-body" d="M3 4h58c7 0 12 5 14 12v4c0 1.7-1.3 3-3 3H3c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>'+
-    '<rect class="veh-win" x="6" y="8" width="8" height="6" rx="1.5"/><rect class="veh-win" x="17" y="8" width="8" height="6" rx="1.5"/><rect class="veh-win" x="40" y="8" width="8" height="6" rx="1.5"/><rect class="veh-win" x="51" y="8" width="8" height="6" rx="1.5"/>'+
-    '<path class="veh-win" d="M63 8h3c3 0 5 2.5 6 6h-9z"/><rect class="veh-door" x="28" y="7" width="9" height="14" rx="1"/>'+
-    '<circle class="veh-wh" cx="10" cy="24" r="3"/><circle class="veh-wh" cx="19" cy="24" r="3"/><circle class="veh-wh" cx="56" cy="24" r="3"/><circle class="veh-wh" cx="65" cy="24" r="3"/></svg>';
-}
-function renderFollow(f){
-  if(!f||FW[f.slot]!==f) return;
-  const box=fBox(f.slot);
-  if(!box||Date.now()-f.at>40*60000){ stopFollow(f.slot); return; }
-  const l=f.l||{code:"?"}, mode=l.mode||"bus", veh=mode==="bus"?"bus":"train", walk=f.s.id==="demo"?5:walkOf(f.s);
-  const mn=minsTo(f.t), leave=mn-walk;
-  const what=mode==="bus"?"Le bus":mode==="tram"?"Le tram":mode==="metro"?"Le métro":"Le train";
-  const m=f.stops?followModel(f):null;
-  let big, go="", sub="", frise="";
-  if((m&&m.passed)||(!m&&Date.now()>f.t+45000)){
-    big=what+" est passé à "+esc(f.s.name)+".";
-    if(!f.endAt) f.endAt=Date.now();
-    if(Date.now()-f.endAt>90000){ stopFollow(f.slot); return; }
-  } else {
-    if((m&&m.here)||f.atStop) big=what+" est à "+esc(f.s.name)+" !";
-    else if(m&&m.seg===-1) big="Encore au terminus · <b>"+m.left+"</b> arrêts avant le vôtre";
-    else if(m) big= m.left===0 ? "Prochain arrêt : <b>le vôtre</b>" : "Plus que <b>"+m.left+"</b> arrêt"+(m.left>1?"s":"")+" avant le vôtre";
-    else big="Passage à "+esc(f.s.name)+" dans <b>"+Math.max(0,mn)+"</b> min";
-    go = leave>1 ? '<span class="fgo">Partez dans '+leave+' min</span>' : leave>=0 ? '<span class="fgo now">Partez maintenant</span>' : mn>=0 ? '<span class="fgo now">Pressez le pas</span>' : "";
-    sub='Passage à '+esc(f.s.name)+' à '+fmtT.format(new Date(f.t))+(mn>0?' (dans '+mn+' min)':'')+(walk?' · '+walk+' min à pied':'')+
-        (f.err?' · arrêts de la ligne indisponibles':(f.stops?' · position estimée':' · chargement de la ligne…'))+(f.demo?' · <span class="tag">Exemple</span>':'');
-    if(m){
-      const st=f.stops, idx=f.idx, seg=Math.max(0,m.seg), start=Math.max(0,Math.min(seg,idx-6)), n=idx-start;
-      const X=i=>n?((i-start)/n*100):100, busX=m.seg===-1?0:Math.min(100,X(seg)+(n?m.frac/n*100:0));
-      const nearI=m.seg===-1?start:seg+1;
-      let h='<div class="ln"></div><div class="dn" style="width:'+busX+'%"></div>'+(start>0?'<span class="more">…</span>':'');
-      for(let i=start;i<=idx;i++){
-        const past=m.seg!==-1&&(i<seg||(i===seg&&m.frac>0)), mine=i===idx, near=i===nearI&&i<idx-1&&i!==start,
-              first=i===start&&!mine&&!(nearI===start+1&&nearI<idx-1);
-        h+='<span class="dot'+(mine?' me':past?' past':'')+'" style="left:'+X(i)+'%" title="'+esc(st[i].name)+'"></span>';
-        if(first||mine||near||(i!==start)) h+='<span class="lbl'+(first?' first':'')+(mine?' last':'')+(near?' near':'')+(i===start&&!first?' gone':'')+'" style="left:'+X(i)+'%">'+esc(mine?"Vous · "+st[i].name:st[i].name)+'</span>';
-      }
-      h+='<span class="bus" style="left:'+busX+'%">'+vehSVG(veh)+'</span>';
-      const lc=hexc(l.color)||"var(--ai)", lt=hexc(l.tcolor)||"#FFFFFF";
-      frise='<div class="frise veh-'+veh+'" style="--lc:'+lc+';--lt:'+lt+'" role="img" aria-label="'+esc(m.left+" arrêts avant "+f.s.name)+'"><div class="ft">'+h+'</div></div>';
-    }
-  }
-  const head=f.slot==="best"?'<div class="fh">'+lbadge(l)+' <b>'+MODE_IC[mode]+' '+esc(lineName(l))+'</b><span class="fdir">vers '+esc(f.dest||"")+'</span><button class="fx" type="button" data-fx="'+f.slot+'" aria-label="Arrêter le suivi">✕</button></div>'
-                            :'<div class="fh">'+lbadge(l)+' <span class="fdir">depuis '+esc(f.s.name)+' · vers '+esc(f.dest||"")+'</span></div>';
-  box.hidden=false;
-  box.innerHTML=head+'<div class="fm"><div class="fbig">'+big+'</div>'+go+'</div>'+(sub?'<div class="fsub">'+sub+'</div>':'')+frise;
-}
-document.addEventListener("click",e=>{ const x=e.target.closest("[data-fx]"); if(x){ e.stopPropagation(); stopFollow(x.getAttribute("data-fx")); } });
-function followBest(){
-  const b=lastBest; if(!b) return;
-  startFollow("best",{s:b.s, k:lineKey(b.v.lineRef), l:b.l, dest:b.v.dest, t:b.v.t, demo:!cfg.prim});
-}
-$("#best").addEventListener("click",e=>{ if(!e.target.closest("[data-fx]")) followBest(); });
-$("#best").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); followBest(); } });
-/* L'écran s'éteint : l'invité est parti, on arrête tous les suivis */
-document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="hidden") stopFollow(); });
 
 /* ---------- Plantes · guide d'entretien, exposition sud-ouest ---------- */
 const PLANTS=[

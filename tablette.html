@@ -309,58 +309,6 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .wxt small{font-family:var(--f-ui);font-size:13px;color:var(--mute);font-weight:400;margin-left:6px}
 .wxd{display:flex;flex-direction:column;grid-gap:2px;gap:2px;font-size:13.5px;color:var(--mute);min-width:0}
 .wxd b{color:var(--ink);font-weight:500}
-/* Frise de suivi du premier transport */
-.best.can{cursor:pointer}
-.best .hint{font-size:12.5px;opacity:.6;margin-top:2px}
-.follow{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px 10px;margin-bottom:16px;display:grid;grid-gap:8px;gap:8px}
-.follow.inl{margin:2px 0 0;padding:10px 12px 6px;background:var(--paper);grid-gap:6px;gap:6px}
-.fh{display:flex;align-items:center;grid-gap:10px;gap:10px;font-size:14px;min-width:0}
-.fh .fdir{color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
-.follow.inl .fh{font-size:12.5px}
-.fh .fx{margin-left:auto;width:36px;height:36px;border-radius:50%;color:var(--mute);border:1px solid var(--line);background:var(--paper);flex:none}
-.fm{display:flex;align-items:flex-end;justify-content:space-between;grid-gap:10px 18px;gap:10px 18px;flex-wrap:wrap}
-.fbig{font-family:var(--f-disp);font-size:26px;font-weight:600;line-height:1.15}
-.fbig b{font-size:34px}
-.follow.inl .fbig{font-size:18px}.follow.inl .fbig b{font-size:24px}
-.fgo{padding:8px 16px;border-radius:99px;background:var(--ink);color:var(--paper);font-weight:700;font-size:16px;white-space:nowrap}
-.follow.inl .fgo{padding:6px 12px;font-size:13.5px}
-.fgo.now{background:var(--beni);color:var(--card)}
-.fsub{font-size:13px;color:var(--mute)}
-.follow.inl .fsub{font-size:12px}
-.frise{position:relative;height:74px;margin-top:6px}
-.frise .ft{position:absolute;top:22px;bottom:0;left:30px;right:30px}
-.frise.veh-train .ft{left:44px;right:44px}
-.frise .ln,.frise .dn{position:absolute;left:0;top:15px;height:4px;border-radius:99px}
-.frise .ln{right:0;background:var(--lc,var(--ai));opacity:.22}
-.frise .dn{background:var(--lc,var(--ai));transition:width 5s linear}
-.frise .dot{position:absolute;top:10px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--card);border:3px solid var(--lc,var(--ai));box-sizing:border-box}
-.frise .dot.past{background:var(--lc,var(--ai))}
-.frise .dot.me{top:5px;width:24px;height:24px;margin-left:-12px;border-width:5px;box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--ink)}
-.frise .lbl{position:absolute;top:32px;transform:translateX(-50%);font-size:11.5px;color:var(--mute);max-width:96px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.frise .lbl.first{transform:none;text-align:left}
-.frise .lbl.last{transform:translateX(-100%);text-align:right;color:var(--ink);font-weight:600;max-width:150px}
-.frise .lbl.gone{display:none}
-.follow.inl .frise .lbl:not(.first):not(.last){display:none}
-.frise .more{position:absolute;left:-14px;top:9px;font-size:12px;color:var(--mute)}
-.frise .bus{position:absolute;top:-22px;transform:translateX(-50%);transition:left 5s linear;z-index:2;line-height:0}
-.frise .bus svg{display:block}
-.veh-body{fill:var(--lc,var(--ai));stroke:var(--card);stroke-width:1.2}
-.veh-win{fill:var(--card)}
-.veh-door{fill:var(--card);opacity:.55}
-.veh-wh{fill:var(--ink);stroke:var(--card);stroke-width:1.5}
-@container (max-width:620px){.lbl:not(.first):not(.last):not(.near){display:none}}
-.frise{container-type:inline-size}
-@media (max-width:600px){.fbig{font-size:22px}.fbig b{font-size:28px}.frise .lbl:not(.first):not(.last):not(.near){display:none}}
-@media (prefers-reduced-motion:reduce){.frise .bus,.frise .dn{transition:none}}
-.wx.eve{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-gap:0;gap:0;padding:0;align-items:stretch}
-.wxcol{display:flex;flex-direction:column;grid-gap:5px;gap:5px;padding:14px 18px;font-size:13.5px;color:var(--mute);min-width:0}
-.wxcol b{color:var(--ink);font-weight:500}
-.wxtom{border-left:1px solid var(--line);background:var(--soft);border-radius:0 var(--r) var(--r) 0}
-.wxk{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.wxl{display:flex;align-items:center;grid-gap:10px;gap:10px;margin-top:2px;margin-bottom:2px}
-.wxl b{font-family:var(--f-disp);font-size:20px;font-weight:600;line-height:1.15}
-.wxs{font-size:30px;line-height:1}
-@media (max-width:600px){.wx.eve {grid-template-columns:minmax(0,1fr)}.wxtom{border-left:0;border-top:1px solid var(--line);border-radius:0 0 var(--r) var(--r)}}
 .stop h3 .lb2{margin-right:2px}
 .onb{grid-column:1 / -1;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:grid;grid-gap:10px;gap:10px;justify-items:start}
 .onb h3{margin:0;font-family:var(--f-disp);font-size:24px}
@@ -440,10 +388,6 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 /* ---- Tablette 1280×800 : compact ---- */
 .app{padding-left:24px;padding-right:24px}
 .top{align-items:center;padding-top:6px;padding-bottom:6px}
-dialog{position:fixed!important;top:12px!important;bottom:auto!important;margin:0 auto!important;height:auto!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch}
-dialog .set{overflow:visible}
-dialog .set .actions,dialog .actions{position:-webkit-sticky;position:sticky;bottom:-22px;background:var(--card);padding-top:10px;padding-bottom:12px;margin-bottom:-12px;border-top:1px solid var(--line);z-index:3}
-.top{flex-wrap:nowrap}.top .wx{flex:1 1 auto;min-width:0;overflow:hidden;max-height:76px}.top .wx .wxd{min-width:0}.top .wx .wxd span,.top .wx .wxd b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .clock{font-size:40px;line-height:1}
 .date{margin-top:2px;font-size:13px}
 .top .wx{-webkit-box-flex:1;flex:1;min-width:0;margin:0 0 0 28px;padding:0;background:none;border:0;flex-wrap:nowrap;grid-gap:20px;gap:20px}
@@ -607,8 +551,6 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
 .rhead>*+*{margin-left:12px}
 .rc .rk>*+*{margin-left:8px}
 .mi label.walk>*+*{margin-left:8px}
-.fh>*+*{margin-left:10px}
-.fm>*+*{margin-left:14px}
 .best>*+*{margin-top:10px}
 .chip>*+*{margin-top:6px}
 .tile>*+*{margin-top:8px}
@@ -645,7 +587,6 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
     <div class="track" id="track">
       <!-- PAGE 1 : TRANSPORTS -->
       <section class="page" id="p-transit" aria-label="Transports">
-        <section class="follow" id="follow" hidden aria-live="polite"></section>
         <form class="search" id="sform" autocomplete="off" role="search">
           <div class="sbar">
             <span class="sic" aria-hidden="true"></span>
@@ -659,7 +600,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
         <div id="live">
         <button type="button" class="plalert" id="plAlert" hidden></button>
         <div class="hero">
-          <div class="best" id="best" role="button" tabindex="0" aria-label="Suivre ce départ">
+          <div class="best" id="best">
             <div class="k">Prochain départ</div>
             <div class="main"><span class="min">—</span></div>
             <div class="where">Recherche des horaires…</div>
@@ -4003,15 +3944,13 @@ window.addEventListener("error",function(e){
 
 }));
 
-if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelectorAll("dialog"), function(d){ dialogPolyfill.registerDialog(d);
-  /* Fermer une fenêtre déjà fermée ne doit jamais planter (le polyfill lève une erreur) */
-  var c=d.close; d.close=function(v){ if(!d.hasAttribute("open")) return; return c.call(d,v); }; }); }
+if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelectorAll("dialog"), function(d){ dialogPolyfill.registerDialog(d); }); }
 </script>
 <script>
 function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
-function _iterableToArrayLimit(r, l) { var t = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == t || t === ("undefined" != typeof Symbol && [][Symbol.iterator]) || t === []["@@iterator"])) return r; if (null != t) { var e, n, i, a, o = [], u = !0, f = !1; try { if (i = (t = t.call(r)).next, 0 === l) { if (Object(t) !== t) return; u = !1; } else for (; !(u = (e = i.call(t)).done) && (o.push(e.value), o.length !== l); u = !0); } catch (r) { f = !0, n = r; } finally { try { if (!u && null != (a = t.return) && (a = a.call(t), Object(a) !== a)) return; } finally { if (f) throw n; } } return o; } }
-function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u) { var r = _n.return; if (null != r && (r = r.call(_n), Object(r) !== r)) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
+function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
+function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u && null != _n.return) { var r = _n.return(); if (Object(r) !== r) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
 function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _regeneratorAsync(n, r, t, o, u) { var a = _regeneratorAsyncGen(n, r, t, o, u); return a.next().then(function (e) { return e.done ? e.value : a.next(); }); }
@@ -4614,8 +4553,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var lm = Math.round((j.dep - Date.now()) / 60000);
     live.hidden = true;
     routeEl.hidden = false;
-    routeEl.innerHTML = routeHead("Châtelet-Les Halles", (i === 0 ? "Itinéraire le plus rapide" : "Autre itinéraire") + " · depuis la tablette, temps réel") + '<div class="routes one"><div class="rc win"><div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b> · ' + (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'sans correspondance') + '</div>' + '<div class="follow inl" data-fslot="hub" hidden></div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="hub">Emporter sur mon téléphone</button></div></div>';
-    followFromRoute("hub", j);
+    routeEl.innerHTML = routeHead("Châtelet-Les Halles", (i === 0 ? "Itinéraire le plus rapide" : "Autre itinéraire") + " · depuis la tablette, temps réel") + '<div class="routes one"><div class="rc win"><div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b> · ' + (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'sans correspondance') + '</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="hub">Emporter sur mon téléphone</button></div></div>';
     armRouteIdle();
   }
   $("#best").addEventListener("click", () => {
@@ -4647,17 +4585,13 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var best = opts[0];
     var el = $("#best");
     if (!best) {
-      lastBest = null;
-      el.classList.remove("can");
       el.innerHTML = '<div class="k">Prochain départ</div><div class="main"><span class="min">—</span></div><div class="where">' + (myStops.length ? 'Aucun départ annoncé pour le moment.' : 'Ajoutez vos arrêts dans les Réglages.') + '</div>';
       $("#next3").innerHTML = "";
       return;
     }
-    lastBest = best;
-    el.classList.add("can");
     var walking = walkOf(best.s) > 0,
       ic = o => MODE_IC[o.l ? o.l.mode : stopMode(o.s)];
-    el.innerHTML = '<div class="k">' + (walking ? 'Partez dans' : 'Prochain départ') + '</div>' + '<div class="main"><span class="min">' + (walking ? best.leave : Math.max(best.mn, 0)) + '<small>min</small></span><span class="what">' + ic(best) + ' ' + esc(lineName(best.l)) + '</span></div>' + '<div class="where">' + esc(best.s.name) + ' · départ ' + fmtT.format(new Date(best.v.t)) + ' · vers ' + esc(best.v.dest) + '</div>' + '<div class="hint">Touchez pour suivre ' + (best.l && best.l.mode === "bus" ? "ce bus" : "ce départ") + ' ›</div>';
+    el.innerHTML = '<div class="k">' + (walking ? 'Partez dans' : 'Prochain départ') + '</div>' + '<div class="main"><span class="min">' + (walking ? best.leave : Math.max(best.mn, 0)) + '<small>min</small></span><span class="what">' + ic(best) + ' ' + esc(lineName(best.l)) + '</span></div>' + '<div class="where">' + esc(best.s.name) + ' · départ ' + fmtT.format(new Date(best.v.t)) + ' · vers ' + esc(best.v.dest) + '</div>';
     var others = [];
     var used = new Set([best.s.id + best.v.t]);
     for (var _i = 0, _opts = opts; _i < _opts.length; _i++) {
@@ -4748,10 +4682,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     lat: 48.8566,
     lon: 2.3522
   };
-  var wx = store.get("wx4", null);
+  var wx = store.get("wx2", null);
   var WMO = c => c === 0 ? ["", "Ciel dégagé"] : c === 1 ? ["", "Plutôt dégagé"] : c === 2 ? ["", "Partiellement nuageux"] : c === 3 ? ["", "Couvert"] : c === 45 || c === 48 ? ["", "Brouillard"] : c >= 51 && c <= 57 ? ["", "Bruine"] : c >= 61 && c <= 67 ? ["", "Pluie"] : c >= 71 && c <= 77 ? ["", "Neige"] : c >= 80 && c <= 82 ? ["", "Averses"] : c >= 85 && c <= 86 ? ["", "Averses de neige"] : c >= 95 ? ["", "Orage"] : ["", "—"];
   function loadWeather() {
-    var g, url, j, H, D, days, rain, tmax, tmin, dcode, pmax, psum, wind, rise, morn, A, now, keep, c, _t7;
+    var g, url, j, H, D, days, rain, tmax, tmin, now, keep, c, _t7;
     return _regeneratorAsync(function (_context8) {
       while (1) switch (_context8.p = _context8.n) {
         case 0:
@@ -4762,7 +4696,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           return _context8.a(2);
         case 1:
           g = store.get("geo", null) || PARIS_LL;
-          url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability,temperature_2m&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunrise" + "&past_days=14&forecast_days=7&timezone=Europe%2FParis";
+          url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
           _context8.p = 2;
           _context8.n = 3;
           return _awaitAsyncGenerator(getJSON(url, {}, true));
@@ -4779,29 +4713,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             if (h >= 13 && h <= 20) days[d] += (+H.sunshine_duration[i] || 0) / 3600;
             if (H.precipitation_probability && H.precipitation_probability[i] != null) rain.push([t, +H.precipitation_probability[i]]);
           });
-          tmax = {}, tmin = {}, dcode = {}, pmax = {}, psum = {}, wind = {}, rise = {}, morn = {};
-          A = (k, i) => D[k] && D[k][i] != null ? D[k][i] : null;
+          tmax = {}, tmin = {};
           (D.time || []).forEach((d, i) => {
-            tmax[d] = A("temperature_2m_max", i);
-            tmin[d] = A("temperature_2m_min", i);
-            dcode[d] = A("weather_code", i);
-            pmax[d] = A("precipitation_probability_max", i);
-            psum[d] = A("precipitation_sum", i);
-            wind[d] = A("wind_speed_10m_max", i);
-            var r = A("sunrise", i);
-            rise[d] = r ? r.slice(11, 16) : null;
-          });
-          /* Le matin, entre 8 h et 10 h : l'heure où l'on part */
-          (H.time || []).forEach((t, i) => {
-            var h = +t.slice(11, 13),
-              d = t.slice(0, 10);
-            if (h < 8 || h > 10) return;
-            var m = morn[d] || (morn[d] = {
-              t: [],
-              p: 0
-            });
-            if (H.temperature_2m && H.temperature_2m[i] != null) m.t.push(+H.temperature_2m[i]);
-            if (H.precipitation_probability && H.precipitation_probability[i] != null) m.p = Math.max(m.p, +H.precipitation_probability[i]);
+            tmax[d] = D.temperature_2m_max[i];
+            tmin[d] = D.temperature_2m_min[i];
           });
           now = Date.now(), keep = rain.filter(r => {
             var x = new Date(r[0]).getTime();
@@ -4813,12 +4728,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             days,
             tmax,
             tmin,
-            dcode,
-            pmax,
-            psum,
-            wind,
-            rise,
-            morn,
             rain: keep,
             cur: {
               t: c.temperature_2m,
@@ -4827,7 +4736,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
               day: c.is_day
             }
           };
-          store.set("wx4", wx);
+          store.set("wx2", wx);
           _context8.n = 5;
           break;
         case 4:
@@ -4857,38 +4766,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     var sun = wx.days[k],
       fmt = x => x.toFixed(1).replace(".", ",").replace(/,0$/, "");
     el.innerHTML = '<div class="wxm"><span class="wxi">' + (night ? "" : w[0]) + '</span><span class="wxt">' + r1(c.t) + '°<small>ressenti ' + r1(c.app) + '°</small></span></div>' + '<div class="wxd"><b>' + esc(w[1]) + '</b><span>Min ' + r1(wx.tmin[k]) + '° · max ' + r1(wx.tmax[k]) + '°</span></div>' + '<div class="wxd"><b>' + (wet ? ' ' : ' ') + esc(rainTxt) + '</b>' + (sun != null ? '<span> ' + fmt(sun) + ' h de soleil cet après-midi sur la façade</span>' : '') + '</div>';
-    if (!wxEvening()) {
-      el.classList.remove("eve");
-      return;
-    }
-    /* À partir de 21 h : le bilan du jour et la météo de demain */
-    var k2 = dkey(now + 86400000),
-      dc = wx.dcode && wx.dcode[k] != null ? WMO(+wx.dcode[k]) : null,
-      tw = wx.dcode && wx.dcode[k2] != null ? WMO(+wx.dcode[k2]) : null;
-    var mm = wx.morn && wx.morn[k2],
-      mt = mm && mm.t.length ? mm.t.reduce((a, b) => a + b, 0) / mm.t.length : null;
-    if (el.closest(".top")) {
-      /* Météo placée dans l'en-tête (tablette) : version compacte, sur la hauteur habituelle */
-      el.classList.remove("eve");
-      var wd = new Intl.DateTimeFormat("fr-FR", {
-        weekday: "long"
-      }).format(new Date(now + 86400000)).split(" ")[0];
-      el.innerHTML = '<div class="wxm"><span class="wxi">' + (night ? "" : w[0]) + '</span><span class="wxt">' + r1(c.t) + '°</span></div>' + '<div class="wxd"><b>Ce soir · ' + esc(w[1]) + '</b><span>Aujourd\'hui ' + r1(wx.tmin[k]) + '° / ' + r1(wx.tmax[k]) + '°</span></div>' + '<div class="wxd"><b>Demain ' + esc(wd) + (tw ? ' · ' + esc(tw[1]) : '') + '</b><span>' + r1(wx.tmin[k2]) + '° / ' + r1(wx.tmax[k2]) + '°' + (wx.pmax && wx.pmax[k2] != null ? ' · pluie ' + wx.pmax[k2] + ' %' : '') + '</span>' + (mt != null ? '<span>8 h – 10 h : ' + r1(mt) + '°' + (mm.p >= 40 ? ', parapluie' : '') + '</span>' : '') + '</div>';
-      return;
-    }
-    el.classList.add("eve");
-    var mm1 = v => v == null ? "–" : fmt(+v);
-    var todayHTML = '<div class="wxcol"><span class="wxk">Aujourd\'hui</span><div class="wxl"><span class="wxs">' + (dc ? dc[0] : w[0]) + '</span><b>' + esc(dc ? dc[1] : w[1]) + '</b></div>' + '<span>Min ' + r1(wx.tmin[k]) + '° · max ' + r1(wx.tmax[k]) + '°</span>' + '<span>' + (wx.psum && wx.psum[k] > 0.2 ? ' ' + mm1(wx.psum[k]) + ' mm de pluie' : ' Journée sèche') + '</span>' + '<span>Maintenant ' + r1(c.t) + '°, ressenti ' + r1(c.app) + '°</span></div>';
-    var tomHTML = tw ? '<div class="wxcol wxtom"><span class="wxk">Demain · ' + esc(new Intl.DateTimeFormat("fr-FR", {
-      weekday: "long"
-    }).format(new Date(now + 86400000))) + '</span>' + '<div class="wxl"><span class="wxs">' + tw[0] + '</span><b>' + esc(tw[1]) + '</b></div>' + '<span><b>' + r1(wx.tmin[k2]) + '°</b> au plus frais · <b>' + r1(wx.tmax[k2]) + '°</b> au plus chaud</span>' + '<span>' + (wx.pmax[k2] != null ? (wx.pmax[k2] >= 50 ? ' ' : ' ') + 'Pluie ' + wx.pmax[k2] + ' %' + (wx.psum[k2] > 0.2 ? ' · ' + mm1(wx.psum[k2]) + ' mm' : '') : '') + (wx.wind[k2] != null ? ' ·  ' + r1(wx.wind[k2]) + ' km/h' : '') + '</span>' + (mt != null ? '<span> Entre 8 h et 10 h : <b>' + r1(mt) + '°</b>' + (mm.p >= 40 ? ', pluie ' + mm.p + ' %, prenez un parapluie' : ', ' + (mt <= 3 ? 'couvrez-vous bien' : 'pas de pluie prévue')) + '</span>' : '') + (wx.rise[k2] ? '<span> Lever du soleil à ' + esc(wx.rise[k2].replace(":", " h ")) + '</span>' : '') + '</div>' : '<div class="wxcol wxtom"><span class="wxk">Demain</span><span>Prévisions indisponibles pour le moment.</span></div>';
-    el.innerHTML = todayHTML + tomHTML;
   }
-  /* Soirée : de 21 h à minuit. Pour tester à toute heure, ajoutez #soir à l'adresse de la page. */
-  function wxEvening() {
-    return new Date().getHours() >= 21 || location.hash === "#soir";
-  }
-  window.addEventListener("hashchange", () => renderWx());
 
   /* ---------- Cycle d'actualisation ---------- */
   var nextAt = 0,
@@ -5707,10 +5585,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           dir: di.direction || di.headsign || "",
           from: (s.from || {}).name,
           to: (s.to || {}).name,
-          stops: Math.max(0, (s.stop_date_times || []).length - 1),
-          fromSA: (((s.from || {}).stop_point || {}).stop_area || {}).id || null,
-          lineId: ((s.links || []).find(x => x.type === "line") || {}).id || null,
-          vj: ((s.links || []).find(x => x.type === "vehicle_journey") || {}).id || null
+          stops: Math.max(0, (s.stop_date_times || []).length - 1)
         });
       } else if (s.type === "street_network" || s.type === "crow_fly") {
         var m = s.mode || "walking";
@@ -6020,14 +5895,10 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
       if (!j || j.none) return '<div class="rc"><div class="rk"><span>' + ic + ' ' + label + '</span></div><span class="none">' + esc(j && j.none ? j.none : "Aucun trajet trouvé pour le moment.") + '</span></div>';
       var lm = Math.round((j.dep - Date.now()) / 60000);
       var other = key === "metro" && !hasM(j, RE_METRO) ? '<span class="tag">sans métro</span>' : key === "rer" && !hasM(j, RE_RER) ? '<span class="tag">sans RER</span>' : "";
-      return '<div class="rc' + (fastest === key ? ' win' : '') + '" data-pick="' + key + '"><div class="rk"><span>' + ic + ' ' + label + '</span>' + (fastest === key ? '<span class="fast">Le plus rapide</span>' : other) + '</div>' + '<div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b></div>' + '<div class="legs">' + legsHTML(j) + '</div>' + (key === "metro" || key === "rer" ? '<div class="follow inl" data-fslot="' + key + '" hidden></div>' : '') + (j.info ? '<div class="rt">' + j.info + '</div>' : '') + '<div class="rt">' + (j.bike ? '' : (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'Sans correspondance') + ' · ') + mins(j.walk) + ' à pied</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="' + key + '"> Emporter sur mon téléphone</button></div>';
+      return '<div class="rc' + (fastest === key ? ' win' : '') + '" data-pick="' + key + '"><div class="rk"><span>' + ic + ' ' + label + '</span>' + (fastest === key ? '<span class="fast">Le plus rapide</span>' : other) + '</div>' + '<div class="rd">' + dtxt(j.dur) + '</div>' + '<div class="rt">Départ <b>' + fmtT.format(j.dep) + '</b>' + (lm > 0 ? ' (dans ' + lm + ' min)' : '') + ' · arrivée <b>' + fmtT.format(j.arr) + '</b></div>' + '<div class="legs">' + legsHTML(j) + '</div>' + (j.info ? '<div class="rt">' + j.info + '</div>' : '') + '<div class="rt">' + (j.bike ? '' : (j.transfers ? j.transfers + ' correspondance' + (j.transfers > 1 ? 's' : '') : 'Sans correspondance') + ' · ') + mins(j.walk) + ' à pied</div>' + stepsHTML(j) + '<button class="take-btn" type="button" data-take="' + key + '"> Emporter sur mon téléphone</button></div>';
     };
     var origin = demo ? "Depuis la position de la tablette" : originSrc === "geo" ? " Depuis la position de la tablette" : "Depuis l'adresse des réglages";
     routeEl.innerHTML = routeHead(name, (demo ? '<span class="tag">Exemple · ajoutez votre clé dans les Réglages</span> ' : '') + esc(origin) + ' · départ maintenant') + '<div class="routes">' + card("metro", "Métro", "", R.metro) + card("rer", "RER", "", R.rer) + (R.bike && R.bike.arr ? card("bike", "Vélib' électrique", "", R.bike) : "") + vtcHTML(name, from, to) + '</div>';
-    stopFollow("metro");
-    stopFollow("rer");
-    followFromRoute("metro", R.metro);
-    followFromRoute("rer", R.rer);
   }
   function demoRoutes() {
     var n = Date.now(),
@@ -6313,377 +6184,6 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   }));
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "hidden" && (!routeEl.hidden || qIn.value)) closeRoute();
-  });
-
-  /* ---------- Frise de suivi : le premier transport, depuis un arrêt enregistré ----------
-     Elle s'affiche dans les cartes Métro et RER d'un itinéraire, et quand on touche « Partez dans ».
-     La position est estimée d'après les horaires en direct (pas de GPS public en Île-de-France)
-     et recalée toutes les 30 s. Plusieurs frises peuvent tourner en même temps (une par emplacement). */
-  var lastBest = null,
-    FW = {},
-    fTick = null,
-    fPoll = null;
-  var hms = x => {
-    var s = String(x || "");
-    return s.length >= 4 ? +s.slice(0, 2) * 3600 + +s.slice(2, 4) * 60 + (+s.slice(4, 6) || 0) : null;
-  };
-  var fBox = slot => slot === "best" ? $("#follow") : document.querySelector('[data-fslot="' + slot + '"]');
-  function stopFollow(slot) {
-    (slot ? [slot] : Object.keys(FW)).forEach(k => {
-      delete FW[k];
-      var e = fBox(k);
-      if (e) {
-        e.hidden = true;
-        e.innerHTML = "";
-      }
-    });
-    if (!Object.keys(FW).length) {
-      clearInterval(fTick);
-      clearInterval(fPoll);
-      fTick = fPoll = null;
-    }
-  }
-  function tripStops(vj, s) {
-    var j, st, idx;
-    return _regeneratorAsync(function (_context22) {
-      while (1) switch (_context22.n) {
-        case 0:
-          _context22.n = 1;
-          return _awaitAsyncGenerator(primGet(NAV + "/vehicle_journeys/" + encodeURIComponent(vj) + "?depth=2"));
-        case 1:
-          j = _context22.v;
-          st = (((j.vehicle_journeys || [])[0] || {}).stop_times || []).map(x => ({
-            name: (x.stop_point || {}).name || "",
-            sa: ((x.stop_point || {}).stop_area || {}).id || "",
-            sec: hms(x.departure_time || x.arrival_time)
-          })).filter(x => x.sec != null);
-          idx = st.findIndex(x => x.sa === s.id);
-          if (idx < 0) idx = st.findIndex(x => normD(x.name) === normD(s.name));
-          if (!(idx < 0)) {
-            _context22.n = 2;
-            break;
-          }
-          throw new Error("introuvable");
-        case 2:
-          return _context22.a(2, {
-            stops: st.slice(0, idx + 1),
-            idx
-          });
-      }
-    }, null, null, null, Promise);
-  }
-  function startFollow(slot, o) {
-    var me, pg, names, vj, j, bestD, gap, r, _t15;
-    return _regeneratorAsync(function (_context23) {
-      while (1) switch (_context23.p = _context23.n) {
-        case 0:
-          stopFollow(slot);
-          me = FW[slot] = Object.assign({
-            slot,
-            at: Date.now(),
-            stops: null,
-            idx: -1,
-            err: null
-          }, o);
-          renderFollow(me);
-          if (slot === "best") {
-            pg = $("#p-transit");
-            if (pg) pg.scrollTop = 0;
-          }
-          if (!fTick) fTick = setInterval(() => Object.keys(FW).forEach(k => renderFollow(FW[k])), 5000);
-          if (!fPoll && cfg.prim) fPoll = setInterval(pollFollow, 30000);
-          if (!o.demo) {
-            _context23.n = 1;
-            break;
-          }
-          names = ["Terminus", "Arrêt 2", "Arrêt 3", "Arrêt 4", "Arrêt 5", "Arrêt 6", o.s.name];
-          me.stops = names.map((n, i) => ({
-            name: n,
-            sec: i * 90
-          }));
-          me.idx = names.length - 1;
-          _context23.n = 10;
-          break;
-        case 1:
-          _context23.p = 1;
-          vj = o.vj;
-          if (vj) {
-            _context23.n = 5;
-            break;
-          }
-          if (/^C\d{5}$/.test(o.k)) {
-            _context23.n = 2;
-            break;
-          }
-          throw new Error("introuvable");
-        case 2:
-          _context23.n = 3;
-          return _awaitAsyncGenerator(primGet(NAV + "/stop_areas/" + encodeURIComponent(o.s.id) + "/lines/" + encodeURIComponent("line:IDFM:" + o.k) + "/departures?count=12&data_freshness=realtime&depth=1"));
-        case 3:
-          j = _context23.v;
-          bestD = null, gap = 1e12;
-          (j.departures || []).forEach(d => {
-            var t = ndt((d.stop_date_time || {}).departure_date_time);
-            if (!t) return;
-            var g = Math.abs(t.getTime() - o.t);
-            if (g < gap) {
-              gap = g;
-              bestD = d;
-            }
-          });
-          if (!(!bestD || gap > 5 * 60000)) {
-            _context23.n = 4;
-            break;
-          }
-          throw new Error("introuvable");
-        case 4:
-          vj = ((bestD.links || []).find(x => x.type === "vehicle_journey") || {}).id;
-          if (vj) {
-            _context23.n = 5;
-            break;
-          }
-          throw new Error("introuvable");
-        case 5:
-          _context23.n = 6;
-          return _awaitAsyncGenerator(tripStops(vj, o.s));
-        case 6:
-          r = _context23.v;
-          if (!(FW[slot] !== me)) {
-            _context23.n = 7;
-            break;
-          }
-          return _context23.a(2);
-        case 7:
-          me.stops = r.stops;
-          me.idx = r.idx;
-          _context23.n = 10;
-          break;
-        case 8:
-          _context23.p = 8;
-          _t15 = _context23.v;
-          if (!(FW[slot] !== me)) {
-            _context23.n = 9;
-            break;
-          }
-          return _context23.a(2);
-        case 9:
-          me.err = _t15;
-        case 10:
-          renderFollow(me);
-        case 11:
-          return _context23.a(2);
-      }
-    }, null, null, [[1, 8]], Promise);
-  }
-  /* Recale l'heure de passage à chaque arrêt suivi (un seul appel par arrêt) */
-  function pollFollow() {
-    var by;
-    return _regeneratorAsync(function (_context25) {
-      while (1) switch (_context25.n) {
-        case 0:
-          by = {};
-          Object.keys(FW).forEach(k => {
-            var f = FW[k];
-            if (!f.demo && f.s.mon) (by[f.s.mon] = by[f.s.mon] || []).push(f);
-          });
-          _context25.n = 1;
-          return _awaitAsyncGenerator(Promise.all(Object.keys(by).map(mon => {
-            var vs, _t16;
-            return _regeneratorAsync(function (_context24) {
-              while (1) switch (_context24.p = _context24.n) {
-                case 0:
-                  _context24.p = 0;
-                  _context24.n = 1;
-                  return _awaitAsyncGenerator(stopVisits(mon));
-                case 1:
-                  vs = _context24.v;
-                  by[mon].forEach(f => {
-                    var bestV = null,
-                      gap = 1e12;
-                    vs.filter(v => lineKey(v.lineRef) === f.k).forEach(v => {
-                      var g = Math.abs(v.t - f.t);
-                      if (g < gap) {
-                        gap = g;
-                        bestV = v;
-                      }
-                    });
-                    if (bestV && gap < 6 * 60000) {
-                      f.t = bestV.t;
-                      f.atStop = bestV.atStop;
-                    }
-                    if (FW[f.slot] === f) renderFollow(f);
-                  });
-                  _context24.n = 3;
-                  break;
-                case 2:
-                  _context24.p = 2;
-                  _t16 = _context24.v;
-                case 3:
-                  return _context24.a(2);
-              }
-            }, null, null, [[0, 2]], Promise);
-          })));
-        case 1:
-          return _context25.a(2);
-      }
-    }, null, null, null, Promise);
-  }
-  /* Premier transport d'un itinéraire : suivi seulement s'il part d'un de vos arrêts enregistrés */
-  function followFromRoute(slot, j) {
-    if (!j || !j.steps) return;
-    var p = j.steps.find(x => x.k === "pt");
-    if (!p || !p.t) return;
-    var s = p.fromSA ? myStops.find(x => x.id === p.fromSA) : null;
-    if (!s && cfg.prim) return;
-    var lk = p.lineId ? lineKey(p.lineId) : "",
-      saved = s && lineOf(s, lk);
-    var nh = c => String(c || "").replace("#", "");
-    var l = {
-      code: p.code || saved && saved.code || "?",
-      color: nh(p.color) || saved && saved.color || "",
-      tcolor: nh(p.tcolor) || saved && saved.tcolor || "",
-      mode: saved && saved.mode || (/m[ée]tro/.test(p.mode) ? "metro" : /rer|rapid/.test(p.mode) ? "rer" : /train|transilien/.test(p.mode) ? "train" : /tram/.test(p.mode) ? "tram" : "bus")
-    };
-    startFollow(slot, {
-      s: s || {
-        id: "demo",
-        name: p.from || "Votre arrêt",
-        mon: ""
-      },
-      k: lk,
-      l,
-      dest: p.dir,
-      t: p.t.getTime(),
-      vj: p.vj,
-      demo: !cfg.prim
-    });
-  }
-  function followModel(f) {
-    var now = Date.now(),
-      st = f.stops,
-      idx = f.idx;
-    var T = i => f.t + (st[i].sec - st[idx].sec) * 1000;
-    if (now >= f.t + 45000) return {
-      passed: true
-    };
-    if (now < T(0)) return {
-      seg: -1,
-      frac: 0,
-      left: idx
-    };
-    if (T(idx) <= now) return {
-      seg: idx,
-      frac: 0,
-      left: 0,
-      here: true
-    };
-    var i = 0;
-    for (var x = 0; x < idx; x++) if (T(x) <= now) i = x;
-    var a = T(i),
-      b = T(i + 1),
-      frac = b > a ? Math.min(1, Math.max(0, (now - a) / (b - a))) : 0;
-    return {
-      seg: i,
-      frac,
-      left: idx - i - 1
-    };
-  }
-  /* Dessins du véhicule, vu de profil, l'avant tourné vers votre arrêt (à droite) */
-  function vehSVG(mode) {
-    if (mode === "bus") return '<svg viewBox="0 0 52 28" width="56" height="30" aria-hidden="true"><rect class="veh-body" x="1" y="3" width="49" height="19" rx="5"/>' + '<rect class="veh-win" x="5" y="7" width="7" height="7" rx="1.5"/><rect class="veh-win" x="14" y="7" width="7" height="7" rx="1.5"/><rect class="veh-win" x="23" y="7" width="7" height="7" rx="1.5"/>' + '<rect class="veh-win" x="40" y="6" width="8" height="10" rx="2"/><rect class="veh-door" x="32" y="7" width="5" height="13" rx="1"/>' + '<circle class="veh-wh" cx="12" cy="23" r="4"/><circle class="veh-wh" cx="40" cy="23" r="4"/></svg>';
-    return '<svg viewBox="0 0 78 28" width="84" height="30" aria-hidden="true"><path class="veh-body" d="M3 4h58c7 0 12 5 14 12v4c0 1.7-1.3 3-3 3H3c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>' + '<rect class="veh-win" x="6" y="8" width="8" height="6" rx="1.5"/><rect class="veh-win" x="17" y="8" width="8" height="6" rx="1.5"/><rect class="veh-win" x="40" y="8" width="8" height="6" rx="1.5"/><rect class="veh-win" x="51" y="8" width="8" height="6" rx="1.5"/>' + '<path class="veh-win" d="M63 8h3c3 0 5 2.5 6 6h-9z"/><rect class="veh-door" x="28" y="7" width="9" height="14" rx="1"/>' + '<circle class="veh-wh" cx="10" cy="24" r="3"/><circle class="veh-wh" cx="19" cy="24" r="3"/><circle class="veh-wh" cx="56" cy="24" r="3"/><circle class="veh-wh" cx="65" cy="24" r="3"/></svg>';
-  }
-  function renderFollow(f) {
-    if (!f || FW[f.slot] !== f) return;
-    var box = fBox(f.slot);
-    if (!box || Date.now() - f.at > 40 * 60000) {
-      stopFollow(f.slot);
-      return;
-    }
-    var l = f.l || {
-        code: "?"
-      },
-      mode = l.mode || "bus",
-      veh = mode === "bus" ? "bus" : "train",
-      walk = f.s.id === "demo" ? 5 : walkOf(f.s);
-    var mn = minsTo(f.t),
-      leave = mn - walk;
-    var what = mode === "bus" ? "Le bus" : mode === "tram" ? "Le tram" : mode === "metro" ? "Le métro" : "Le train";
-    var m = f.stops ? followModel(f) : null;
-    var big,
-      go = "",
-      sub = "",
-      frise = "";
-    if (m && m.passed || !m && Date.now() > f.t + 45000) {
-      big = what + " est passé à " + esc(f.s.name) + ".";
-      if (!f.endAt) f.endAt = Date.now();
-      if (Date.now() - f.endAt > 90000) {
-        stopFollow(f.slot);
-        return;
-      }
-    } else {
-      if (m && m.here || f.atStop) big = what + " est à " + esc(f.s.name) + " !";else if (m && m.seg === -1) big = "Encore au terminus · <b>" + m.left + "</b> arrêts avant le vôtre";else if (m) big = m.left === 0 ? "Prochain arrêt : <b>le vôtre</b>" : "Plus que <b>" + m.left + "</b> arrêt" + (m.left > 1 ? "s" : "") + " avant le vôtre";else big = "Passage à " + esc(f.s.name) + " dans <b>" + Math.max(0, mn) + "</b> min";
-      go = leave > 1 ? '<span class="fgo">Partez dans ' + leave + ' min</span>' : leave >= 0 ? '<span class="fgo now">Partez maintenant</span>' : mn >= 0 ? '<span class="fgo now">Pressez le pas</span>' : "";
-      sub = 'Passage à ' + esc(f.s.name) + ' à ' + fmtT.format(new Date(f.t)) + (mn > 0 ? ' (dans ' + mn + ' min)' : '') + (walk ? ' · ' + walk + ' min à pied' : '') + (f.err ? ' · arrêts de la ligne indisponibles' : f.stops ? ' · position estimée' : ' · chargement de la ligne…') + (f.demo ? ' · <span class="tag">Exemple</span>' : '');
-      if (m) {
-        var st = f.stops,
-          idx = f.idx,
-          seg = Math.max(0, m.seg),
-          start = Math.max(0, Math.min(seg, idx - 6)),
-          n = idx - start;
-        var X = i => n ? (i - start) / n * 100 : 100,
-          busX = m.seg === -1 ? 0 : Math.min(100, X(seg) + (n ? m.frac / n * 100 : 0));
-        var nearI = m.seg === -1 ? start : seg + 1;
-        var h = '<div class="ln"></div><div class="dn" style="width:' + busX + '%"></div>' + (start > 0 ? '<span class="more">…</span>' : '');
-        for (var i = start; i <= idx; i++) {
-          var past = m.seg !== -1 && (i < seg || i === seg && m.frac > 0),
-            mine = i === idx,
-            near = i === nearI && i < idx - 1 && i !== start,
-            first = i === start && !mine && !(nearI === start + 1 && nearI < idx - 1);
-          h += '<span class="dot' + (mine ? ' me' : past ? ' past' : '') + '" style="left:' + X(i) + '%" title="' + esc(st[i].name) + '"></span>';
-          if (first || mine || near || i !== start) h += '<span class="lbl' + (first ? ' first' : '') + (mine ? ' last' : '') + (near ? ' near' : '') + (i === start && !first ? ' gone' : '') + '" style="left:' + X(i) + '%">' + esc(mine ? "Vous · " + st[i].name : st[i].name) + '</span>';
-        }
-        h += '<span class="bus" style="left:' + busX + '%">' + vehSVG(veh) + '</span>';
-        var lc = hexc(l.color) || "var(--ai)",
-          lt = hexc(l.tcolor) || "#FFFFFF";
-        frise = '<div class="frise veh-' + veh + '" style="--lc:' + lc + ';--lt:' + lt + '" role="img" aria-label="' + esc(m.left + " arrêts avant " + f.s.name) + '"><div class="ft">' + h + '</div></div>';
-      }
-    }
-    var head = f.slot === "best" ? '<div class="fh">' + lbadge(l) + ' <b>' + MODE_IC[mode] + ' ' + esc(lineName(l)) + '</b><span class="fdir">vers ' + esc(f.dest || "") + '</span><button class="fx" type="button" data-fx="' + f.slot + '" aria-label="Arrêter le suivi">×</button></div>' : '<div class="fh">' + lbadge(l) + ' <span class="fdir">depuis ' + esc(f.s.name) + ' · vers ' + esc(f.dest || "") + '</span></div>';
-    box.hidden = false;
-    box.innerHTML = head + '<div class="fm"><div class="fbig">' + big + '</div>' + go + '</div>' + (sub ? '<div class="fsub">' + sub + '</div>' : '') + frise;
-  }
-  document.addEventListener("click", e => {
-    var x = e.target.closest("[data-fx]");
-    if (x) {
-      e.stopPropagation();
-      stopFollow(x.getAttribute("data-fx"));
-    }
-  });
-  function followBest() {
-    var b = lastBest;
-    if (!b) return;
-    startFollow("best", {
-      s: b.s,
-      k: lineKey(b.v.lineRef),
-      l: b.l,
-      dest: b.v.dest,
-      t: b.v.t,
-      demo: !cfg.prim
-    });
-  }
-  $("#best").addEventListener("click", e => {
-    if (!e.target.closest("[data-fx]")) followBest();
-  });
-  $("#best").addEventListener("keydown", e => {
-    if (e.key === "Enter" || e.key === " ") {
-      e.preventDefault();
-      followBest();
-    }
-  });
-  /* L'écran s'éteint : l'invité est parti, on arrête tous les suivis */
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") stopFollow();
   });
 
   /* ---------- Plantes · guide d'entretien, exposition sud-ouest ---------- */
@@ -7167,25 +6667,25 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var plWiki = store.get("plWiki", {}),
     plWikiBusy = {};
   function plWikiLoad(id) {
-    var j, t, _t17;
-    return _regeneratorAsync(function (_context26) {
-      while (1) switch (_context26.p = _context26.n) {
+    var j, t, _t15;
+    return _regeneratorAsync(function (_context22) {
+      while (1) switch (_context22.p = _context22.n) {
         case 0:
           if (!(plWikiBusy[id] || !WIKI[id])) {
-            _context26.n = 1;
+            _context22.n = 1;
             break;
           }
-          return _context26.a(2);
+          return _context22.a(2);
         case 1:
           plWikiBusy[id] = 1;
-          _context26.p = 2;
-          _context26.n = 3;
+          _context22.p = 2;
+          _context22.n = 3;
           return _awaitAsyncGenerator(getJSON("https://en.wikipedia.org/api/rest_v1/page/summary/" + WIKI[id], {}, true));
         case 3:
-          j = _context26.v;
+          j = _context22.v;
           t = j.thumbnail || j.originalimage;
           if (!(!t || !t.source)) {
-            _context26.n = 4;
+            _context22.n = 4;
             break;
           }
           throw new Error("sans image");
@@ -7196,11 +6696,11 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             page: "https://en.wikipedia.org/wiki/" + WIKI[id],
             at: Date.now()
           };
-          _context26.n = 6;
+          _context22.n = 6;
           break;
         case 5:
-          _context26.p = 5;
-          _t17 = _context26.v;
+          _context22.p = 5;
+          _t15 = _context22.v;
           plWiki[id] = {
             src: "",
             at: Date.now()
@@ -7210,7 +6710,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           store.set("plWiki", plWiki);
           renderPlants();
         case 7:
-          return _context26.a(2);
+          return _context22.a(2);
       }
     }, null, null, [[2, 5]], Promise);
   }
@@ -7333,36 +6833,36 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     return !!(a && a.closest && a.closest("#p-plants") && a.tagName === "SELECT");
   };
   function loadPlants() {
-    var r, all, map, _t18;
-    return _regeneratorAsync(function (_context27) {
-      while (1) switch (_context27.p = _context27.n) {
+    var r, all, map, _t16;
+    return _regeneratorAsync(function (_context23) {
+      while (1) switch (_context23.p = _context23.n) {
         case 0:
-          _context27.n = 1;
+          _context23.n = 1;
           return _awaitAsyncGenerator(loadWeather());
         case 1:
           if (!haReady()) {
-            _context27.n = 8;
+            _context23.n = 8;
             break;
           }
-          _context27.p = 2;
-          _context27.n = 3;
+          _context23.p = 2;
+          _context23.n = 3;
           return _awaitAsyncGenerator(fetch(haBase() + "/api/states", {
             headers: {
               Authorization: "Bearer " + cfg.hatok
             }
           }));
         case 3:
-          r = _context27.v;
+          r = _context23.v;
           if (r.ok) {
-            _context27.n = 4;
+            _context23.n = 4;
             break;
           }
           throw new Error("HTTP " + r.status);
         case 4:
-          _context27.n = 5;
+          _context23.n = 5;
           return _awaitAsyncGenerator(r.json());
         case 5:
-          all = _context27.v;
+          all = _context23.v;
           map = {};
           all.forEach(e => {
             map[e.entity_id] = {
@@ -7376,14 +6876,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             name: (e.attributes || {}).friendly_name || e.entity_id
           }));
           plErr = null;
-          _context27.n = 7;
+          _context23.n = 7;
           break;
         case 6:
-          _context27.p = 6;
-          _t18 = _context27.v;
-          plErr = _t18;
+          _context23.p = 6;
+          _t16 = _context23.v;
+          plErr = _t16;
         case 7:
-          _context27.n = 9;
+          _context23.n = 9;
           break;
         case 8:
           plSensors = {};
@@ -7392,7 +6892,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
         case 9:
           if (plBusy()) plBadge();else renderPlants();
         case 10:
-          return _context27.a(2);
+          return _context23.a(2);
       }
     }, null, null, [[2, 6]], Promise);
   }
@@ -7519,21 +7019,21 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   $("#plRows").addEventListener("input", plYamlRefresh);
   $("#plNotify").addEventListener("input", plYamlRefresh);
   $("#plCopy").addEventListener("click", () => {
-    var t, _t19;
-    return _regeneratorAsync(function (_context28) {
-      while (1) switch (_context28.p = _context28.n) {
+    var t, _t17;
+    return _regeneratorAsync(function (_context24) {
+      while (1) switch (_context24.p = _context24.n) {
         case 0:
           t = $("#plYaml");
-          _context28.p = 1;
-          _context28.n = 2;
+          _context24.p = 1;
+          _context24.n = 2;
           return _awaitAsyncGenerator(navigator.clipboard.writeText(t.value));
         case 2:
           toast("YAML copié");
-          _context28.n = 4;
+          _context24.n = 4;
           break;
         case 3:
-          _context28.p = 3;
-          _t19 = _context28.v;
+          _context24.p = 3;
+          _t17 = _context24.v;
           t.focus();
           t.select();
           try {
@@ -7543,7 +7043,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             toast("Sélectionnez le texte et copiez-le");
           }
         case 4:
-          return _context28.a(2);
+          return _context24.a(2);
       }
     }, null, null, [[1, 3]], Promise);
   });
@@ -7692,34 +7192,34 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     });
   });
   function useAddr() {
-    var q, k, j, p, c, _t20;
-    return _regeneratorAsync(function (_context29) {
-      while (1) switch (_context29.p = _context29.n) {
+    var q, k, j, p, c, _t18;
+    return _regeneratorAsync(function (_context25) {
+      while (1) switch (_context25.p = _context25.n) {
         case 0:
           q = $("#c-home").value.trim();
           if (q) {
-            _context29.n = 1;
+            _context25.n = 1;
             break;
           }
           toast("Saisissez une adresse");
-          return _context29.a(2);
+          return _context25.a(2);
         case 1:
           k = keyNow();
           if (k) {
-            _context29.n = 2;
+            _context25.n = 2;
             break;
           }
           toast("Ajoutez d'abord votre clé PRIM");
-          return _context29.a(2);
+          return _context25.a(2);
         case 2:
-          _context29.p = 2;
-          _context29.n = 3;
+          _context25.p = 2;
+          _context25.n = 3;
           return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=address&count=1", k));
         case 3:
-          j = _context29.v;
+          j = _context25.v;
           p = (j.places || [])[0], c = p && (p.address || {}).coord;
           if (c) {
-            _context29.n = 4;
+            _context25.n = 4;
             break;
           }
           throw new Error("introuvable");
@@ -7732,14 +7232,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             at: Date.now(),
             src: "addr"
           }, " Position enregistrée à partir de l'adresse");
-          _context29.n = 6;
+          _context25.n = 6;
           break;
         case 5:
-          _context29.p = 5;
-          _t20 = _context29.v;
-          toast("Adresse introuvable · " + errText(_t20));
+          _context25.p = 5;
+          _t18 = _context25.v;
+          toast("Adresse introuvable · " + errText(_t18));
         case 6:
-          return _context29.a(2);
+          return _context25.a(2);
       }
     }, null, null, [[2, 5]], Promise);
   }
@@ -7749,32 +7249,32 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Arrêts */
   var stopCands = [];
   function searchStops() {
-    var q, ul, k, j, _t21;
-    return _regeneratorAsync(function (_context30) {
-      while (1) switch (_context30.p = _context30.n) {
+    var q, ul, k, j, _t19;
+    return _regeneratorAsync(function (_context26) {
+      while (1) switch (_context26.p = _context26.n) {
         case 0:
           q = $("#stopQ").value.trim(), ul = $("#stopRes");
           if (!(q.length < 2)) {
-            _context30.n = 1;
+            _context26.n = 1;
             break;
           }
-          return _context30.a(2);
+          return _context26.a(2);
         case 1:
           k = keyNow();
           if (k) {
-            _context30.n = 2;
+            _context26.n = 2;
             break;
           }
           toast("Ajoutez d'abord votre clé PRIM");
-          return _context30.a(2);
+          return _context26.a(2);
         case 2:
           ul.hidden = false;
           ul.innerHTML = '<li class="ty">Recherche…</li>';
-          _context30.p = 3;
-          _context30.n = 4;
+          _context26.p = 3;
+          _context26.n = 4;
           return _awaitAsyncGenerator(primGet(NAV + "/places?q=" + encodeURIComponent(q) + "&type[]=stop_area&count=10", k));
         case 4:
-          j = _context30.v;
+          j = _context26.v;
           stopCands = (j.places || []).filter(p => p.embedded_type === "stop_area").map(p => {
             var sa = p.stop_area || {};
             return {
@@ -7788,14 +7288,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             };
           });
           ul.innerHTML = stopCands.length ? stopCands.map((c, i) => '<li data-i="' + i + '"><span> ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + '</span></li>').join("") : '<li class="ty">Aucun arrêt trouvé.</li>';
-          _context30.n = 6;
+          _context26.n = 6;
           break;
         case 5:
-          _context30.p = 5;
-          _t21 = _context30.v;
-          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t21)) + '</li>';
+          _context26.p = 5;
+          _t19 = _context26.v;
+          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t19)) + '</li>';
         case 6:
-          return _context30.a(2);
+          return _context26.a(2);
       }
     }, null, null, [[3, 5]], Promise);
   }
@@ -7803,24 +7303,24 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   noEnter("#stopQ", searchStops);
   var MODE_ORDER = ["rer", "train", "metro", "tram", "bus"];
   $("#stopRes").addEventListener("click", e => {
-    var li, c, k, s, j, _t22, _t23, _t24, _t25;
-    return _regeneratorAsync(function (_context31) {
-      while (1) switch (_context31.p = _context31.n) {
+    var li, c, k, s, j, _t20, _t21, _t22, _t23;
+    return _regeneratorAsync(function (_context27) {
+      while (1) switch (_context27.p = _context27.n) {
         case 0:
           li = e.target.closest("li[data-i]");
           if (li) {
-            _context31.n = 1;
+            _context27.n = 1;
             break;
           }
-          return _context31.a(2);
+          return _context27.a(2);
         case 1:
           c = stopCands[+li.dataset.i];
           if (!myStops.some(s => s.id === c.id)) {
-            _context31.n = 2;
+            _context27.n = 2;
             break;
           }
           toast("Cet arrêt est déjà dans la liste");
-          return _context31.a(2);
+          return _context27.a(2);
         case 2:
           k = keyNow();
           li.textContent = "Ajout de « " + c.name + " »…";
@@ -7835,11 +7335,11 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             hideD: [],
             dests: []
           };
-          _context31.p = 3;
-          _context31.n = 4;
+          _context27.p = 3;
+          _context27.n = 4;
           return _awaitAsyncGenerator(primGet(NAV + "/stop_areas/" + encodeURIComponent(c.id) + "/lines?count=60&depth=1", k));
         case 4:
-          j = _context31.v;
+          j = _context27.v;
           s.lines = (j.lines || []).map(l => ({
             k: lineKey(l.id),
             code: String(l.code || l.name || "?"),
@@ -7849,24 +7349,24 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           })).sort((a, b) => MODE_ORDER.indexOf(a.mode) - MODE_ORDER.indexOf(b.mode) || a.code.localeCompare(b.code, "fr", {
             numeric: true
           }));
-          _context31.n = 6;
+          _context27.n = 6;
           break;
         case 5:
-          _context31.p = 5;
-          _t22 = _context31.v;
+          _context27.p = 5;
+          _t20 = _context27.v;
         case 6:
-          _context31.p = 6;
-          _t23 = learnDests;
-          _t24 = s;
-          _context31.n = 7;
+          _context27.p = 6;
+          _t21 = learnDests;
+          _t22 = s;
+          _context27.n = 7;
           return _awaitAsyncGenerator(stopVisits(s.mon, k));
         case 7:
-          _t23(_t24, _context31.v);
-          _context31.n = 9;
+          _t21(_t22, _context27.v);
+          _context27.n = 9;
           break;
         case 8:
-          _context31.p = 8;
-          _t25 = _context31.v;
+          _context27.p = 8;
+          _t23 = _context27.v;
         case 9:
           myStops.push(s);
           saveStops();
@@ -7875,7 +7375,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           renderStopList();
           toast("« " + s.name + " » ajouté");
         case 10:
-          return _context31.a(2);
+          return _context27.a(2);
       }
     }, null, null, [[6, 8], [3, 5]], Promise);
   });
@@ -7888,79 +7388,79 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     }).join("") : '<p class="help">Aucun arrêt pour l\'instant.</p>';
   }
   $("#stopList").addEventListener("click", e => {
-    var b, card, i, s, a, tog, _t26, _t27, _t28;
-    return _regeneratorAsync(function (_context32) {
-      while (1) switch (_context32.p = _context32.n) {
+    var b, card, i, s, a, tog, _t24, _t25, _t26;
+    return _regeneratorAsync(function (_context28) {
+      while (1) switch (_context28.p = _context28.n) {
         case 0:
           b = e.target.closest("button[data-a]");
           if (b) {
-            _context32.n = 1;
+            _context28.n = 1;
             break;
           }
-          return _context32.a(2);
+          return _context28.a(2);
         case 1:
           card = b.closest(".mi"), i = +card.dataset.i, s = myStops[i];
           if (s) {
-            _context32.n = 2;
+            _context28.n = 2;
             break;
           }
-          return _context32.a(2);
+          return _context28.a(2);
         case 2:
           a = b.dataset.a, tog = (arr, v) => {
             var x = arr.indexOf(v);
             if (x < 0) arr.push(v);else arr.splice(x, 1);
           };
           if (!(a === "rm")) {
-            _context32.n = 3;
+            _context28.n = 3;
             break;
           }
           myStops.splice(i, 1);
           delete state.transit[s.id];
           delete state.err[s.id];
-          _context32.n = 9;
+          _context28.n = 9;
           break;
         case 3:
           if (!(a === "line")) {
-            _context32.n = 4;
+            _context28.n = 4;
             break;
           }
           s.hideL = s.hideL || [];
           tog(s.hideL, b.dataset.k);
-          _context32.n = 9;
+          _context28.n = 9;
           break;
         case 4:
           if (!(a === "dir")) {
-            _context32.n = 5;
+            _context28.n = 5;
             break;
           }
           s.hideD = s.hideD || [];
           tog(s.hideD, normD(b.dataset.d));
-          _context32.n = 9;
+          _context28.n = 9;
           break;
         case 5:
           if (!(a === "dirs")) {
-            _context32.n = 9;
+            _context28.n = 9;
             break;
           }
-          _context32.p = 6;
-          _t26 = learnDests;
-          _t27 = s;
-          _context32.n = 7;
+          _context28.p = 6;
+          _t24 = learnDests;
+          _t25 = s;
+          _context28.n = 7;
           return _awaitAsyncGenerator(stopVisits(s.mon, keyNow()));
         case 7:
-          _t26(_t27, _context32.v);
+          _t24(_t25, _context28.v);
           toast("Directions mises à jour");
-          _context32.n = 9;
+          _context28.n = 9;
           break;
         case 8:
-          _context32.p = 8;
-          _t28 = _context32.v;
-          toast("Impossible pour le moment · " + errText(_t28));
+          _context28.p = 8;
+          _t26 = _context28.v;
+          toast("Impossible pour le moment · " + errText(_t26));
         case 9:
           saveStops();
           renderStopList();
         case 10:
-          return _context32.a(2);
+          return _context28.a(2);
       }
     }, null, null, [[6, 8]], Promise);
   });
@@ -7977,46 +7477,46 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Stations Vélib' */
   var velCands = [];
   function searchVel(near) {
-    var ul, where, order, g, P, q, j, _t29;
-    return _regeneratorAsync(function (_context33) {
-      while (1) switch (_context33.p = _context33.n) {
+    var ul, where, order, g, P, q, j, _t27;
+    return _regeneratorAsync(function (_context29) {
+      while (1) switch (_context29.p = _context29.n) {
         case 0:
           ul = $("#velRes");
           order = "";
           if (!near) {
-            _context33.n = 2;
+            _context29.n = 2;
             break;
           }
           g = store.get("geo", null);
           if (g) {
-            _context33.n = 1;
+            _context29.n = 1;
             break;
           }
           toast("Réglez d'abord la position de la tablette");
-          return _context33.a(2);
+          return _context29.a(2);
         case 1:
           P = "geom'POINT(" + g.lon + " " + g.lat + ")'";
           where = "within_distance(coordonnees_geo, " + P + ", 1500m)";
           order = "&order_by=" + encodeURIComponent("distance(coordonnees_geo, " + P + ")");
-          _context33.n = 4;
+          _context29.n = 4;
           break;
         case 2:
           q = $("#velQ").value.trim().replace(/["\\]/g, "");
           if (!(q.length < 2)) {
-            _context33.n = 3;
+            _context29.n = 3;
             break;
           }
-          return _context33.a(2);
+          return _context29.a(2);
         case 3:
           where = 'search(name,"' + q + '")';
         case 4:
           ul.hidden = false;
           ul.innerHTML = '<li class="ty">Recherche…</li>';
-          _context33.p = 5;
-          _context33.n = 6;
+          _context29.p = 5;
+          _context29.n = 6;
           return _awaitAsyncGenerator(getJSON(PARIS_OD + "?limit=10&where=" + encodeURIComponent(where) + order, {}, true));
         case 6:
-          j = _context33.v;
+          j = _context29.v;
           velCands = (j.results || []).map(r => {
             var g = r.coordonnees_geo || {};
             return {
@@ -8033,14 +7533,14 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             var w = autoWalk(c.coord, 0);
             return '<li data-i="' + i + '"><span> ' + esc(c.name) + '</span><span class="ty">' + esc(c.town) + (w != null ? ' · ' + w + ' min à pied' : '') + '</span></li>';
           }).join("") : '<li class="ty">Aucune station trouvée.</li>';
-          _context33.n = 8;
+          _context29.n = 8;
           break;
         case 7:
-          _context33.p = 7;
-          _t29 = _context33.v;
-          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t29)) + '</li>';
+          _context29.p = 7;
+          _t27 = _context29.v;
+          ul.innerHTML = '<li class="ty">Recherche impossible · ' + esc(errText(_t27)) + '</li>';
         case 8:
-          return _context33.a(2);
+          return _context29.a(2);
       }
     }, null, null, [[5, 7]], Promise);
   }
@@ -8137,33 +7637,33 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   /* Dans Fully Kiosk, c'est Fully qui gère l'allumage (détection de mouvement) : Genkan ne force pas l'écran. */
   var IN_FULLY = typeof window.fully !== "undefined";
   function wake() {
-    var _t30;
-    return _regeneratorAsync(function (_context34) {
-      while (1) switch (_context34.p = _context34.n) {
+    var _t28;
+    return _regeneratorAsync(function (_context30) {
+      while (1) switch (_context30.p = _context30.n) {
         case 0:
           if (!IN_FULLY) {
-            _context34.n = 1;
+            _context30.n = 1;
             break;
           }
-          return _context34.a(2);
+          return _context30.a(2);
         case 1:
-          _context34.p = 1;
+          _context30.p = 1;
           if (!("wakeLock" in navigator && document.visibilityState === "visible")) {
-            _context34.n = 3;
+            _context30.n = 3;
             break;
           }
-          _context34.n = 2;
+          _context30.n = 2;
           return _awaitAsyncGenerator(navigator.wakeLock.request("screen"));
         case 2:
-          lock = _context34.v;
+          lock = _context30.v;
         case 3:
-          _context34.n = 5;
+          _context30.n = 5;
           break;
         case 4:
-          _context34.p = 4;
-          _t30 = _context34.v;
+          _context30.p = 4;
+          _t28 = _context30.v;
         case 5:
-          return _context34.a(2);
+          return _context30.a(2);
       }
     }, null, null, [[1, 4]], Promise);
   }
@@ -8201,8 +7701,8 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   setInterval(clockWarn, 60000);
   function runDiag() {
     var ul, k, tests, relay;
-    return _regeneratorAsync(function (_context36) {
-      while (1) switch (_context36.n) {
+    return _regeneratorAsync(function (_context32) {
+      while (1) switch (_context32.n) {
         case 0:
           ul = $("#diagList"), k = keyNow();
           tests = [["Météo (Open-Meteo)", () => getJSON("https://api.open-meteo.com/v1/forecast?latitude=48.86&longitude=2.35&current=temperature_2m", {}, true)], ["Vélib' (Paris Open Data)", () => getJSON(PARIS_OD + "?limit=1", {}, true)], ["Transports (PRIM)", () => k ? primGet(NAV + "/places?q=Chatelet&count=1", k) : Promise.reject(new Error("nokey"))]];
@@ -8222,32 +7722,32 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           if (relay) relay.textContent = String(cfg.proxy || "").trim() ? "Relais enregistré : " + cfg.proxy : "Aucun relais enregistré (champ « Relais CORS » vide).";
           ul.innerHTML = tests.map(t => '<li><span>' + esc(t[0]) + '</span><span>…</span></li>').join("");
           clockWarn();
-          _context36.n = 1;
+          _context32.n = 1;
           return _awaitAsyncGenerator(Promise.all(tests.map((t, i) => {
-            var res, _t31;
-            return _regeneratorAsync(function (_context35) {
-              while (1) switch (_context35.p = _context35.n) {
+            var res, _t29;
+            return _regeneratorAsync(function (_context31) {
+              while (1) switch (_context31.p = _context31.n) {
                 case 0:
-                  _context35.p = 0;
-                  _context35.n = 1;
+                  _context31.p = 0;
+                  _context31.n = 1;
                   return _awaitAsyncGenerator(t[1]());
                 case 1:
                   res = '<span class="ok">✓ OK</span>';
-                  _context35.n = 3;
+                  _context31.n = 3;
                   break;
                 case 2:
-                  _context35.p = 2;
-                  _t31 = _context35.v;
-                  res = '<span class="ko">✗ ' + esc(errText(_t31)) + '</span>';
+                  _context31.p = 2;
+                  _t29 = _context31.v;
+                  res = '<span class="ko">✗ ' + esc(errText(_t29)) + '</span>';
                 case 3:
                   ul.children[i].lastElementChild.outerHTML = res;
                 case 4:
-                  return _context35.a(2);
+                  return _context31.a(2);
               }
             }, null, null, [[0, 2]], Promise);
           })));
         case 1:
-          return _context36.a(2);
+          return _context32.a(2);
       }
     }, null, null, null, Promise);
   }
