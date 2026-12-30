@@ -85,3 +85,38 @@ rep(".plalert[hidden]{display:none}", """.plalert[hidden]{display:none}
 .plr.due .pls.due{background:var(--beni);color:#fff}
 .plr.due .tag{background:rgba(255,255,255,.15);color:var(--paper)}
 .plr.due .ck label{background:var(--paper);color:var(--ink);border-color:var(--paper)}""")
+
+# Fenêtres (réglages, QR codes) affichées en pleine page : sur Firefox 52 elles ne restaient pas au-dessus
+# de l'écran et le bouton Enregistrer devenait inaccessible. Pendant qu'une fenêtre est ouverte, on masque
+# l'application et la page défile normalement.
+rep('''<form class="set" id="setForm" method="dialog">
+    <h2>Réglages</h2>''', '''<form class="set" id="setForm" method="dialog">
+    <div class="sethead"><h2>Réglages</h2><button type="button" class="btn" data-proxy="cancel">Annuler</button><button type="button" class="btn pri" data-proxy="save">Enregistrer</button></div>''')
+rep("/* ---------- Démarrage ---------- */", """/* ---------- Fenêtres en pleine page ---------- */
+(function(){
+  const ds=[].slice.call(document.querySelectorAll("dialog"));
+  let y=0;
+  const sync=()=>{
+    const open=ds.some(d=>d.hasAttribute("open")), r=document.documentElement, was=r.classList.contains("dlgmode");
+    if(open&&!was){ y=window.pageYOffset||0; r.classList.add("dlgmode"); window.scrollTo(0,0); }
+    if(!open&&was){ r.classList.remove("dlgmode"); window.scrollTo(0,0); setTimeout(()=>{ if(page===0) fitTransit(); },50); }
+  };
+  try{ const mo=new MutationObserver(sync); ds.forEach(d=>mo.observe(d,{attributes:true,attributeFilter:["open"]})); }catch(e){ setInterval(sync,500); }
+  sync();
+})();
+$("#setForm").addEventListener("click",e=>{
+  const b=e.target.closest("[data-proxy]"); if(!b) return;
+  if(b.dataset.proxy==="save") $("#saveSet").click();
+  else { const c=$('#setForm .actions button[value="cancel"]'); if(c) c.click(); else { try{ dlg.close(); }catch(_){ dlg.removeAttribute("open"); } } }
+});
+
+/* ---------- Démarrage ---------- */""")
+rep(".best .where b{font-weight:600}", """.best .where b{font-weight:600}
+html.dlgmode,html.dlgmode body{overflow:auto!important;height:auto!important}
+html.dlgmode .app,html.dlgmode .toast,html.dlgmode dialog+.backdrop,html.dlgmode ._dialog_overlay{display:none!important}
+html.dlgmode dialog[open]{position:static!important;display:block!important;top:auto!important;left:auto;right:auto;transform:none!important;width:auto!important;max-width:820px!important;max-height:none!important;height:auto!important;margin:0 auto!important;border-radius:0!important;overflow:visible!important}
+html.dlgmode body{background:var(--card)}
+.sethead{display:flex;align-items:center}
+.sethead h2{flex:1}
+.sethead .btn{margin-left:10px}
+.set input,.set select,.set textarea{box-sizing:border-box;max-width:100%}""")

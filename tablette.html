@@ -407,6 +407,14 @@ button,a,.tile,.rc{-webkit-tap-highlight-color:transparent}
 .best .min{font-size:38px}
 .best .what{font-size:15px}
 .best .where b{font-weight:600}
+html.dlgmode,html.dlgmode body{overflow:auto!important;height:auto!important}
+html.dlgmode .app,html.dlgmode .toast,html.dlgmode dialog+.backdrop,html.dlgmode ._dialog_overlay{display:none!important}
+html.dlgmode dialog[open]{position:static!important;display:block!important;top:auto!important;left:auto;right:auto;transform:none!important;width:auto!important;max-width:820px!important;max-height:none!important;height:auto!important;margin:0 auto!important;border-radius:0!important;overflow:visible!important}
+html.dlgmode body{background:var(--card)}
+.sethead{display:flex;align-items:center}
+.sethead h2{flex:1}
+.sethead .btn{margin-left:10px}
+.set input,.set select,.set textarea{box-sizing:border-box;max-width:100%}
 .plalert{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:9px 16px;border:2px solid var(--beni);border-radius:var(--r);background:#FBEDE8;color:var(--beni);font-size:15px}
 .plalert b{font-weight:700}
 .plalert .go2{float:right;font-size:13px;font-weight:600}
@@ -640,7 +648,7 @@ dialog+.backdrop{background:rgba(20,18,15,.45)}
 
 <dialog id="dlg">
   <form class="set" id="setForm" method="dialog">
-    <h2>Réglages</h2>
+    <div class="sethead"><h2>Réglages</h2><button type="button" class="btn" data-proxy="cancel">Annuler</button><button type="button" class="btn pri" data-proxy="save">Enregistrer</button></div>
 
     <fieldset>
       <legend>Transports · Île-de-France Mobilités</legend>
@@ -3950,7 +3958,7 @@ if(!window.HTMLDialogElement){ Array.prototype.forEach.call(document.querySelect
 function _slicedToArray(e, i) { return _iterableToArrayLimit(e, i) || _unsupportedIterableToArray(e, i) || _nonIterableRest(); }
 function _nonIterableRest() { throw new TypeError("Invalid attempt to destructure non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
 function _iterableToArrayLimit(r, t) { var e = null == r ? null : "undefined" != typeof Symbol && r[Symbol.iterator] || r["@@iterator"]; if (Array.isArray(r) && (null == e || e === ("undefined" != typeof Symbol && [][Symbol.iterator]) || e === []["@@iterator"])) return r; if (null != e) { var l, n, i, a, u = [], o = !0, f = !1; try { if (i = (e = e.call(r)).next, 0 === t) { if (Object(e) !== e) return; o = !1; } else for (; !(o = (l = i.call(e)).done) && (u.push(l.value), u.length !== t); o = !0); } catch (r) { f = !0, n = r; } finally { try { if (!o && null != e.return && (a = e.return(), Object(a) !== a)) return; } finally { if (f) throw n; } } return u; } }
-function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, i, u = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { u = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: u = !1 }; }, e: function e(r) { a = !0, i = r; }, f: function f() { try { if (!u && null != _n.return) { var r = _n.return(); if (Object(r) !== r) throw TypeError("iterator result is not an object"); } } finally { if (a) throw i; } } }; }
+function _createForOfIteratorHelper(e, t) { var _n = "undefined" != typeof Symbol && e[Symbol.iterator] || e["@@iterator"]; if (!_n) { if (Array.isArray(e) || (_n = _unsupportedIterableToArray(e)) || t && e && "number" == typeof e.length) { _n && (e = _n); var o = 0, F = function F() {}; return { s: F, n: function n() { return o >= e.length ? { done: !0 } : { done: !1, value: e[o++] }; }, e: function e(r) { throw r; }, f: F }; } throw new TypeError("Invalid attempt to iterate non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); } var a, u, i = !0; return { s: function s() { _n = _n.call(e); }, n: function n() { i = !0; var r = _n.next(); return r.done ? { done: !0 } : { value: r.value, done: i = !1 }; }, e: function e(r) { a = !0, u = r; }, f: function f() { try { i || null == _n.return || _n.return(); } finally { if (a) throw u; } } }; }
 function _unsupportedIterableToArray(t, e) { if (t) { if ("string" == typeof t) return _arrayLikeToArray(t, e); var o = {}.toString.call(t).slice(8, -1); return "Object" === o && t.constructor && (o = t.constructor.name), "Map" === o || "Set" === o ? Array.from(t) : "Arguments" === o || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(o) ? _arrayLikeToArray(t, e) : void 0; } }
 function _arrayLikeToArray(r, a) { (null == a || a > r.length) && (a = r.length); for (var e = 0, n = Array(a); e < a; e++) n[e] = r[e]; return n; }
 function _regeneratorAsync(n, r, t, o, u) { var a = _regeneratorAsyncGen(n, r, t, o, u); return a.next().then(function (e) { return e.done ? e.value : a.next(); }); }
@@ -7677,6 +7685,53 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     if (!lock) wake();
   }, {
     once: true
+  });
+
+  /* ---------- Fenêtres en pleine page ---------- */
+  (function () {
+    var ds = [].slice.call(document.querySelectorAll("dialog"));
+    var y = 0;
+    var sync = () => {
+      var open = ds.some(d => d.hasAttribute("open")),
+        r = document.documentElement,
+        was = r.classList.contains("dlgmode");
+      if (open && !was) {
+        y = window.pageYOffset || 0;
+        r.classList.add("dlgmode");
+        window.scrollTo(0, 0);
+      }
+      if (!open && was) {
+        r.classList.remove("dlgmode");
+        window.scrollTo(0, 0);
+        setTimeout(() => {
+          if (page === 0) fitTransit();
+        }, 50);
+      }
+    };
+    try {
+      var mo = new MutationObserver(sync);
+      ds.forEach(d => mo.observe(d, {
+        attributes: true,
+        attributeFilter: ["open"]
+      }));
+    } catch (e) {
+      setInterval(sync, 500);
+    }
+    sync();
+  })();
+  $("#setForm").addEventListener("click", e => {
+    var b = e.target.closest("[data-proxy]");
+    if (!b) return;
+    if (b.dataset.proxy === "save") $("#saveSet").click();else {
+      var c = $('#setForm .actions button[value="cancel"]');
+      if (c) c.click();else {
+        try {
+          dlg.close();
+        } catch (_) {
+          dlg.removeAttribute("open");
+        }
+      }
+    }
   });
 
   /* ---------- Tablette ancienne : horloge et test de connexion ---------- */
