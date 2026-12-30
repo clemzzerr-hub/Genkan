@@ -120,3 +120,22 @@ html.dlgmode body{background:var(--card)}
 .sethead h2{flex:1}
 .sethead .btn{margin-left:10px}
 .set input,.set select,.set textarea{box-sizing:border-box;max-width:100%}""")
+
+# Météo : à partir de 21 h, température et ressenti du moment, puis min/max, temps et pluie de demain
+rep('"&daily=temperature_2m_max,temperature_2m_min&past_days=14', '"&daily=temperature_2m_max,temperature_2m_min,weather_code&past_days=14')
+rep("const tmax={}, tmin={}; (D.time||[]).forEach((d,i)=>{ tmax[d]=D.temperature_2m_max[i]; tmin[d]=D.temperature_2m_min[i]; });",
+    "const tmax={}, tmin={}, dcode={}; (D.time||[]).forEach((d,i)=>{ tmax[d]=D.temperature_2m_max[i]; tmin[d]=D.temperature_2m_min[i]; dcode[d]=D.weather_code?D.weather_code[i]:null; });")
+rep("x<now+36*3600000", "x<now+48*3600000")
+rep("wx={at:now, days, tmax, tmin, rain:keep,", "wx={at:now, days, tmax, tmin, dcode, rain:keep,")
+rep("  const k=dkey(Date.now()), c=wx.cur, w=WMO(+c.code), night=c.day===0&&(+c.code<=1);", """  if(new Date().getHours()>=21){
+    const c0=wx.cur, k2=dkey(Date.now()+86400000), r0=v=>v==null?"–":Math.round(v);
+    const dc=wx.dcode&&wx.dcode[k2]!=null?WMO(+wx.dcode[k2])[1]:"";
+    const tm=(wx.rain||[]).filter(r=>r[0].slice(0,10)===k2&&+r[0].slice(11,13)>=6);
+    const wet2=tm.find(r=>r[1]>=50);
+    const rain2=wet2?"Pluie probable vers "+(+wet2[0].slice(11,13))+" h ("+wet2[1]+" %)":tm.length?"Pas de pluie prévue":"Pluie : prévision indisponible";
+    el.innerHTML='<div class="wxm"><span class="wxt">'+r0(c0.t)+'°<small>ressenti '+r0(c0.app)+'°</small></span></div>'+
+      '<div class="wxd"><b>Demain'+(dc?' : '+esc(dc):'')+'</b><span>Min '+r0(wx.tmin&&wx.tmin[k2])+'° · max '+r0(wx.tmax&&wx.tmax[k2])+'°</span></div>'+
+      '<div class="wxd"><b>Demain : '+esc(rain2.charAt(0).toLowerCase()+rain2.slice(1))+'</b></div>';
+    return;
+  }
+  const k=dkey(Date.now()), c=wx.cur, w=WMO(+c.code), night=c.day===0&&(+c.code<=1);""")

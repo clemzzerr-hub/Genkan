@@ -4693,7 +4693,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
   var wx = store.get("wx2", null);
   var WMO = c => c === 0 ? ["", "Ciel dégagé"] : c === 1 ? ["", "Plutôt dégagé"] : c === 2 ? ["", "Partiellement nuageux"] : c === 3 ? ["", "Couvert"] : c === 45 || c === 48 ? ["", "Brouillard"] : c >= 51 && c <= 57 ? ["", "Bruine"] : c >= 61 && c <= 67 ? ["", "Pluie"] : c >= 71 && c <= 77 ? ["", "Neige"] : c >= 80 && c <= 82 ? ["", "Averses"] : c >= 85 && c <= 86 ? ["", "Averses de neige"] : c >= 95 ? ["", "Orage"] : ["", "—"];
   function loadWeather() {
-    var g, url, j, H, D, days, rain, tmax, tmin, now, keep, c, _t7;
+    var g, url, j, H, D, days, rain, tmax, tmin, dcode, now, keep, c, _t7;
     return _regeneratorAsync(function (_context8) {
       while (1) switch (_context8.p = _context8.n) {
         case 0:
@@ -4704,7 +4704,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
           return _context8.a(2);
         case 1:
           g = store.get("geo", null) || PARIS_LL;
-          url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min&past_days=14&forecast_days=7&timezone=Europe%2FParis";
+          url = "https://api.open-meteo.com/v1/forecast?latitude=" + g.lat + "&longitude=" + g.lon + "&hourly=sunshine_duration,precipitation_probability&current=temperature_2m,apparent_temperature,weather_code,is_day" + "&daily=temperature_2m_max,temperature_2m_min,weather_code&past_days=14&forecast_days=7&timezone=Europe%2FParis";
           _context8.p = 2;
           _context8.n = 3;
           return _awaitAsyncGenerator(getJSON(url, {}, true));
@@ -4721,14 +4721,15 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             if (h >= 13 && h <= 20) days[d] += (+H.sunshine_duration[i] || 0) / 3600;
             if (H.precipitation_probability && H.precipitation_probability[i] != null) rain.push([t, +H.precipitation_probability[i]]);
           });
-          tmax = {}, tmin = {};
+          tmax = {}, tmin = {}, dcode = {};
           (D.time || []).forEach((d, i) => {
             tmax[d] = D.temperature_2m_max[i];
             tmin[d] = D.temperature_2m_min[i];
+            dcode[d] = D.weather_code ? D.weather_code[i] : null;
           });
           now = Date.now(), keep = rain.filter(r => {
             var x = new Date(r[0]).getTime();
-            return x > now - 3600000 && x < now + 36 * 3600000;
+            return x > now - 3600000 && x < now + 48 * 3600000;
           });
           c = j.current || {};
           wx = {
@@ -4736,6 +4737,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
             days,
             tmax,
             tmin,
+            dcode,
             rain: keep,
             cur: {
               t: c.temperature_2m,
@@ -4760,6 +4762,17 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     if (!el) return;
     if (!wx || !wx.cur) {
       el.innerHTML = '<div class="wxm"><span class="wxi"></span><span class="wxd"><b>Météo indisponible pour le moment</b><span>Nouvel essai à la prochaine actualisation.</span></span></div>';
+      return;
+    }
+    if (new Date().getHours() >= 21) {
+      var c0 = wx.cur,
+        k2 = dkey(Date.now() + 86400000),
+        r0 = v => v == null ? "–" : Math.round(v);
+      var dc = wx.dcode && wx.dcode[k2] != null ? WMO(+wx.dcode[k2])[1] : "";
+      var tm = (wx.rain || []).filter(r => r[0].slice(0, 10) === k2 && +r[0].slice(11, 13) >= 6);
+      var wet2 = tm.find(r => r[1] >= 50);
+      var rain2 = wet2 ? "Pluie probable vers " + +wet2[0].slice(11, 13) + " h (" + wet2[1] + " %)" : tm.length ? "Pas de pluie prévue" : "Pluie : prévision indisponible";
+      el.innerHTML = '<div class="wxm"><span class="wxt">' + r0(c0.t) + '°<small>ressenti ' + r0(c0.app) + '°</small></span></div>' + '<div class="wxd"><b>Demain' + (dc ? ' : ' + esc(dc) : '') + '</b><span>Min ' + r0(wx.tmin && wx.tmin[k2]) + '° · max ' + r0(wx.tmax && wx.tmax[k2]) + '°</span></div>' + '<div class="wxd"><b>Demain : ' + esc(rain2.charAt(0).toLowerCase() + rain2.slice(1)) + '</b></div>';
       return;
     }
     var k = dkey(Date.now()),
