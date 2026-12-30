@@ -1423,6 +1423,10 @@ const DAY=86400000, sod=t=>{ const d=new Date(t); d.setHours(0,0,0,0); return d.
 let plUser=store.get("plants",{}), plSensors={}, plMoist=[], plErr=null;
 const pu=id=>plUser[id]||(plUser[id]={});
 const plSave=()=>store.set("plants",plUser);
+/* Reprise après l'effacement des données de Firefox (30 déc. 2026) : toutes les plantes ont été arrosées le 28 déc. 2026.
+   Ne s'applique qu'aux plantes sans date enregistrée ; un arrosage coché ensuite la remplace. */
+const PL_SEED=new Date(2026,11,28,12,0,0).getTime();
+PLANTS.forEach(p=>{ const u=pu(p.id); if(!u.lastWater) u.lastWater=PL_SEED; });
 function plCfg(p){ const u=pu(p.id), base=+u.every>0?+u.every:p.every, ph=plPhase(p), se=seasonNow(), C=CARE[p.id];
   const every=ph?(ph.rest?999:Math.max(1,Math.round(ph.every*base/p.every))):Math.max(1,Math.round(base*(C&&C[se]?C[se].m:1)));
   return {every, rest:!!(ph&&ph.rest), rlab:ph?"« "+ph.name+" »":SE[se].adj, min:+u.min>0?+u.min:p.min, mist:(u.mist!=null&&u.mist!=="")?Math.max(0,+u.mist||0):p.mist, entity:String(u.entity||"").trim()}; }
