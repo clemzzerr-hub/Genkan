@@ -97,6 +97,8 @@ rep("/* ---------- Démarrage ---------- */", """/* ---------- Fenêtres en plei
   const ds=[].slice.call(document.querySelectorAll("dialog"));
   let y=0;
   const sync=()=>{
+    /* Seule la fenêtre ouverte s'affiche : sur Firefox 52, les fenêtres fermées restaient visibles dans la page */
+    ds.forEach(d=>{ d.style.display=d.hasAttribute("open")?"":"none"; });
     const open=ds.some(d=>d.hasAttribute("open")), r=document.documentElement, was=r.classList.contains("dlgmode");
     if(open&&!was){ y=window.pageYOffset||0; r.classList.add("dlgmode"); window.scrollTo(0,0); }
     if(!open&&was){ r.classList.remove("dlgmode"); window.scrollTo(0,0); setTimeout(()=>{ if(page===0) fitTransit(); },50); }
@@ -119,6 +121,7 @@ html.dlgmode body{background:var(--card)}
 .sethead{display:flex;align-items:center}
 .sethead h2{flex:1}
 .sethead .btn{margin-left:10px}
+dialog:not([open]){display:none!important}
 .set input,.set select,.set textarea{box-sizing:border-box;max-width:100%}""")
 
 # Météo : à partir de 21 h, température et ressenti du moment, puis min/max, temps et pluie de demain
@@ -238,3 +241,4 @@ rep(".sethead .btn{margin-left:10px}", """.sethead .btn{margin-left:10px}
 .fzn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
 .fzn .me{color:var(--ink);font-weight:600;text-align:right}
 .rows li .empty{grid-column:1 / -1;display:block;white-space:normal;line-height:1.4;padding:6px 0}""")
+rep('<button class="back" id="tkClose" type="button">Fermer</button>', '<button class="back" id="tkClose" type="button">← Retour</button>')
