@@ -156,7 +156,7 @@ rep("""Emporter sur mon téléphone</button></div></div>';
 rep("function closeRoute(){\n  closeTake();", "function closeRoute(){\n  fzStop();\n  closeTake();")
 rep("let hubShown=[];", r"""let FZ={}, fzT=null;
 function fzStop(){ FZ={}; clearInterval(fzT); fzT=null; }
-const fzKind=m=>/m[ée]tro|tram/.test(m)?"metro":/rer|train|transilien|rapid|local/.test(m)?"train":"bus";
+const fzKind=m=>/m[ée]tro|tram|rer|train|transilien|rapid|local/.test(m)?"metro":"bus"; /* RER : même rame que le métro, à la couleur de sa ligne */
 const fzSec=x=>{ const s=String(x||""); return s.length>=4?(+s.slice(0,2))*3600+(+s.slice(2,4))*60+(+s.slice(4,6)||0):null; };
 async function fzLoad(f){
   const j=await primGet(NAV+"/vehicle_journeys/"+encodeURIComponent(f.p.vj)+"?depth=2");
@@ -233,4 +233,5 @@ rep(".sethead .btn{margin-left:10px}", """.sethead .btn{margin-left:10px}
 .fzmore{position:absolute;left:-22px;top:25px;font-size:11px;color:var(--mute)}
 .fzn{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin:3px 2px 0 6px}
 .fzn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
-.fzn .me{color:var(--ink);font-weight:600;text-align:right}""")
+.fzn .me{color:var(--ink);font-weight:600;text-align:right}
+.rows li .empty{grid-column:1 / -1;display:block;white-space:normal;line-height:1.4;padding:6px 0}""")

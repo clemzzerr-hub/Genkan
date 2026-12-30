@@ -429,6 +429,7 @@ html.dlgmode body{background:var(--card)}
 .fzn{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mute);margin:3px 2px 0 6px}
 .fzn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:48%}
 .fzn .me{color:var(--ink);font-weight:600;text-align:right}
+.rows li .empty{grid-column:1 / -1;display:block;white-space:normal;line-height:1.4;padding:6px 0}
 .set input,.set select,.set textarea{box-sizing:border-box;max-width:100%}
 .plalert{display:block;width:100%;box-sizing:border-box;text-align:left;margin:0 0 10px;padding:9px 16px;border:2px solid var(--beni);border-radius:var(--r);background:#FBEDE8;color:var(--beni);font-size:15px}
 .plalert b{font-weight:700}
@@ -4562,7 +4563,7 @@ function _OverloadYield(e, d) { this.v = e, this.k = d; }
     clearInterval(fzT);
     fzT = null;
   }
-  var fzKind = m => /m[ée]tro|tram/.test(m) ? "metro" : /rer|train|transilien|rapid|local/.test(m) ? "train" : "bus";
+  var fzKind = m => /m[ée]tro|tram|rer|train|transilien|rapid|local/.test(m) ? "metro" : "bus"; /* RER : même rame que le métro, à la couleur de sa ligne */
   var fzSec = x => {
     var s = String(x || "");
     return s.length >= 4 ? +s.slice(0, 2) * 3600 + +s.slice(2, 4) * 60 + (+s.slice(4, 6) || 0) : null;
